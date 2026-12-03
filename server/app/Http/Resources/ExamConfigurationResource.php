@@ -15,8 +15,10 @@ class ExamConfigurationResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'exam_configuration_id' => $this->exam_configuration_id,
+            'exam_configuration_id' => $this->id,
             'has_monitoring' => $this->has_monitoring,
+            'limit_questions_per_page' => $this->limit_questions_per_page,
+            'allow_back_last_question' => $this->allow_back_last_question,
             'allow_copy' => $this->allow_copy,
             'allow_print' => $this->allow_print,
             'is_enable_resume' => $this->is_enable_resume,

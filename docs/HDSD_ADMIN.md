@@ -20,10 +20,7 @@
    - 4.2. Thêm mới tài khoản người dùng
    - 4.3. Cập nhật thông tin & Thay đổi trạng thái tài khoản (Khóa/Mở khóa)
    - 4.4. Đặt lại mật khẩu (Reset Password)
-5. [Phân quyền Quản trị Nâng cao RBAC v2 (Role-Based Access Control)](#5-phân-quyền-quản-trị-nâng-cao-rbac-v2-role-based-access-control)
-   - 5.1. Quản lý Vai trò / Nhóm quyền (Roles & Permission Groups)
-   - 5.2. Ma trận Phân quyền 2 chiều (Action Matrix)
-   - 5.3. Gán và ghi đè quyền cá nhân (Personal Permission Override)
+5. [Quản lý Nhóm quyền](#5-quản-lý-nhóm-quyền)
 6. [Quản lý Danh mục Đào tạo Học thuật (Catalogs)](#6-quản-lý-danh-mục-đào-tạo-học-thuật-catalogs)
    - 6.1. Quản lý Môn học (Subjects)
    - 6.2. Quản lý Chương bài học (Chapters)
@@ -154,51 +151,13 @@ Giao diện quản lý người dùng trang bị thanh công cụ lọc mạnh m
 
 ---
 
-## 5. PHÂN QUYỀN QUẢN TRỊ NÂNG CAO RBAC v2 (ROLE-BASED ACCESS CONTROL)
+## 5. QUẢN LÝ NHÓM QUYỀN
 
-- **Đường dẫn truy cập:** `/permission-matrix` & `/permission-groups`
-- **Mã nguồn:** `client/src/features/authorization/pages/PermissionMatrixV2Page.tsx`, `PermissionGroupPage.tsx`
-- **API điều khiển:** `server/app/Http/Controllers/PermissionAdministrationController.php`, `RoleController.php`
+- **Đường dẫn truy cập:** `/permission-groups`
+- **Mã nguồn:** `client/src/features/authorization/pages/PermissionGroupPage.tsx`
+- **API điều khiển:** `server/app/Http/Controllers/RoleController.php`
 
-### 5.1. Quản lý Vai trò / Nhóm quyền (Roles)
-- Hệ thống hỗ trợ tạo lập các vai trò quản trị linh hoạt tùy theo quy mô tổ chức giáo dục.
-- Tại trang `/permission-groups`, nhấn **+ Tạo nhóm quyền mới**:
-  - Nhập **Tên vai trò** (ví dụ: *Trưởng khoa / Giám đốc học vụ*).
-  - Nhập **Mô tả vai trò** (phạm vi trách nhiệm).
-  - Nhấn **Lưu vai trò**.
-
-### 5.2. Ma trận Phân quyền 2 chiều (Atomic Action Matrix)
-Hệ thống sử dụng cơ chế ma trận quyền nguyên tử:
-- **Chiều dọc (Rows):** Danh mục các Nhóm chức năng hệ thống (Users, Roles, Subjects, Chapters, Question Bank, Exams, Classrooms, Reports...).
-- **Chiều ngang (Columns):** Các hành động nguyên tử được chuẩn hóa:
-  - `VIEW`: Xem danh sách và chi tiết đối tượng.
-  - `CREATE`: Tạo mới đối tượng.
-  - `UPDATE`: Chỉnh sửa dữ liệu đối tượng.
-  - `DELETE`: Xóa đối tượng khỏi hệ thống.
-  - `EXPORT`: Xuất báo cáo, dữ liệu ra file Excel/PDF.
-  - `MANAGE`: Quyền quản trị đặc thù (Reset pass, Phê duyệt, Đổi trạng thái...).
-
-```
-+---------------------+--------+----------+----------+----------+----------+
-| Chức năng \ Quyền   |  VIEW  |  CREATE  |  UPDATE  |  DELETE  |  EXPORT  |
-+---------------------+--------+----------+----------+----------+----------+
-| Người dùng (Users)  |  [x]   |   [x]    |   [x]    |   [x]    |   [x]    |
-| Phân quyền (Roles)  |  [x]   |   [x]    |   [x]    |   [ ]    |   [ ]    |
-| Môn học (Subjects)  |  [x]   |   [x]    |   [x]    |   [ ]    |   [x]    |
-| Lớp học (Classes)   |  [x]   |   [x]    |   [x]    |   [ ]    |   [x]    |
-| Ngân hàng câu hỏi   |  [x]   |   [ ]    |   [ ]    |   [ ]    |   [ ]    |
-+---------------------+--------+----------+----------+----------+----------+
-```
-
-- **Thao tác lưu ma trận:**
-  - Tích chọn hoặc bỏ tích các ô vuông tương ứng.
-  - Nhấn nút **Lưu cấu hình phân quyền**. Hệ thống sẽ đồng bộ xuống bảng `role_details` và có hiệu lực ngay lập tức cho toàn bộ người dùng thuộc vai trò đó.
-
-### 5.3. Gán và ghi đè quyền cá nhân (Personal Permission Override)
-- Trong trường hợp một Giảng viên cần quyền đặc cách để quản trị môn học hoặc một Nhân viên cần hỗ trợ xuất báo cáo mà không cần nâng cấp toàn bộ vai trò:
-  - Truy cập tab **Quyền cá nhân** tại trang quản trị quyền.
-  - Chọn tài khoản người dùng đích.
-  - Tích chọn bổ sung các quyền nguyên tử cụ thể. Quyền này sẽ được kết hợp (Union) với quyền của vai trò hiện tại.
+Tại trang **Nhóm quyền**, quản trị viên có thể xem danh sách nhóm và số người dùng được gán, tạo nhóm mới, xem chi tiết hoặc chỉnh sửa nhóm hiện có. Khi tạo hoặc chỉnh sửa, chọn các quyền cần thiết theo từng chức năng rồi lưu. Quyền của nhóm sẽ áp dụng cho các tài khoản thuộc nhóm đó.
 
 ---
 

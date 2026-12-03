@@ -112,10 +112,17 @@ export default function StudentCourseGroupClasswork({
                   now
                 ).status;
                 const attempt = exam.examAttempt;
+                const canRetake =
+                  (attempt?.status === "SUBMITTED" ||
+                    attempt?.status === "CANCELLED") &&
+                  Boolean(exam.hasRetakeGrant || attempt.hasRetakeGrant);
                 const canStart =
                   testStatus === "OPENING" &&
                   (!attempt ||
-                    (exam.canResume && attempt.status !== "SUBMITTED"));
+                    (exam.canResume &&
+                      (attempt.status === "IN_PROGRESS" ||
+                        attempt.status === "SAVED")) ||
+                    canRetake);
                 const canViewResult =
                   attempt?.status === "SUBMITTED" && Boolean(attempt.id);
                 const hasScore =
@@ -145,9 +152,11 @@ export default function StudentCourseGroupClasswork({
                         {
                           key: "start",
                           label: t(
-                            attempt
-                              ? "courseElement.classwork.status.resume"
-                              : "courseElement.classwork.status.start"
+                            canRetake
+                              ? "courseElement.classwork.status.retake"
+                              : attempt
+                                ? "courseElement.classwork.status.resume"
+                                : "courseElement.classwork.status.start"
                           ),
                         },
                       ]

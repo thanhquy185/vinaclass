@@ -35,9 +35,13 @@ export function filterResultTableData({
       normalizeSearchText(String(searchValue ?? "")).includes(normalizedSearch);
     const status = student.examAttempt?.status;
     const normalizedStatus =
-      status === "SUBMITTED" || status === "IN_PROGRESS"
-        ? status
-        : "NOT_JOINED";
+      status === "SUBMITTED"
+        ? "SUBMITTED"
+        : status === "IN_PROGRESS" || status === "SAVED"
+          ? "IN_PROGRESS"
+          : status === "CANCELLED"
+            ? "CANCELLED"
+            : "NOT_JOINED";
     const matchesStatus =
       attemptStatusFilter === "all" || normalizedStatus === attemptStatusFilter;
 

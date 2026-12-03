@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { NavigateFunction } from "react-router-dom";
 import type { Exam, ExamAttempt } from "@/shared/types";
-import { shuffleArray } from "@/features/assessments/utils/exam";
+import { shuffleArrayForAttempt } from "@/features/assessments/utils/exam";
 import {
   getAttemptDeadline,
   getAttemptRemainingSeconds,
@@ -36,13 +36,16 @@ export function useExamSessionState({
     let questions = [...examQuestions];
 
     if (shouldShuffleQuestions) {
-      questions = shuffleArray(questions);
+      questions = shuffleArrayForAttempt(questions, attemptId);
     }
 
     if (shouldShuffleAnswers) {
       questions = questions.map((question) => ({
         ...question,
-        answerOptions: shuffleArray(question.answerOptions),
+        answerOptions: shuffleArrayForAttempt(
+          question.answerOptions,
+          attemptId ^ question.id
+        ),
       }));
     }
 
@@ -52,8 +55,8 @@ export function useExamSessionState({
     getAttemptRemainingSeconds(
       currentExam,
       testData?.durationMinutes,
-      examEndTime,
-    ),
+      examEndTime
+    )
   );
   useEffect(() => {
     if (!currentExam) {
@@ -89,7 +92,7 @@ export function useExamSessionState({
     const deadline = getAttemptDeadline(
       currentExam,
       testData.durationMinutes,
-      examEndTime,
+      examEndTime
     );
     let timer: ReturnType<typeof setInterval> | undefined;
     let submittedOnTimeout = false;

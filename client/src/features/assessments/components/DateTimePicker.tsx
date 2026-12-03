@@ -1,6 +1,6 @@
 import { DatePicker } from "antd";
 import dayjs from "dayjs";
-import { useId } from "react";
+import { useId, useMemo } from "react";
 import { cn } from "@/shared/utils/cn";
 
 export interface DateTimePickerProps {
@@ -21,10 +21,25 @@ export const DateTimePicker = ({
   disabled = false,
 }: DateTimePickerProps) => {
   const inputId = useId();
-  const selectedValue =
+  const selectedTimestamp =
     selected instanceof Date && Number.isFinite(selected.getTime())
-      ? dayjs(selected).second(0).millisecond(0)
+      ? selected.getTime()
       : null;
+  const selectedValue = useMemo(
+    () =>
+      selectedTimestamp === null
+        ? null
+        : dayjs(selectedTimestamp).second(0).millisecond(0),
+    [selectedTimestamp],
+  );
+  const showTime = useMemo(
+    () => ({
+      format: "HH:mm",
+      defaultOpenValue: dayjs().startOf("day").hour(12),
+      showNow: false,
+    }),
+    [],
+  );
 
   return (
     <div
@@ -44,11 +59,7 @@ export const DateTimePicker = ({
         value={selectedValue}
         onChange={(value) => onSelect(value?.second(0).millisecond(0).toDate())}
         format="DD/MM/YYYY HH:mm"
-        showTime={{
-          format: "HH:mm",
-          defaultOpenValue: dayjs().startOf("day").hour(12),
-          showNow: false,
-        }}
+        showTime={showTime}
         allowClear
         disabled={disabled}
         placeholder={placeHolder}

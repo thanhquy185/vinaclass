@@ -5,10 +5,16 @@ import { Button } from "@/shared/components/ui";
 import { AdminFormField } from "@/shared/components/admin";
 import { requiredFieldRule } from "@/shared/utils/validation";
 import type { StudentRosterImportValues } from "@/features/classrooms/types/courseRoster";
+import type {
+  CourseGroupStudentImportPreview,
+  CourseGroupStudentImportResult,
+} from "@/features/classrooms/types/classrooms";
 
 interface StudentRosterImportFormProps {
   form: FormInstance<StudentRosterImportValues>;
   selectedFile: File | null;
+  preview: CourseGroupStudentImportPreview | null;
+  result: CourseGroupStudentImportResult | null;
   isBusy: boolean;
   sampleFileUrl: string;
   onBeforeUpload: UploadProps["beforeUpload"];
@@ -19,6 +25,8 @@ interface StudentRosterImportFormProps {
 export default function StudentRosterImportForm({
   form,
   selectedFile,
+  preview,
+  result,
   isBusy,
   sampleFileUrl,
   onBeforeUpload,
@@ -96,6 +104,82 @@ export default function StudentRosterImportForm({
           {t("courseGroupStudent.form.downloadSampleFile")}
         </a>
       </p>
+      {preview && (
+        <section
+          className="space-y-3"
+          aria-label={t(
+            result
+              ? "courseGroupStudent.form.resultTitle"
+              : "courseGroupStudent.form.previewTitle"
+          )}
+        >
+          <h3 className="font-semibold text-text-primary">
+            {t(
+              result
+                ? "courseGroupStudent.form.resultTitle"
+                : "courseGroupStudent.form.previewTitle"
+            )}
+          </h3>
+          <p className="text-sm text-text-secondary">
+            {result
+              ? t("courseGroupStudent.form.resultSummary", {
+                  added: result.count,
+                  created: result.created.length,
+                  skipped: result.skipped,
+                  errors: result.errors,
+                })
+              : t("courseGroupStudent.form.previewSummary", {
+                  create: preview.create_count,
+                  enroll: preview.enroll_count,
+                  skipped: preview.skipped,
+                  errors: preview.errors,
+                })}
+          </p>
+          {(result ? result.created.length : preview.create_count) > 0 && (
+            <p className="text-sm text-text-secondary">
+              {t("courseGroupStudent.form.temporaryAccountNotice")}
+            </p>
+          )}
+          <div className="max-h-64 overflow-auto rounded border border-other-outlined-border">
+            <table className="w-full text-left text-sm">
+              <thead className="sticky top-0 bg-background-body-background">
+                <tr>
+                  <th className="p-2">#</th>
+                  <th className="p-2">
+                    {t("courseGroupStudent.form.studentCode")}
+                  </th>
+                  <th className="p-2">
+                    {t("courseGroupStudent.form.fullName")}
+                  </th>
+                  <th className="p-2">Email</th>
+                  <th className="p-2">
+                    {t("courseGroupStudent.form.previewStatus")}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {(result?.rows ?? preview.rows).map((row) => (
+                  <tr
+                    key={row.row}
+                    className="border-t border-other-outlined-border"
+                  >
+                    <td className="p-2">{row.row}</td>
+                    <td className="p-2">{row.username || "—"}</td>
+                    <td className="p-2">{row.full_name || "—"}</td>
+                    <td className="p-2">{row.email || "—"}</td>
+                    <td className="p-2">
+                      {t(
+                        `courseGroupStudent.form.previewStatuses.${row.status}`
+                      )}
+                      {row.reason ? `: ${row.reason}` : ""}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
     </Form>
   );
 }

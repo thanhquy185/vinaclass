@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { Form } from "antd";
 import type { CourseGroup, Exam, Subject } from "@/shared/types";
 import type { TestFormValues } from "@/features/assessments/types/testForm";
@@ -39,6 +39,7 @@ export function useTestFormDraft({
   );
   const resetStore = useExamDraftStore((store) => store.resetStore);
   const [form] = Form.useForm<TestFormValues>();
+  const appliedContextRef = useRef<string | null>(null);
 
   const selectedSubjectId =
     testData?.subject?.id ?? testData?.subjectId ?? undefined;
@@ -50,6 +51,7 @@ export function useTestFormDraft({
   useEffect(() => {
     if (!isAddMode || fromQuestions) return;
 
+    appliedContextRef.current = null;
     resetStore();
     initTestData();
   }, [fromQuestions, initTestData, isAddMode, resetStore]);
@@ -78,6 +80,18 @@ export function useTestFormDraft({
     );
     if (!subject) return;
 
+    const contextKey = `${contextualCourseGroup.id}:${subject.id}`;
+    if (appliedContextRef.current === contextKey) return;
+    appliedContextRef.current = contextKey;
+
+    const currentSubjectId = testData?.subject?.id ?? testData?.subjectId;
+    const currentCourseGroups = testData?.courseGroups ?? [];
+    const alreadyAssignedToContext =
+      currentSubjectId === subject.id &&
+      currentCourseGroups.length === 1 &&
+      currentCourseGroups[0]?.id === contextualCourseGroup.id;
+    if (alreadyAssignedToContext) return;
+
     updateTestData({
       subjectId: subject.id,
       subject,
@@ -88,18 +102,52 @@ export function useTestFormDraft({
     contextualCourseGroup,
     isAddMode,
     isLoadingSubjectOptions,
+    testData?.courseGroups,
+    testData?.subject?.id,
+    testData?.subjectId,
     updateTestData,
   ]);
 
   useEffect(() => {
-    form.setFieldsValue({
+    const nextValues: TestFormValues = {
       examName: testData?.examName ?? "",
       startTime: testData?.startTime ?? "",
       endTime: testData?.endTime ?? "",
       durationMinutes: testData?.durationMinutes ?? null,
       subjectId: selectedSubjectId,
       courseGroupIds: selectedCourseGroupIds,
-    });
+    };
+    const currentCourseGroupIds = form.getFieldValue("courseGroupIds") ?? [];
+    const courseGroupIdsMatch =
+      Array.isArray(currentCourseGroupIds) &&
+      currentCourseGroupIds.length === selectedCourseGroupIds.length &&
+      currentCourseGroupIds.every(
+        (id: number, index: number) => id === selectedCourseGroupIds[index],
+      );
+    const fieldsToUpdate: Partial<TestFormValues> = {};
+
+    if (form.getFieldValue("examName") !== nextValues.examName) {
+      fieldsToUpdate.examName = nextValues.examName;
+    }
+    if (form.getFieldValue("startTime") !== nextValues.startTime) {
+      fieldsToUpdate.startTime = nextValues.startTime;
+    }
+    if (form.getFieldValue("endTime") !== nextValues.endTime) {
+      fieldsToUpdate.endTime = nextValues.endTime;
+    }
+    if (form.getFieldValue("durationMinutes") !== nextValues.durationMinutes) {
+      fieldsToUpdate.durationMinutes = nextValues.durationMinutes;
+    }
+    if (form.getFieldValue("subjectId") !== nextValues.subjectId) {
+      fieldsToUpdate.subjectId = nextValues.subjectId;
+    }
+    if (!courseGroupIdsMatch) {
+      fieldsToUpdate.courseGroupIds = selectedCourseGroupIds;
+    }
+
+    if (Object.keys(fieldsToUpdate).length > 0) {
+      form.setFieldsValue(fieldsToUpdate);
+    }
   }, [
     form,
     selectedCourseGroupIds,

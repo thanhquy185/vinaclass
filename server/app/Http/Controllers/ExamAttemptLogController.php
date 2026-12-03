@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreExamAttemptLogRequest;
-use App\Http\Requests\UpdateExamAttemptLogRequest;
+use App\Http\Requests\RecordExamAttemptTabSwitchRequest;
 use App\Models\ExamAttempt;
 use App\Models\ExamAttemptLog;
 use App\Models\User;
@@ -49,8 +49,8 @@ class ExamAttemptLogController extends Controller
         return $this->success($data);
     }
 
-    public function update(
-        UpdateExamAttemptLogRequest $request,
+    public function recordTabSwitch(
+        RecordExamAttemptTabSwitchRequest $request,
         ExamAttempt $examAttempt
     ) {
         return DB::transaction(function () use ($request, $examAttempt) {
@@ -63,24 +63,47 @@ class ExamAttemptLogController extends Controller
                 ->lockForUpdate()
                 ->firstOrFail();
 
-            $count = $this->examAttemptLogService->update(
-                $request->validated(),
+            $lockedAttempt->load('exam.examConfiguration', 'examAttemptLog');
+            $configuration = $lockedAttempt->exam?->examConfiguration;
+            if (!$configuration?->has_monitoring && !$configuration?->is_limit_switch_tab) {
+                return $this->success([
+                    'tab_switch_count' => (int) ($lockedAttempt->examAttemptLog?->tab_switch_count ?? 0),
+                    'auto_submitted' => false,
+                ]);
+            }
+
+            $eventType = $request->validated('event_type');
+            if ($eventType === 'FULLSCREEN_EXIT' && !$configuration?->has_monitoring) {
+                return $this->success([
+                    'tab_switch_count' => (int) ($lockedAttempt->examAttemptLog?->tab_switch_count ?? 0),
+                    'auto_submitted' => false,
+                ]);
+            }
+
+            $count = $this->examAttemptLogService->recordTabTransition(
+                $request->validated('event_id'),
+                $eventType,
                 $lockedAttempt,
                 $actor
             );
 
-            $lockedAttempt->load('exam.examConfiguration');
-            $configuration = $lockedAttempt->exam?->examConfiguration;
-            if ($configuration?->is_limit_switch_tab
-                && $count >= $configuration->tab_switch_limit
-                && $lockedAttempt->status !== 'SUBMITTED') {
-                $this->examAttemptService->submitAfterTabSwitchLimit(
-                    $lockedAttempt->id,
-                    $actor
-                );
+            $autoSubmitted = false;
+            if ($eventType === 'TAB_BLUR'
+                && $configuration?->is_limit_switch_tab
+                && $count >= $configuration->tab_switch_limit) {
+                if ($lockedAttempt->status !== 'SUBMITTED') {
+                    $this->examAttemptService->submitAfterTabSwitchLimit(
+                        $lockedAttempt->id,
+                        $actor
+                    );
+                }
+                $autoSubmitted = true;
             }
 
-            return $this->success(['tab_switch_count' => $count]);
+            return $this->success([
+                'tab_switch_count' => $count,
+                'auto_submitted' => $autoSubmitted,
+            ]);
         });
     }
 

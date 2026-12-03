@@ -1,0 +1,63 @@
+% Reusable report-table environments. Use | in the column specification and
+% \hline between rows for the report's grid-table style.
+% Usage:
+%   \begin{ReportTable}{Caption}{tab:label}{column specification}
+%     ...
+%   \end{ReportTable}
+%   \begin{ReportLongTable}{Caption}{tab:label}{column specification}
+%     ... longtable body and continuation heads ...
+%   \end{ReportLongTable}
+
+\captionsetup[table]{position=bottom,skip=4pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\newcommand{\ReportTableSetup}{%
+  \small
+  \setlength{\tabcolsep}{3.5pt}%
+  \setlength{\extrarowheight}{1pt}%
+  \renewcommand{\arraystretch}{1.25}%
+}
+
+\newenvironment{ReportTaskList}{%
+  \begin{minipage}[t]{\linewidth}%
+  \setlength{\leftmargini}{1.1em}%
+    \setlength{\itemsep}{0.1em}%
+    \setlength{\topsep}{0pt}%
+    \setlength{\parsep}{0pt}%
+  \begin{itemize}%
+}{%
+  \end{itemize}%
+  \vspace{3pt}%
+  \end{minipage}%
+}
+
+\newenvironment{ReportTable}[4][htbp]{%
+  \def\ReportTableCaption{#2}%
+  \def\ReportTableLabel{#3}%
+  \begin{table}[#1]%
+  \centering
+  \ReportTableSetup
+  \begin{tabular}{#4}%
+}{%
+  \end{tabular}%
+  \caption{\ReportTableCaption}%
+  \label{\ReportTableLabel}%
+  \end{table}%
+}
+
+\newenvironment{ReportLongTable}[3]{%
+  \def\ReportLongTableCaption{#1}%
+  \def\ReportLongTableLabel{#2}%
+  \begingroup
+  \ReportTableSetup
+  \begin{longtable}{#3}%
+}{%
+  \end{longtable}%
+  \captionof{table}{\ReportLongTableCaption}%
+  \label{\ReportLongTableLabel}%
+  \par
+  \endgroup
+}

@@ -58,7 +58,11 @@ export function useUserTableColumns(roles: Role[]): TableColumn<User>[] {
         id: "gender",
         width: 110,
         render: (_, user) =>
-          user.profile.isFemale ? t("userForm.female") : t("userForm.male"),
+          user.profile.isFemale == null
+            ? "—"
+            : user.profile.isFemale
+              ? t("userForm.female")
+              : t("userForm.male"),
       },
       {
         title: t("userPage.table.role"),

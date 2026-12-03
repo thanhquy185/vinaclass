@@ -6,6 +6,7 @@ use App\Models\ExamAttempt;
 use App\Models\ExamAttemptLog;
 use App\Models\User;
 use App\Policies\ExamAttemptPolicy;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
@@ -30,13 +31,17 @@ class ExamAttemptLogService
         return ExamAttemptLog::create($data);
     }
 
-    public function update(array $data, ExamAttempt $examAttempt, User $actor): int
-    {
+    public function recordTabTransition(
+        string $eventId,
+        string $eventType,
+        ExamAttempt $examAttempt,
+        User $actor
+    ): int {
         $actorId = (int) $actor->id;
         $attemptId = (int) $examAttempt->id;
 
-        return DB::transaction(function () use ($data, $attemptId, $actorId) {
-            // Lock the current actor before the attempt, matching other attempt write paths.
+        return DB::transaction(function () use ($eventId, $eventType, $attemptId, $actorId) {
+            // Serialize all writes for an attempt and re-check ownership under the lock.
             $currentActor = User::query()
                 ->with('role')
                 ->lockForUpdate()
@@ -50,30 +55,88 @@ class ExamAttemptLogService
                 403
             );
 
-            if ($lockedAttempt->status === 'SUBMITTED') {
-                throw new HttpException(409, 'Bài thi đã được nộp');
-            }
-
-            // Lock the attempt first so concurrent first writes cannot create duplicate logs.
+            $events = DB::table('exam_attempt_tab_switch_events');
+            $eventExists = (clone $events)
+                ->where('exam_attempt_id', $lockedAttempt->id)
+                ->where('event_id', $eventId)
+                ->exists();
             $log = ExamAttemptLog::query()
                 ->where('exam_attempt_id', $lockedAttempt->id)
                 ->lockForUpdate()
                 ->first();
+            $previousCount = (int) ($log?->tab_switch_count ?? 0);
+            $previousEventCount = (clone $events)
+                ->where('exam_attempt_id', $lockedAttempt->id)
+                ->whereIn('event_type', ['TAB_BLUR', 'TAB_SWITCH'])
+                ->count();
+
+            if (!$eventExists) {
+                $isActiveAttempt = in_array(
+                    $lockedAttempt->status,
+                    ['IN_PROGRESS', 'SAVED'],
+                    true
+                );
+                if ($eventType === 'FULLSCREEN_EXIT' && !$isActiveAttempt) {
+                    return $previousCount;
+                }
+
+                if ($eventType === 'TAB_BLUR' && !$isActiveAttempt) {
+                    throw new HttpException(409, 'Bài thi không còn hoạt động');
+                }
+
+                $durationSeconds = null;
+                if ($eventType === 'FOCUS') {
+                    $lastDeparture = (clone $events)
+                        ->where('exam_attempt_id', $lockedAttempt->id)
+                        ->where('event_type', 'TAB_BLUR')
+                        ->orderByDesc('id')
+                        ->first(['event_type', 'created_at']);
+                    $lastReturn = (clone $events)
+                        ->where('exam_attempt_id', $lockedAttempt->id)
+                        ->where('event_type', 'FOCUS')
+                        ->orderByDesc('id')
+                        ->first(['id']);
+
+                    // A focus is meaningful only when it closes a recorded departure.
+                    if (!$lastDeparture || ($lastReturn && $lastReturn->id > $lastDeparture->id)) {
+                        return $previousCount;
+                    }
+
+                    $durationSeconds = max(
+                        0,
+                        (int) Carbon::parse($lastDeparture->created_at)->diffInSeconds(now())
+                    );
+                }
+
+                $now = now();
+                DB::table('exam_attempt_tab_switch_events')->insertOrIgnore([
+                    'exam_attempt_id' => $lockedAttempt->id,
+                    'event_id' => $eventId,
+                    'event_type' => $eventType,
+                    'duration_seconds' => $durationSeconds,
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ]);
+            }
+
+            $recordedDepartures = (clone $events)
+                ->where('exam_attempt_id', $lockedAttempt->id)
+                ->whereIn('event_type', ['TAB_BLUR', 'TAB_SWITCH'])
+                ->count();
+            // Keep aggregate counts from attempts that predate detailed events.
+            $eventCount = max(0, $previousCount - $previousEventCount) + $recordedDepartures;
 
             if (!$log) {
                 $log = ExamAttemptLog::create([
                     'exam_attempt_id' => $lockedAttempt->id,
-                    'tab_switch_count' => 0,
+                    'tab_switch_count' => $eventCount,
                 ]);
             }
 
-            $currentCount = (int) $log->tab_switch_count;
-            $requestedCount = max(0, (int) ($data['tab_switch_count'] ?? $currentCount));
-            // The client sends a monotonic event count; max keeps retries idempotent and handles out-of-order requests.
-            $log->tab_switch_count = max($currentCount, $requestedCount);
+            $log->tab_switch_count = $eventCount;
             $log->save();
 
-            return (int) $log->tab_switch_count;
+            return $eventCount;
         });
     }
 

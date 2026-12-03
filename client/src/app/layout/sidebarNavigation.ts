@@ -20,7 +20,7 @@ const NAVIGATION_PRESENTATION: Record<
     labelKey: "sidebar.items.courseGroup",
     paths: {
       ADMIN: "/course-group",
-      TEACHER: "/course-group",
+      TEACHER: "/courses",
       STUDENT: "/courses",
     },
   },
@@ -67,11 +67,6 @@ const NAVIGATION_PRESENTATION: Record<
     icon: "groupUser",
     labelKey: "sidebar.items.permissionGroups",
     paths: { ADMIN: "/permission-groups" },
-  },
-  "permission-matrix": {
-    icon: "lock",
-    labelKey: "sidebar.items.permissionMatrix",
-    paths: { ADMIN: "/permission-matrix" },
   },
   "learning-statistics": {
     icon: "chartBar",
@@ -308,12 +303,6 @@ const SIDEBAR_SECTIONS_ADMIN: SidebarSection[] = [
         labelKey: "sidebar.items.permissionGroups",
         to: "/permission-groups",
         permission: "nhom_quyen",
-      },
-      {
-        icon: "lock",
-        labelKey: "sidebar.items.permissionMatrix",
-        to: "/permission-matrix",
-        permission: "ma_tran_quyen",
       },
     ],
   },

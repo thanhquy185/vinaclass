@@ -31,9 +31,12 @@ export default function CourseGroupStudentForm({
     selectedTab,
     setSelectedTab,
     selectedFile,
+    preview,
+    result,
     isBusy,
     isAdding,
     isImporting,
+    isPreviewing,
     handleBeforeUpload,
     handleRemoveFile,
     handleImportStudents,
@@ -63,6 +66,8 @@ export default function CourseGroupStudentForm({
         <StudentRosterImportForm
           form={importForm}
           selectedFile={selectedFile}
+          preview={preview}
+          result={result}
           isBusy={isBusy}
           sampleFileUrl={SAMPLE_STUDENT_FILE_URL}
           onBeforeUpload={handleBeforeUpload}
@@ -95,25 +100,38 @@ export default function CourseGroupStudentForm({
           >
             {t("courseGroupStudent.form.close")}
           </Button>
-          <Button
-            variant="contained"
-            color="primary"
-            size="medium"
-            htmlType="submit"
-            form={
-              selectedTab === "import"
-                ? "student-roster-import-form"
-                : "manual-student-enrollment-form"
-            }
-            loading={selectedTab === "import" ? isImporting : isAdding}
-            disabled={isBusy}
-          >
-            {t(
-              selectedTab === "import"
-                ? "courseGroupStudent.form.addToSystem"
-                : "courseGroupStudent.form.addStudent"
-            )}
-          </Button>
+          {!(selectedTab === "import" && result) && (
+            <Button
+              variant="contained"
+              color="primary"
+              size="medium"
+              htmlType="submit"
+              form={
+                selectedTab === "import"
+                  ? "student-roster-import-form"
+                  : "manual-student-enrollment-form"
+              }
+              loading={
+                selectedTab === "import"
+                  ? isImporting || isPreviewing
+                  : isAdding
+              }
+              disabled={
+                isBusy ||
+                (selectedTab === "import" &&
+                  preview !== null &&
+                  preview.create_count + preview.enroll_count === 0)
+              }
+            >
+              {t(
+                selectedTab === "import"
+                  ? preview
+                    ? "courseGroupStudent.form.confirmImport"
+                    : "courseGroupStudent.form.previewImport"
+                  : "courseGroupStudent.form.addStudent"
+              )}
+            </Button>
+          )}
         </div>
       }
     >

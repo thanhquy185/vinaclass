@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { AdminHeaderPanel, AdminTablePanel } from "@/shared/components/admin";
-import { PermissionDeniedAlert, QueryErrorAlert } from "@/shared/components/ui";
+import { PermissionDeniedState, QueryErrorAlert } from "@/shared/components/ui";
 import Tabs from "@/shared/components/ui/Tabs/Tabs";
 import MainContentLayout from "@/shared/layout/MainContentLayout";
 import { QuestionBankFilterPanel } from "@/features/question-bank/components/QuestionBankFilterPanel";
@@ -50,7 +50,7 @@ export const QuestionBankPage = () => {
   if (!page.canView) {
     return (
       <MainContentLayout width="wide" className="w-full" hasFooter={false}>
-        <PermissionDeniedAlert
+        <PermissionDeniedState
           className="m-6"
           message={t("questionPage.noViewPermission")}
         />

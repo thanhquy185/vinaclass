@@ -2,7 +2,7 @@ import type { Question } from "@/shared/types";
 import QuestionCard from "@/features/assessments/components/QuestionCard";
 
 interface ExamQuestionListProps {
-  question?: Question;
+  questions: Question[];
   answers: Record<number, number | null>;
   questionIndex: number;
   totalQuestions: number;
@@ -10,7 +10,7 @@ interface ExamQuestionListProps {
 }
 
 export function ExamQuestionList({
-  question,
+  questions,
   answers,
   questionIndex,
   totalQuestions,
@@ -18,15 +18,21 @@ export function ExamQuestionList({
 }: ExamQuestionListProps) {
   return (
     <div id="active-exam-question" className="min-w-0">
-      {question && (
-        <QuestionCard
-          question={question}
-          index={questionIndex}
-          totalQuestions={totalQuestions}
-          userAnswer={answers[question.id]}
-          onAnswerChange={onAnswerChange}
-        />
-      )}
+      {questions.map((question, index) => (
+        <div
+          key={question.id}
+          id={`exam-question-${question.id}`}
+          className="scroll-mt-4"
+        >
+          <QuestionCard
+            question={question}
+            index={questionIndex + index}
+            totalQuestions={totalQuestions}
+            userAnswer={answers[question.id]}
+            onAnswerChange={onAnswerChange}
+          />
+        </div>
+      ))}
     </div>
   );
 }

@@ -9,6 +9,7 @@ import CoursePeopleTab from "@/features/classrooms/components/CoursePeopleTab";
 import CourseGroupStreamTab from "@/features/classrooms/components/CourseGroupStreamTab";
 import CourseGroupClassworkTab from "@/features/classrooms/components/CourseGroupClassworkTab";
 import CourseGroupGradebookTab from "@/features/classrooms/components/CourseGroupGradebookTab";
+import CourseStudentGradebookTab from "@/features/classrooms/components/CourseStudentGradebookTab";
 import { useCourseElementController } from "@/features/classrooms/hooks/useCourseElementController";
 import { useTranslation } from "react-i18next";
 
@@ -208,16 +209,26 @@ export default function CourseElement() {
         )}
 
         {selectedTab === "grades" && canViewGrades && (
-          <CourseGroupGradebookTab
-            courseGroupId={courseGroup.id}
-            joinCode={courseGroup.joinCode}
-            studentCount={students.length}
-            exams={sortedClasswork}
-            now={now}
-            canCreateExam={canCreateExam}
-            onCreateExam={handleCreateExam}
-            onCopyJoinCode={handleCopyJoinCode}
-          />
+          isStudent ? (
+            <CourseStudentGradebookTab
+              exams={sortedClasswork}
+              now={now}
+              isLoading={isStudentExamsLoading}
+              isFetching={isStudentExamsFetching}
+              isError={isStudentExamsError}
+              onRetry={retryStudentExams}
+              onViewResult={handleViewResult}
+            />
+          ) : (
+            <CourseGroupGradebookTab
+              courseGroupId={courseGroup.id}
+              joinCode={courseGroup.joinCode}
+              studentCount={students.length}
+              exams={sortedClasswork}
+              now={now}
+              onCopyJoinCode={handleCopyJoinCode}
+            />
+          )
         )}
 
         {isResultModalOpen && <ExamResultModal onClose={closeResultModal} />}

@@ -145,6 +145,10 @@ export default function ResultTableControls({
                 value: "IN_PROGRESS",
               },
               {
+                label: t("resultPage.filters.statuses.cancelled"),
+                value: "CANCELLED",
+              },
+              {
                 label: t("resultPage.filters.statuses.notJoined"),
                 value: "NOT_JOINED",
               },
@@ -168,7 +172,7 @@ export default function ResultTableControls({
             value={sortOrder ?? "none"}
             onSelect={(value) =>
               onSortOrderChange(
-                value === "none" ? null : (value as ResultSortOrder),
+                value === "none" ? null : (value as ResultSortOrder)
               )
             }
           />

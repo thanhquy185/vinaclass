@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Outlet } from "react-router-dom";
 import MainContentLayout from "@/shared/layout/MainContentLayout";
 import { usePermissionNavigation } from "@/features/authorization/hooks/usePermissionNavigation";
-import { PermissionDeniedAlert, QueryErrorAlert } from "@/shared/components/ui";
+import { PermissionDeniedState, QueryErrorAlert } from "@/shared/components/ui";
 
 type PermissionRouteProps = {
   functionName: string;
@@ -61,7 +61,7 @@ const PermissionRoute = ({
   if (!hasFunctionAction(functionName, actionCode)) {
     return (
       <MainContentLayout className="w-full" hasFooter={false}>
-        <PermissionDeniedAlert message={t("authorization.routeDenied")} />
+        <PermissionDeniedState message={t("authorization.routeDenied")} />
       </MainContentLayout>
     );
   }

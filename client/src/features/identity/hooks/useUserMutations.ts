@@ -74,6 +74,18 @@ export const useUpdateOwnProfile = () => {
   };
 };
 
+export const useUploadOwnProfileAvatar = () => {
+  const mutation = useInvalidatingMutation(
+    userService.uploadOwnProfileAvatar,
+    () => []
+  );
+
+  return {
+    uploadOwnProfileAvatar: mutation.mutateAsync,
+    isUploadingOwnProfileAvatar: mutation.isPending,
+  };
+};
+
 export const useDeleteUser = () => {
   const mutation = useInvalidatingMutation(userService.deleteUser, () => [
     userQueryKeys.root,

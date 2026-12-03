@@ -170,4 +170,61 @@ class AuthOtpFlowTest extends TestCase
             ->firstOrFail()
             ->expires_at->isFuture());
     }
+
+    public function test_registration_code_rejects_wrong_attempts_and_expiry_then_accepts_resend(): void
+    {
+        $codes = [];
+        Mail::shouldReceive('raw')
+            ->twice()
+            ->andReturnUsing(function (string $body) use (&$codes): void {
+                preg_match('/là: (\d{6})/', $body, $matches);
+                $codes[] = $matches[1] ?? null;
+            });
+
+        $challenge = $this->postJson('/api/auth/otp/register', [
+            'email' => 'verify@example.edu',
+        ])->assertCreated()->json('data');
+        $wrongCode = $codes[0] === '000000' ? '000001' : '000000';
+
+        $this->postJson('/api/auth/otp/verify', [
+            'public_id' => $challenge['publicId'],
+            'code' => $wrongCode,
+        ])->assertUnprocessable();
+
+        $this->postJson('/api/auth/otp/resend/' . $challenge['publicId'])
+            ->assertUnprocessable();
+
+        AuthOtp::query()->where('public_id', $challenge['publicId'])->update([
+            'expires_at' => now()->subMinute(),
+            'resend_available_at' => now()->subMinute(),
+        ]);
+
+        $this->postJson('/api/auth/otp/verify', [
+            'public_id' => $challenge['publicId'],
+            'code' => $codes[0],
+        ])->assertUnprocessable();
+
+        $this->postJson('/api/auth/otp/resend/' . $challenge['publicId'])
+            ->assertOk();
+
+        $this->postJson('/api/auth/otp/verify', [
+            'public_id' => $challenge['publicId'],
+            'code' => $codes[1],
+        ])->assertOk();
+    }
+
+    public function test_password_reset_for_unknown_email_does_not_send_a_code(): void
+    {
+        Mail::shouldReceive('raw')->never();
+
+        $challenge = $this->postJson('/api/auth/otp/forgot-password', [
+            'email' => 'unknown@example.edu',
+        ])->assertOk()->json('data');
+
+        $this->assertNotEmpty($challenge['publicId']);
+        $this->postJson('/api/auth/otp/verify', [
+            'public_id' => $challenge['publicId'],
+            'code' => '123456',
+        ])->assertUnprocessable();
+    }
 }

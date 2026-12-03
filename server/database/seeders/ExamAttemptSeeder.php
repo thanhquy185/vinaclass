@@ -26,6 +26,8 @@ class ExamAttemptSeeder extends Seeder
 
         $now = Date::now();
 
+        // Legacy demo values below identify fixture attempts. ExamAttemptAnswerSeeder
+        // creates their synthetic per-question answers and recalculates final scores.
         $baiLams = [
             // 🟡 ĐANG LÀM
             [

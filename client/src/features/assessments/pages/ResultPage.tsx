@@ -20,6 +20,8 @@ export default function ResultPage() {
   const {
     exam,
     courseGroup,
+    canGrantRetake,
+    isGrantingRetake,
     students,
     examResults,
     isLoadingStudents,
@@ -49,6 +51,7 @@ export default function ResultPage() {
     closeResultModal,
     handleStartExam,
     handleViewResult,
+    handleGrantRetake,
     handleExportScores,
   } = useResultPageController();
 
@@ -127,6 +130,9 @@ export default function ResultPage() {
               onResetFilters={handleResetFilters}
               onExportScores={handleExportScores}
               onViewResult={handleViewResult}
+              canGrantRetake={canGrantRetake}
+              isGrantingRetake={isGrantingRetake}
+              onGrantRetake={handleGrantRetake}
             />
           </div>
         )}

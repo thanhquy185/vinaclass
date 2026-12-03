@@ -141,10 +141,16 @@ export function useResultPageController() {
   const exam = examQuery.exam;
   const courseGroup = courseGroupQuery.courseGroup;
   const status = getTestsStatus(exam?.startTime, exam?.endTime, new Date());
+  const canGrantRetake =
+    canViewGroupResults &&
+    status.status === "OPENING" &&
+    (roleCode === "ADMIN" || roleCode === "TEACHER");
   const resultActions = useExamResultActions({
     examId,
+    courseGroupId,
     exam,
     reviewExam: examActions.reviewExam,
+    grantRetake: examActions.grantRetake,
     viewMode,
     studentRows,
     exportMetadata: {
@@ -174,6 +180,8 @@ export function useResultPageController() {
   return {
     exam,
     courseGroup,
+    canGrantRetake,
+    isGrantingRetake: examActions.isGrantingRetake,
     students: studentQuery.students,
     examResults: examActions.examResults,
     isLoadingStudents: studentQuery.isLoading,

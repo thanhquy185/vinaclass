@@ -4,7 +4,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   Button,
-  PermissionDeniedAlert,
+  PermissionDeniedState,
   QueryErrorAlert,
 } from "@/shared/components/ui";
 import CourseGroupStudentForm from "@/features/classrooms/components/CourseRosterForm";
@@ -12,12 +12,16 @@ import CourseGroupInviteCodeDialog from "@/features/classrooms/components/Course
 import CourseGroupStudentTable from "@/features/classrooms/components/CourseGroupStudentTable";
 import CourseGroupRosterHeader from "@/features/classrooms/components/CourseGroupRosterHeader";
 import MainContentLayout from "@/shared/layout/MainContentLayout";
+import { useAuthStore } from "@/shared/stores/useAuthStore";
+import { getAuthenticatedRoleKind } from "@/shared/utils/role";
 import { useCourseGroupRosterController } from "@/features/classrooms/hooks/useCourseGroupRosterController";
 
 export function CourseGroupStudentPage() {
   const { groupId } = useParams();
   const navigate = useNavigate();
   const { t } = useTranslation("common");
+  const { user, role } = useAuthStore();
+  const isTeacher = getAuthenticatedRoleKind(user, role) === "TEACHER";
   const {
     parsedGroupId,
     isValidGroupId,
@@ -61,7 +65,7 @@ export function CourseGroupStudentPage() {
           variant="outline"
           size="medium"
           className="!h-10 w-fit !rounded-lg px-3.5"
-          onClick={() => navigate("/course-group")}
+          onClick={() => navigate(isTeacher ? "/courses" : "/course-group")}
         >
           <ArrowLeft size={16} aria-hidden="true" />
           {t("courseGroupStudent.backToClasses")}
@@ -92,7 +96,7 @@ export function CourseGroupStudentPage() {
           )}
 
           {!isLoading && !isError && !canView && isValidGroupId && (
-            <PermissionDeniedAlert
+            <PermissionDeniedState
               message={t("courseGroupStudent.noViewPermission")}
             />
           )}

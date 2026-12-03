@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { AdminHeaderPanel } from "@/shared/components/admin";
-import { PermissionDeniedAlert, QueryErrorAlert } from "@/shared/components/ui";
+import { PermissionDeniedState, QueryErrorAlert } from "@/shared/components/ui";
 import MainContentLayout from "@/shared/layout/MainContentLayout";
 import { DifficultyLevelDialog } from "@/features/catalogs/components/DifficultyLevelDialog";
 import { DifficultyLevelFiltersPanel } from "@/features/catalogs/components/DifficultyLevelFiltersPanel";
@@ -49,7 +49,7 @@ export default function DifficultyLevelPage() {
   if (!page.canView) {
     return (
       <MainContentLayout width="wide" className="w-full" hasFooter={false}>
-        <PermissionDeniedAlert
+        <PermissionDeniedState
           className="m-6"
           message={t("difficultyLevelPage.noViewPermission")}
         />

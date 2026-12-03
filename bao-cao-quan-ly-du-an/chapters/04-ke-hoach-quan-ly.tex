@@ -1,0 +1,1073 @@
+\chapter{Kế hoạch quản lý dự án}
+\label{chap:ke-hoach}
+
+\section{Quản lý phạm vi}
+\subsection{Kế hoạch quản lý phạm vi}
+\subsubsection{Mục đích và phương pháp}
+Kế hoạch quản lý phạm vi giúp nhóm xác định rõ các chức năng cần hoàn thành cho VinaClass, liên kết yêu cầu với sản phẩm bàn giao và kiểm soát các thay đổi trong quá trình thực hiện. Nhóm sử dụng danh sách chức năng, PBS, TBS/WBS, OPPM, PERT và Gantt trong workbook làm căn cứ theo dõi; nội dung được đối chiếu với tài liệu nghiệp vụ và mã nguồn hiện có \cite{workbook18,nghiepvu,usecase}.
+
+\subsubsection{Quy trình kiểm soát thay đổi phạm vi}
+Khi có đề nghị thay đổi, nhóm thực hiện các bước sau:
+\begin{enumerate}
+  \item Ghi nhận nội dung, lý do và người đề nghị thay đổi.
+  \item Đối chiếu với yêu cầu và đánh giá ảnh hưởng đến đầu ra, gói WBS, người phụ trách, thời lượng và mốc Gantt.
+  \item Trao đổi trong nhóm; trường hợp ảnh hưởng lớn đến phạm vi hoặc thời hạn thì xin ý kiến giảng viên hướng dẫn trước khi chốt.
+  \item Cập nhật danh sách chức năng và các bảng WBS, PERT, Gantt, OPPM có liên quan; thông báo thay đổi cho thành viên.
+\end{enumerate}
+
+\subsection{Phạm vi sản phẩm}
+VinaClass phục vụ ba vai trò chính:
+\begin{itemize}
+  \item \textbf{Quản trị viên:} quản lý tài khoản, nhóm quyền và ma trận RBAC; danh mục môn học, chương, phân công giảng viên, lớp học, câu hỏi, độ khó, đề thi, thông báo và báo cáo thống kê.
+  \item \textbf{Giảng viên:} quản lý lớp được phân công, danh sách sinh viên, học liệu và thông báo; xây dựng ngân hàng câu hỏi, soạn/giao đề và theo dõi bài làm, kết quả, sổ điểm.
+  \item \textbf{Sinh viên:} tham gia lớp bằng mã mời, xem học liệu và thông báo, làm bài thi trực tuyến, nộp bài và tra cứu kết quả.
+\end{itemize}
+
+Danh mục chức năng của hệ thống gồm bốn nhóm chính:
+\begin{itemize}
+  \item \textbf{Đăng nhập / Đăng ký:} đăng nhập, đăng ký tài khoản và khôi phục mật khẩu.
+  \item \textbf{Quản trị hệ thống:} quản lý người dùng, quyền, danh mục đào tạo, câu hỏi, đề thi, lớp học và thống kê.
+  \item \textbf{Giáo viên / Giảng viên:} quản lý lớp giảng dạy, ngân hàng câu hỏi, đề thi, kết quả, thông báo và phân công.
+  \item \textbf{Học sinh / Sinh viên:} tham gia lớp, thực hiện bài thi, xem kết quả và theo dõi thông báo.
+\end{itemize}
+Cây phân cấp chức năng và các thao tác cụ thể được trình bày tại Phụ lục~\ref{app:danh-sach-chuc-nang}.
+
+\subsection{Phạm vi công nghệ}
+Theo OPPM, phiên bản hiện tại là ứng dụng web sử dụng React 19 và TypeScript cho giao diện, Laravel 9 và PHP 8.2 cho API, MySQL làm cơ sở dữ liệu; các phần trao đổi qua REST API theo mô hình React SPA \cite{workbook18}. Ứng dụng di động riêng và tích hợp với một hệ thống quản lý đào tạo bên ngoài chưa được xác định là đầu ra của phiên bản này.
+
+\subsection{Tiêu chí chấp nhận sản phẩm}
+Sản phẩm được đối chiếu với phạm vi chức năng đã thống nhất và các luồng của ba vai trò. Kế hoạch kiểm thử trong workbook liệt kê 85 ca cho tám phân hệ, kiểm thử liên thông từ quản trị viên đến giảng viên và sinh viên, cùng kiểm thử bảo mật và hồi quy. Việc nghiệm thu cần dựa trên kết quả chạy kiểm thử, trạng thái lỗi và hồ sơ bàn giao; số lượng ca kiểm thử trong kế hoạch không được xem là số ca đã đạt nếu chưa có kết quả thực thi \cite{workbook18}.
+
+\subsection{Giới hạn dự án}
+Phạm vi báo cáo tập trung vào ứng dụng web và các chức năng có trong danh sách nghiệp vụ. Phiên bản này chưa bao gồm ứng dụng di động riêng, kết nối đồng bộ với hệ thống đào tạo bên ngoài hoặc giám sát thi bằng thiết bị chuyên dụng. OTP email và Google OAuth phụ thuộc cấu hình dịch vụ tương ứng; chức năng ghi nhận đổi tab không thay thế các biện pháp giám sát thi chuyên dụng.
+
+\section{Work Breakdown Structure (WBS)}
+\subsection{Cấu trúc phân rã sản phẩm (PBS)}
+PBS nhóm sản phẩm bàn giao thành năm bộ: hồ sơ khởi tạo dự án, hồ sơ yêu cầu, thiết kế và phần mềm, hồ sơ kiểm thử, cùng bản triển khai và bàn giao. Mỗi nhánh trong Hình~\ref{fig:pbs-vinaclass} biểu diễn một đầu ra cần đối chiếu khi nghiệm thu; cây phân cấp đầy đủ được ghi ở Phụ lục~\ref{app:pbs-tree} \cite{pbsupdated,workbook18}.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.46\textheight,keepaspectratio]{figures/PBS_Diagram_VinaClass_2026-12-03.png}
+\caption{Cấu trúc phân rã sản phẩm PBS của VinaClass}
+\label{fig:pbs-vinaclass}
+\end{figure}
+
+\subsection{Cấu trúc phân rã công việc kỹ thuật (TBS)}
+TBS phân rã 41 gói việc theo năm giai đoạn. Giai đoạn thiết kế và phát triển gồm bốn nhóm: kiến trúc/CSDL (3.1), thiết kế giao diện (3.2), lập trình Frontend (3.3) và lập trình Backend (3.4); các gói kiểm thử, triển khai và bảo trì nằm ở các giai đoạn tiếp theo. Cây phân cấp các gói việc theo đúng sơ đồ TBS hiện có được ghi ở Phụ lục~\ref{app:tbs-tree} \cite{tbsupdated,workbook18}.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.46\textheight,keepaspectratio]{figures/TBS_Diagram_VinaClass_2026-12-02.png}
+\caption{Cấu trúc phân rã công việc kỹ thuật TBS của VinaClass}
+\label{fig:tbs-vinaclass}
+\end{figure}
+
+\section{Quản lý tiến độ}
+\subsection{Kế hoạch quản lý tiến độ}
+\subsubsection{Mô hình Scrum và vai trò}
+Dự án dự kiến áp dụng Scrum để quản lý Product Backlog, lập kế hoạch, rà soát kết quả và điều chỉnh công việc. Để bám sát OPPM, kế hoạch dưới đây được chia theo năm Sprint tương ứng với năm nhóm công việc chính: xác định dự án (W1), phân tích yêu cầu (W2), thiết kế và phát triển (W3--W6), kiểm thử hệ thống (W7), triển khai và bảo trì (W8). Thời lượng từng Sprint theo phân bổ trong OPPM, không giả định mỗi Sprint đều kéo dài hai tuần. Nhóm dự kiến phân vai như sau:
+\begin{itemize}
+  \item \textbf{Product Owner -- Danh Thị Ngọc Châu:} làm rõ nhu cầu của ba vai trò người dùng, duy trì Product Backlog, sắp xếp độ ưu tiên và xác nhận đầu ra Sprint theo tiêu chí chấp nhận.
+  \item \textbf{Scrum Master -- Trần Thanh Quy:} điều phối các sự kiện Scrum, hỗ trợ nhóm xử lý trở ngại và theo dõi việc thực hiện mục tiêu Sprint. Trần Thanh Quy đồng thời tham gia phát triển các phần việc được giao trong OPPM.
+  \item \textbf{Development Team -- năm thành viên:} Trần Thanh Quy, Nguyễn Ngọc Thiên Ân, Danh Thị Ngọc Châu, Lê Hữu Huy và Khưu Minh Đức cùng tự tổ chức công việc, thiết kế, lập trình, tích hợp và kiểm thử Increment. Phân công chuyên môn chi tiết trình bày tại Mục~\ref{tab:phan-cong}.
+\end{itemize}
+
+\subsubsection{Sự kiện và tài liệu Scrum}
+Đầu mỗi Sprint, nhóm dự kiến tổ chức Sprint Planning: Product Owner trình bày các hạng mục ưu tiên, cả nhóm thống nhất Sprint Goal, chọn phạm vi phù hợp với năng lực và phân rã thành nhiệm vụ. Trong các ngày làm việc, Daily Scrum kéo dài tối đa 15 phút để Development Team kiểm tra tiến độ hướng đến Sprint Goal, điều chỉnh kế hoạch trong ngày và nêu trở ngại cần hỗ trợ. Cuối Sprint, Sprint Review trình diễn Increment cho người hướng dẫn hoặc đại diện người dùng, đối chiếu tiêu chí chấp nhận và ghi nhận phản hồi vào Product Backlog; Sprint Retrospective giúp nhóm xác định điều đã làm tốt, vướng mắc và hành động cải tiến cho Sprint kế tiếp.
+
+\begin{itemize}
+  \item \textbf{Product Backlog:} danh sách yêu cầu và tính năng của VinaClass, được ưu tiên theo nhu cầu ba vai trò và liên kết với các hoạt động OPPM.
+  \item \textbf{Sprint Backlog:} các mã hoạt động OPPM được nhóm chọn cho Sprint, kèm người phụ trách, công việc cần làm và tiêu chí hoàn thành.
+  \item \textbf{Increment:} phần chức năng đã tích hợp sau Sprint. Một hạng mục được xem là hoàn thành khi đáp ứng tiêu chí chấp nhận, mã nguồn đã tích hợp, kiểm thử liên quan đạt và không còn lỗi mức Blocker/Critical chưa được xử lý.
+  \item \textbf{Công cụ theo dõi:} OPPM quản lý mục tiêu, hoạt động và người phụ trách; PERT ghi thời lượng và quan hệ tiền nhiệm; Gantt thể hiện lịch; báo cáo tiến độ ghi kết quả và vấn đề phát sinh \cite{workbook18}.
+\end{itemize}
+
+\subsubsection{Kế hoạch Sprint theo nhóm công việc chính}
+Mỗi Sprint dưới đây nêu mục tiêu, hoạt động OPPM, sản phẩm đầu ra và điều kiện nghiệm thu. Các điều kiện là tiêu chí dự kiến để rà soát trong Sprint Review; chúng không khẳng định các đầu ra đã hoàn thành.
+
+\textbf{Sprint 1 (W1) -- Xác định dự án}\par\nopagebreak[4]
+\textbf{-- Mục tiêu:} thống nhất bài toán khảo thí trực tuyến, phạm vi sản phẩm và các điều kiện triển khai ban đầu.\par
+\textbf{-- Phạm vi công việc (mã OPPM):} hoạt động 1.1--1.3.\par
+\textbf{-- Kết quả đầu ra:}
+\begin{itemize}
+  \item Báo cáo khảo sát hiện trạng và mô tả thực trạng bài toán khảo thí trực tuyến.
+  \item Tài liệu phạm vi nghiệp vụ, các ràng buộc kỹ thuật và nhóm đối tượng sử dụng hệ thống.
+  \item Bảng dự toán kinh phí và kế hoạch phân bổ nguồn lực ban đầu, trong đó các khoản chưa đủ căn cứ được đánh dấu chờ xác nhận.
+\end{itemize}
+\textbf{-- Tiêu chí nghiệm thu:}
+\begin{itemize}
+  \item Bài toán, mục tiêu, phạm vi chức năng và ràng buộc kỹ thuật được mô tả nhất quán với hệ thống VinaClass.
+  \item Nhu cầu của quản trị viên, giảng viên và sinh viên được xác định làm cơ sở phân tích yêu cầu.
+  \item Dự toán phân biệt rõ thông tin đã có căn cứ và thông tin còn cần xác nhận; không tự gán số tiền cho khoản chưa có dữ liệu.
+\end{itemize}
+
+\textbf{Sprint 2 (W2) -- Phân tích yêu cầu}\par\nopagebreak[4]
+\textbf{-- Mục tiêu:} chuyển phạm vi sản phẩm thành yêu cầu chức năng, phi chức năng và luồng nghiệp vụ có thể thiết kế, phát triển, kiểm thử.\par
+\textbf{-- Phạm vi công việc (mã OPPM):} hoạt động 2.1--2.4.\par
+\textbf{-- Kết quả đầu ra:}
+\begin{itemize}
+  \item Danh sách nhu cầu của ba vai trò: sinh viên, giảng viên và quản trị viên.
+  \item Tài liệu SRS cho tám phân hệ cốt lõi; yêu cầu phi chức năng gồm OTP email, kiểm soát phiên và ghi nhận hành vi chuyển tab trong khi thi.
+  \item Sổ đăng ký rủi ro ban đầu với chủ sở hữu, mức độ và hướng xử lý cho các rủi ro chính.
+  \item Sơ đồ Use Case và Sequence Diagram thể hiện các luồng nghiệp vụ chính.
+\end{itemize}
+\textbf{-- Tiêu chí nghiệm thu:}
+\begin{itemize}
+  \item Yêu cầu được gắn với vai trò sử dụng và phân hệ tương ứng; các yêu cầu phi chức năng có mô tả đủ rõ để xây dựng ca kiểm thử.
+  \item SRS bao quát tám phân hệ cốt lõi; các luồng đăng nhập, quản lý lớp/học liệu, tạo câu hỏi và đề thi, làm bài, nộp bài và xem kết quả được mô hình hóa.
+  \item Use Case, Sequence Diagram và SRS không mâu thuẫn về tác nhân, dữ liệu đầu vào và kết quả của luồng.
+\end{itemize}
+
+\textbf{Sprint 3 (W3--W6) -- Thiết kế và phát triển}\par\nopagebreak[4]
+\textbf{-- Mục tiêu:} xây dựng và tích hợp ứng dụng web VinaClass theo phạm vi của ba vai trò và tám phân hệ.\par
+\textbf{-- Phạm vi công việc (mã OPPM):} hoạt động 3.1.1--3.4.8; hai gói kiến trúc và CSDL chưa được OPPM gán tuần.\par
+\textbf{-- Kết quả đầu ra:}
+\begin{itemize}
+  \item Tài liệu kiến trúc React SPA, Laravel REST API và MySQL; sơ đồ ERD, từ điển dữ liệu, ràng buộc/index và kế hoạch migration/seed.
+  \item Thiết kế giao diện đăng nhập/xác thực, quản trị viên, giảng viên và sinh viên; giao diện phòng thi có đếm ngược, lưu ngầm, cảnh báo tab và hiển thị bảng điểm.
+  \item Giao diện React và API Laravel được tích hợp với MySQL; bao gồm xác thực OTP/Google OAuth, hồ sơ và phiên, phân quyền RBAC v2, đào tạo, lớp học, roster, học liệu và thông báo.
+  \item Các chức năng ngân hàng câu hỏi, phương án trả lời, độ khó, cấu hình và sinh đề theo ma trận; thi trực tuyến, tự chấm, ghi nhật ký vi phạm; kết quả, sổ điểm và báo cáo xuất Excel.
+\end{itemize}
+\textbf{-- Tiêu chí nghiệm thu:}
+\begin{itemize}
+  \item Tài liệu kiến trúc và ERD thể hiện nhất quán ranh giới React SPA, Laravel API, MySQL, xác thực và phân quyền; cấu trúc dữ liệu có khóa/ràng buộc/index phù hợp.
+  \item Người dùng thuộc từng vai trò chỉ truy cập được chức năng phù hợp; dữ liệu tạo mới và cập nhật được lưu, truy xuất qua các API tương ứng.
+  \item Quản trị viên có thể cấu hình danh mục, lớp và phân công; giảng viên có thể quản lý học liệu, câu hỏi và đề thi; sinh viên có thể tham gia lớp, làm bài, nộp bài và tra cứu kết quả.
+  \item Luồng thi thể hiện đúng thời gian, lưu bài, nộp bài, chấm điểm và ghi nhận sự kiện chuyển tab theo yêu cầu; kết quả được phản ánh trong sổ điểm/báo cáo.
+  \item Các chức năng giao diện và API đã được tích hợp; lỗi phát hiện trong kiểm thử chức năng được ghi nhận để xử lý trước kiểm thử hệ thống.
+\end{itemize}
+
+\textbf{Sprint 4 (W7) -- Kiểm thử hệ thống}\par\nopagebreak[4]
+\textbf{-- Mục tiêu:} xác minh các chức năng tích hợp theo yêu cầu, phát hiện lỗi và đánh giá mức sẵn sàng trước triển khai.\par
+\textbf{-- Phạm vi công việc (mã OPPM):} hoạt động 4.1--4.5.\par
+\textbf{-- Kết quả đầu ra:}
+\begin{itemize}
+  \item Test Plan theo ba vai trò và tám phân hệ; bộ 85 Test Case được liệt kê trong kế hoạch kiểm thử của workbook, cùng dữ liệu kiểm thử tương ứng.
+  \item Biên bản/kết quả kiểm thử tích hợp End-to-End, kiểm thử bảo mật và kiểm thử hồi quy.
+  \item Bug log có mức độ, trạng thái, người xử lý và liên kết tới ca kiểm thử liên quan.
+\end{itemize}
+\textbf{-- Tiêu chí nghiệm thu:}
+\begin{itemize}
+  \item Ca kiểm thử được chạy và ghi kết quả Pass/Fail/Blocked; lỗi phát hiện có mô tả bước tái hiện và mức độ ưu tiên.
+  \item Các luồng xác thực OTP, phân quyền RBAC, cấu hình đề, làm bài trực tuyến, nộp bài và xem kết quả được kiểm tra liên thông.
+  \item Kiểm thử bao gồm các trường hợp chuyển tab và giới hạn thử OTP; sau khi sửa lỗi, các ca hồi quy liên quan được chạy lại.
+  \item Không còn lỗi Blocker/Critical chưa được xử lý khi chuyển sang triển khai; ngoại lệ (nếu có) phải được ghi nhận trong hồ sơ.
+\end{itemize}
+
+\textbf{Sprint 5 (W8) -- Triển khai và bảo trì}\par\nopagebreak[4]
+\textbf{-- Mục tiêu:} chuẩn bị môi trường, đưa phiên bản lên máy chủ, hoàn thiện hướng dẫn vận hành và hồ sơ bàn giao.\par
+\textbf{-- Phạm vi công việc (mã OPPM):} hoạt động 5.1--5.8.\par
+\textbf{-- Kết quả đầu ra:}
+\begin{itemize}
+  \item Môi trường Linux/Nginx/PHP 8.2/MySQL 8.0; dữ liệu được migration và khởi tạo bằng seed, kèm kết quả Smoke Test.
+  \item Hướng dẫn sử dụng theo ba vai trò; cấu hình Logging/Monitoring, cảnh báo, sao lưu và khôi phục cơ sở dữ liệu.
+  \item Kết quả đánh giá hiệu năng/kiểm thử tải, danh sách bản vá sau triển khai và hồ sơ nghiệm thu kỹ thuật, thủ tục pháp lý của đề tài.
+\end{itemize}
+\textbf{-- Tiêu chí nghiệm thu:}
+\begin{itemize}
+  \item Ứng dụng khởi động trên môi trường triển khai; kết nối cơ sở dữ liệu, migration và seed hoàn tất; Smoke Test cho các luồng chính đạt.
+  \item Hướng dẫn bao quát thao tác của sinh viên, giảng viên và quản trị viên; các cấu hình giám sát và quy trình sao lưu/khôi phục được bàn giao.
+  \item Kết quả kiểm thử tải, tối ưu và bản vá được ghi nhận; hồ sơ nghiệm thu/bàn giao có danh mục tài liệu và các vấn đề còn tồn tại (nếu có).
+\end{itemize}
+
+\subsection{Danh sách hoạt động theo OPPM}
+Danh sách OPPM gồm 41 hoạt động thuộc năm giai đoạn, kèm mã công việc, Sprint (S), tuần thực hiện (W) và phân công \cite{workbook18}. Các ký hiệu dùng trong bảng:
+\begin{itemize}
+  \item \textbf{S1--S5}: Sprint 1--Sprint 5.
+  \item \textbf{W1--W8}: tuần theo OPPM.
+  \item \textbf{A}: người phụ trách chính; \textbf{B}: người phối hợp.
+  \item \textbf{TQ}: Trần Thanh Quy.
+  \item \textbf{TA}: Nguyễn Ngọc Thiên Ân.
+  \item \textbf{NC}: Danh Thị Ngọc Châu.
+  \item \textbf{MĐ}: Khưu Minh Đức.
+  \item \textbf{HH}: Lê Hữu Huy.
+\end{itemize}
+\begin{ReportLongTable}{Danh sách hoạt động, Sprint và tuần thực hiện theo OPPM}{tab:oppm-hoat-dong}{|C{1cm}|L{8.5cm}|C{0.7cm}|C{0.7cm}|L{4.5cm}|}
+\hline
+\textbf{Mã} & \textbf{Hoạt động} & \textbf{S} & \textbf{W} & \textbf{Phân công}\\
+\hline
+\endfirsthead
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\multicolumn{5}{|l|}{\textbf{1. Xác định dự án}}\\
+\hline
+1.1 & Khảo sát hiện trạng \& thực trạng bài toán khảo thí trực tuyến & S1 & W1 & TQ (A), NC (B)\\
+\hline
+1.2 & Xác định phạm vi nghiệp vụ và ràng buộc kỹ thuật hệ thống & S1 & W1 & TQ (A), NC (B)\\
+\hline
+1.3 & Lập dự toán MVP, kế hoạch quản lý chi phí, phân bổ nguồn lực và kiểm soát sai lệch & S1 & W1 & TQ (A), NC (B)\\
+\hline
+\multicolumn{5}{|l|}{\textbf{2. Phân tích yêu cầu}}\\
+\hline
+2.1 & Thu thập nhu cầu người dùng theo 3 vai trò (Sinh viên, Giảng viên, Quản trị viên) & S2 & W2 & NC (A)\\
+\hline
+2.2 & Phân tích yêu cầu phi chức năng và lập sổ đăng ký rủi ro ban đầu & S2 & W2 & TQ (A), TA (B), NC (B)\\
+\hline
+2.3 & Phân tích đặc tả yêu cầu chức năng (SRS) theo 8 phân hệ cốt lõi & S2 & W2 & NC (A)\\
+\hline
+2.4 & Xây dựng đặc tả Use Case và mô hình hóa luồng nghiệp vụ (Sequence Diagram) & S2 & W2 & NC (A)\\
+\hline
+\multicolumn{5}{|l|}{\textbf{3. Thiết kế và phát triển}}\\
+\hline
+3.1.1 & Kiến trúc hệ thống: React SPA, Laravel API, MySQL, RBAC, tích hợp \& triển khai & S3 & W3 & TQ (A), TA (B), NC (B), MĐ (B), HH (B)\\
+\hline
+3.1.2 & CSDL MySQL: ERD, từ điển dữ liệu, khóa/index, migration/seed & S3 & W3 & TQ (A), TA (B), NC (B), MĐ (B), HH (B)\\
+\hline
+3.2.1 & Thiết kế giao diện Đăng ký / Đăng nhập OTP / Quên mật khẩu \& Hồ sơ cá nhân & S3 & W3 & TQ (A)\\
+\hline
+3.2.2 & Thiết kế giao diện Quản trị viên (Người dùng, Ma trận quyền RBAC v2, Danh mục, Phân công) & S3 & W3 & TQ (A), TA (B), NC (B), HH (B)\\
+\hline
+3.2.3 & Thiết kế giao diện Giảng viên (Lớp học phần, Ngân hàng câu hỏi, Soạn và cấu hình đề thi) & S3 & W3 & TQ (A), MĐ (B), HH (B)\\
+\hline
+3.2.4 & Thiết kế giao diện Sinh viên \& Phòng thi trực tuyến (Đếm ngược, Lưu ngầm, Cảnh báo tab, Bảng điểm) & S3 & W3 & TQ (A), MĐ (B), HH (B)\\
+\hline
+3.3.1 & Frontend dùng chung — Đăng ký/Đăng nhập, OTP email, Quên mật khẩu, Google OAuth \& Hồ sơ & S3 & W4 & TQ (A)\\
+\hline
+3.3.2 & Frontend Quản trị — Báo cáo \& Thống kê: Kết quả học tập; Hoạt động đề thi; Lớp học \& sĩ số; Ngân hàng câu hỏi & S3 & W4 & TQ (B), MĐ (A)\\
+\hline
+3.3.3 & Frontend Quản trị — Đào tạo: Lớp học; Môn học; Phân công giảng viên & S3 & W5 & TQ (B), NC (A), HH (A)\\
+\hline
+3.3.4 & Frontend Quản trị — Học liệu \& Kiểm tra: Câu hỏi; Độ khó; Đề thi & S3 & W5 & TQ (B), TA (A)\\
+\hline
+3.3.5 & Frontend Quản trị — Tài khoản \& Quyền: Người dùng; Nhóm quyền; Ma trận quyền & S3 & W5 & TQ (A)\\
+\hline
+3.3.6 & Frontend Quản trị — Giao tiếp: Thông báo & S3 & W6 & TQ (B), NC (A)\\
+\hline
+3.3.7 & Frontend Giáo viên \& Sinh viên — lớp học, học liệu, câu hỏi, đề thi, làm bài \& kết quả & S3 & W6 & TQ (B), HH (A)\\
+\hline
+3.4.1 & Backend API — Xác thực, OTP email, Google OAuth, hồ sơ \& quản lý phiên & S3 & W4 & TQ (A)\\
+\hline
+3.4.2 & Backend API — Người dùng, nhóm quyền, ma trận RBAC v2 \& quyền ngoại lệ & S3 & W4 & TQ (A)\\
+\hline
+3.4.3 & Backend API — Đào tạo: môn học, chương \& phân công giảng dạy & S3 & W5 & TQ (B), NC (A)\\
+\hline
+3.4.4 & Backend API — Lớp học: tham gia lớp, roster, học liệu \& thông báo & S3 & W5 & TQ (B), NC (A), MĐ (A), HH (A)\\
+\hline
+3.4.5 & Backend API — Ngân hàng câu hỏi, phương án đáp án \& độ khó & S3 & W5 & TQ (B), MĐ (A)\\
+\hline
+3.4.6 & Backend API — Đề thi, cấu hình kiểm tra \& sinh đề theo ma trận & S3 & W6 & TQ (B), TA (A)\\
+\hline
+3.4.7 & Backend API — Thi trực tuyến: lượt thi, thời gian, tự chấm \& log vi phạm & S3 & W6 & TQ (B), TA (A)\\
+\hline
+3.4.8 & Backend API — Kết quả, sổ điểm, báo cáo \& thống kê (xuất Excel) & S3 & W6 & TQ (B), TA (A), MĐ (A)\\
+\hline
+\multicolumn{5}{|l|}{\textbf{4. Kiểm thử hệ thống}}\\
+\hline
+4.1 & Lập kế hoạch kiểm thử (Test Plan) theo 3 vai trò và 8 phân hệ & S4 & W7 & TA (A)\\
+\hline
+4.2 & Xây dựng Test Case chi tiết (Auth OTP, RBAC v2, Soạn đề ma trận, Làm bài trực tuyến) & S4 & W7 & TA (B), NC (A)\\
+\hline
+4.3 & Kiểm thử chức năng tích hợp hệ thống End-to-End (E2E Integration Test) & S4 & W7 & TQ (B), NC (A)\\
+\hline
+4.4 & Kiểm thử an toàn bảo mật, chống gian lận chuyển tab và chống brute-force OTP & S4 & W7 & HH (A)\\
+\hline
+4.5 & Ghi nhận, phân loại và xử lý lỗi kiểm thử (Bug Tracking \& Regression Test) & S4 & W7 & NC (A)\\
+\hline
+\multicolumn{5}{|l|}{\textbf{5. Triển khai và bảo trì}}\\
+\hline
+5.1 & Chuẩn bị môi trường máy chủ và hạ tầng triển khai (Linux, Nginx, PHP 8.2, MySQL 8.0) & S5 & W8 & TA (A), MĐ (B), HH (B)\\
+\hline
+5.2 & Thực hiện CSDL Migration, Seed dữ liệu mẫu ban đầu và chạy Smoke Test & S5 & W8 & TA (A)\\
+\hline
+5.3 & Bàn giao và biên soạn bộ tài liệu Hướng dẫn sử dụng theo 3 vai trò (SV, GV, QTV) & S5 & W8 & NC (A)\\
+\hline
+5.4 & Thiết lập nhật ký giám sát hệ thống và cảnh báo sự cố vận hành (Logging \& Monitoring) & S5 & W8 & HH (A)\\
+\hline
+5.5 & Khắc phục sự cố sau triển khai, bảo trì định kỳ và phát hành bản vá lỗi (Patch Release) & S5 & W8 & MĐ (A)\\
+\hline
+5.6 & Xây dựng quy trình sao lưu và khôi phục CSDL định kỳ (Backup \& Disaster Recovery) & S5 & W8 & TA (A)\\
+\hline
+5.7 & Đánh giá hiệu năng, kiểm thử tải (Load Testing) và tối ưu hóa hệ thống & S5 & W8 & TQ (A)\\
+\hline
+5.8 & Hoàn tất hồ sơ nghiệm thu kỹ thuật và thủ tục pháp lý đề tài tốt nghiệp & S5 & W8 & TQ (A)\\
+\hline
+\end{ReportLongTable}
+
+\subsection{Ước lượng PERT và quan hệ phụ thuộc}
+Với mỗi hoạt động, PERT sử dụng ba ước lượng thời gian: lạc quan ($O$), khả dĩ nhất ($M$) và bi quan ($P$). Thời gian kỳ vọng ($TE$) được tính theo công thức:
+\begingroup
+\setstretch{1}
+\setlength{\abovedisplayskip}{0.45em}
+\setlength{\belowdisplayskip}{0.45em}
+\begin{equation}
+TE = \frac{O + 4M + P}{6}.
+\label{eq:pert-formula}
+\end{equation}
+\endgroup
+
+Bảng~\ref{tab:pert-hoat-dong} tổng hợp mã công việc, quan hệ tiền nhiệm và các ước lượng thời gian theo workbook Excel \cite{workbook18}. Các ký hiệu trong bảng được giải thích dưới đây:
+\begin{itemize}
+  \item \textbf{Mã CV}: mã công việc.
+  \item \textbf{Trước}: mã công việc tiền nhiệm.
+  \item \textbf{TG}: thời gian thực hiện (ngày).
+  \item \textbf{O}: thời gian lạc quan (ngày).
+  \item \textbf{M}: thời gian khả dĩ nhất (ngày).
+  \item \textbf{P}: thời gian bi quan (ngày).
+  \item \textbf{TE}: thời gian kỳ vọng (ngày).
+\end{itemize}
+
+\begin{ReportLongTable}{Ước lượng PERT và công việc tiền nhiệm}{tab:pert-hoat-dong}{|C{2.0cm}|C{3.2cm}|C{2.0cm}|C{2.2cm}|C{2.2cm}|C{2.2cm}|C{2.2cm}|}
+\hline
+\textbf{Mã CV} & \textbf{Trước} & \textbf{TG} & \textbf{O} & \textbf{M} & \textbf{P} & \textbf{TE}\\
+\hline
+\endfirsthead
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+1.1 & Không có & 1 & 0,60 & 1,00 & 1,40 & 1,00\\
+\hline
+1.2 & 1.1 & 1 & 0,60 & 1,00 & 1,40 & 1,00\\
+\hline
+1.3 & 1.2 & 1 & 0,60 & 1,00 & 1,40 & 1,00\\
+\hline
+2.1 & 1.3 & 2 & 1,20 & 2,00 & 2,80 & 2,00\\
+\hline
+2.2 & 2.1 & 2 & 1,20 & 2,00 & 2,80 & 2,00\\
+\hline
+2.3 & 2.2 & 3 & 2,00 & 3,00 & 4,00 & 3,00\\
+\hline
+2.4 & 2.3 & 3 & 2,00 & 3,00 & 4,00 & 3,00\\
+\hline
+3.1.1 & 2.4 & 2 & 1,20 & 2,00 & 2,80 & 2,00\\
+\hline
+3.1.2 & 3.1.1 & 2 & 1,20 & 2,00 & 2,80 & 2,00\\
+\hline
+3.2.1 & 3.1.2 & 2 & 1,20 & 2,00 & 2,80 & 2,00\\
+\hline
+3.2.2 & 3.2.1 & 2 & 1,20 & 2,00 & 2,80 & 2,00\\
+\hline
+3.2.3 & 3.2.2 & 3 & 2,00 & 3,00 & 4,00 & 3,00\\
+\hline
+3.2.4 & 3.2.3 & 3 & 2,00 & 3,00 & 4,00 & 3,00\\
+\hline
+3.3.1 & 3.2.4 & 3 & 2,00 & 3,00 & 4,00 & 3,00\\
+\hline
+3.3.2 & 3.2.2, 3.3.1 & 4 & 2,60 & 4,00 & 5,40 & 4,00\\
+\hline
+3.3.3 & 3.2.3, 3.3.2 & 4 & 2,60 & 4,00 & 5,40 & 4,00\\
+\hline
+3.3.4 & 3.2.3, 3.3.3 & 4 & 2,60 & 4,00 & 5,40 & 4,00\\
+\hline
+3.3.5 & 3.2.3, 3.3.4 & 4 & 2,60 & 4,00 & 5,40 & 4,00\\
+\hline
+3.3.6 & 3.2.4, 3.3.5 & 5 & 3,20 & 5,00 & 6,80 & 5,00\\
+\hline
+3.3.7 & 3.2.4, 3.3.6 & 4 & 2,60 & 4,00 & 5,40 & 4,00\\
+\hline
+3.4.1 & 3.2.4 & 3 & 2,00 & 3,00 & 4,00 & 3,00\\
+\hline
+3.4.2 & 3.4.1 & 4 & 2,60 & 4,00 & 5,40 & 4,00\\
+\hline
+3.4.3 & 3.4.2 & 3 & 2,00 & 3,00 & 4,00 & 3,00\\
+\hline
+3.4.4 & 3.4.3 & 4 & 2,60 & 4,00 & 5,40 & 4,00\\
+\hline
+3.4.5 & 3.4.3 & 4 & 2,60 & 4,00 & 5,40 & 4,00\\
+\hline
+3.4.6 & 3.4.4, 3.4.5 & 4 & 2,60 & 4,00 & 5,40 & 4,00\\
+\hline
+3.4.7 & 3.4.6 & 5 & 3,20 & 5,00 & 6,80 & 5,00\\
+\hline
+3.4.8 & 3.4.7 & 3 & 2,00 & 3,00 & 4,00 & 3,00\\
+\hline
+4.1 & 3.3.7, 3.4.8 & 2 & 1,20 & 2,00 & 2,80 & 2,00\\
+\hline
+4.2 & 4.1 & 3 & 2,00 & 3,00 & 4,00 & 3,00\\
+\hline
+4.3 & 4.2 & 4 & 2,60 & 4,00 & 5,40 & 4,00\\
+\hline
+4.4 & 4.3 & 3 & 2,00 & 3,00 & 4,00 & 3,00\\
+\hline
+4.5 & 4.4 & 4 & 2,60 & 4,00 & 5,40 & 4,00\\
+\hline
+5.1 & 4.5 & 2 & 1,20 & 2,00 & 2,80 & 2,00\\
+\hline
+5.2 & 5.1 & 2 & 1,20 & 2,00 & 2,80 & 2,00\\
+\hline
+5.3 & 5.2 & 4 & 2,60 & 4,00 & 5,40 & 4,00\\
+\hline
+5.4 & 5.2 & 3 & 2,00 & 3,00 & 4,00 & 3,00\\
+\hline
+5.5 & 5.4 & 5 & 3,20 & 5,00 & 6,80 & 5,00\\
+\hline
+5.6 & 5.4 & 3 & 2,00 & 3,00 & 4,00 & 3,00\\
+\hline
+5.7 & 5.5, 5.6 & 4 & 2,60 & 4,00 & 5,40 & 4,00\\
+\hline
+5.8 & 5.3, 5.7 & 4 & 2,60 & 4,00 & 5,40 & 4,00\\
+\hline
+\end{ReportLongTable}
+
+\subsection{Lịch Gantt theo giai đoạn}
+Bảng dưới đây tổng hợp khoảng thời gian của năm giai đoạn theo ngày bắt đầu và thời lượng trong Gantt; ngày kết thúc được tính gồm cả ngày bắt đầu. Lịch Gantt kéo dài từ 14/09/2026 đến 15/11/2026, trong khi OPPM phân bổ hoạt động theo W1--W8 từ 06/10/2026 đến 24/11/2026. OPPM thể hiện kế hoạch theo Sprint và tuần, còn Gantt thể hiện lịch theo ngày của từng giai đoạn \cite{workbook18}.
+
+\begin{ReportTable}{Tóm tắt lịch Gantt theo giai đoạn}{tab:gantt-w8}{|L{3.2cm}|C{2.6cm}|C{2.6cm}|L{6.8cm}|}
+\hline
+\textbf{Giai đoạn} & \textbf{Bắt đầu} & \textbf{Kết thúc} & \textbf{Mã hoạt động}\\
+\hline
+1. Xác định dự án & 14/09/2026 & 18/09/2026 & 1.1--1.3\\
+\hline
+2. Phân tích yêu cầu & 20/09/2026 & 27/09/2026 & 2.1--2.4\\
+\hline
+3. Thiết kế và phát triển & 28/09/2026 & 01/11/2026 & 3.1.1--3.4.8\\
+\hline
+4. Kiểm thử hệ thống & 31/10/2026 & 08/11/2026 & 4.1--4.5\\
+\hline
+5. Triển khai và bảo trì & 07/11/2026 & 15/11/2026 & 5.1--5.8\\
+\hline
+\end{ReportTable}
+
+\subsection{Theo dõi và cập nhật tiến độ}
+Tại thời điểm tổng hợp ngày 02/12/2026, báo cáo tiến độ ghi nhận 41 hoạt động OPPM: 12 hoạt động hoàn thành, 20 hoạt động đúng tiến độ, bảy hoạt động đang thực hiện và hai hoạt động cần xác nhận. Tám dòng đối chiếu chức năng theo vai trò được ghi riêng, không cộng vào 41 hoạt động OPPM. Do hạn OPPM là 24/11/2026, nhóm cần đối chiếu các trạng thái với ngày bắt đầu/kết thúc thực tế để xác định phần chậm hoặc còn tồn đọng. Trạng thái “đúng tiến độ” không đồng nghĩa với công việc đã hoàn thành \cite{workbook18}.
+
+Khi rà soát kế hoạch, nhóm cập nhật trạng thái và ngày thực tế theo từng mã hoạt động, kiểm tra quan hệ tiền nhiệm và ghi nhận ảnh hưởng đến W1--W8. Nếu thay đổi thời lượng hoặc phụ thuộc, cần tính lại PERT và cập nhật biểu đồ Gantt.
+
+\section{Quản lý nguồn lực}
+\subsection{Kế hoạch nguồn lực}
+Nhóm dự án gồm năm sinh viên. Cơ cấu nguồn lực được tổ chức theo các vai trò cần thiết để lập kế hoạch, phân tích, thiết kế, phát triển, kiểm thử và triển khai VinaClass. Các vị trí chuyên môn được phân công kiêm nhiệm trong nhóm, không phải định biên nhân sự độc lập \cite{workbook18}.
+
+\subsubsection{Cơ cấu tổ chức dự án}
+\noindent Project Manager (PM) (1)\par
+\hspace*{1em}\texttt{|---} Business Analyst (BA) (1)\par
+\hspace*{1em}\texttt{|---} Technical Lead (kiêm nhiệm)\par
+\hspace*{2em}\texttt{| \quad |---} Development Team (5)\par
+\hspace*{3em}\texttt{| \quad | \quad |---} Frontend development\par
+\hspace*{3em}\texttt{| \quad | \quad |---} Backend/API development\par
+\hspace*{3em}\texttt{`---} Database design\par
+\hspace*{1em}\texttt{|---} UI/UX Designer (kiêm nhiệm)\par
+\hspace*{1em}\texttt{|---} Security Specialist (kiêm nhiệm)\par
+\hspace*{1em}\texttt{|---} QA/Tester (kiêm nhiệm)\par
+\hspace*{1em}\texttt{`---} DevOps Engineer (kiêm nhiệm)\par
+\smallskip
+Các vai trò thể hiện những năng lực cần có trong dự án. Development Team gồm năm thành viên; các mảng Frontend, Backend, cơ sở dữ liệu, kiểm thử và triển khai được phối hợp theo phạm vi công việc trong WBS và OPPM \cite{workbook18}.
+
+\subsubsection{Ma trận RACI}
+Ma trận dưới đây thể hiện trách nhiệm của từng vai trò trong các hoạt động chính của dự án.
+\par\medskip
+\noindent\textbf{Chú thích:}\par
+\begin{itemize}
+  \item \textbf{PM:} Project Manager (quản lý dự án).
+  \item \textbf{BA:} Business Analyst (phân tích nghiệp vụ).
+  \item \textbf{TL:} Technical Lead (trưởng nhóm kỹ thuật).
+  \item \textbf{FE:} Frontend Developer (phát triển giao diện).
+  \item \textbf{BE:} Backend Developer (phát triển máy chủ/API).
+  \item \textbf{DB:} Database Designer (thiết kế cơ sở dữ liệu).
+  \item \textbf{UX:} UI/UX Designer.
+  \item \textbf{SEC:} Security Specialist.
+  \item \textbf{QA:} Quality Assurance.
+  \item \textbf{DevOps:} Development and Operations (triển khai và vận hành).
+  \item \textbf{RACI:} \textbf{R} = Responsible (trực tiếp thực hiện); \textbf{A} = Accountable (chịu trách nhiệm cuối cùng); \textbf{C} = Consulted (được tham vấn); \textbf{I} = Informed (được thông báo).
+\end{itemize}
+
+\begin{ReportTable}[H]{Ma trận RACI theo vai trò dự án}{tab:raci-nguon-luc}{|L{3.4cm}|C{1.05cm}|C{1.05cm}|C{1.05cm}|C{1.05cm}|C{1.05cm}|C{1.05cm}|C{1.05cm}|C{1.05cm}|C{1.05cm}|C{1.25cm}|}
+\hline
+\textbf{Hoạt động} & \textbf{PM} & \textbf{BA} & \textbf{TL} & \textbf{FE} & \textbf{BE} & \textbf{DB} & \textbf{UX} & \textbf{SEC} & \textbf{QA} & \textbf{DevOps}\\
+\hline
+Khởi động và lập kế hoạch & A/R & C & C & I & I & I & I & I & I & I\\
+\hline
+Phân tích yêu cầu & C & A/R & C & I & I & I & C & I & C & I\\
+\hline
+Thiết kế kiến trúc và CSDL & C & C & A & C & C & R & C & I & I & C\\
+\hline
+Thiết kế giao diện & C & C & C & C & I & I & A/R & I & C & I\\
+\hline
+Phát triển Frontend & I & C & A & R & C & C & C & I & C & I\\
+\hline
+Phát triển Backend và API & I & C & A & C & R & R & I & C & C & C\\
+\hline
+Kiểm thử và bảo mật & I & C & C & C & C & C & I & R & A/R & C\\
+\hline
+Triển khai và bàn giao & A & I & C & C & C & C & I & C & C & R\\
+\hline
+\end{ReportTable}
+
+\subsection{Yêu cầu nguồn lực}
+\subsubsection{Nguồn lực con người}
+Các bảng sau xác định số lượng vai trò và kỹ năng cần vận dụng để thực hiện đồ án. Một số vai trò chuyên môn được kiêm nhiệm trong nhóm năm sinh viên.
+Trong cột SL, “1 (kiêm nhiệm)” nghĩa là một thành viên đảm nhiệm vai trò đó bên cạnh vai trò khác; đây không phải nhiều người cùng làm hay nhân sự bổ sung.
+
+\subsubsection*{4.2.1.1. Đội ngũ quản lý và phân tích}
+\begin{ReportTable}[H]{Nguồn lực quản lý và phân tích}{tab:nguon-luc-quan-ly-phan-tich}{|L{3.0cm}|C{1.2cm}|L{5.9cm}|L{5.6cm}|}
+\hline
+\textbf{Vai trò} & \textbf{SL} & \textbf{Kỹ năng yêu cầu} & \textbf{Năng lực cần vận dụng}\\
+\hline
+Project Manager & 1 & Lập kế hoạch, theo dõi tiến độ, điều phối nhóm và quản lý rủi ro. & Theo dõi tình trạng công việc, phối hợp xử lý trở ngại và tổng hợp tiến độ.\\
+\hline
+Business Analyst & 1 & Thu thập yêu cầu, phân tích nghiệp vụ, mô hình hóa bằng SRS và Use Case. & Làm rõ nhu cầu, phân tích quy trình và xác nhận yêu cầu chức năng.\\
+\hline
+Technical Lead & 1 (kiêm nhiệm) & Kiến trúc phần mềm, tích hợp hệ thống, thiết kế API và cơ sở dữ liệu. & Rà soát giải pháp kỹ thuật và hỗ trợ thống nhất cách triển khai giữa các phân hệ.\\
+\hline
+\end{ReportTable}
+
+\subsubsection*{4.2.1.2. Đội ngũ thiết kế}
+\begin{ReportTable}[H]{Nguồn lực thiết kế}{tab:nguon-luc-thiet-ke}{|L{3.0cm}|C{1.2cm}|L{5.9cm}|L{5.6cm}|}
+\hline
+\textbf{Vai trò} & \textbf{SL} & \textbf{Kỹ năng yêu cầu} & \textbf{Năng lực cần vận dụng}\\
+\hline
+UI/UX Designer & 1 (kiêm nhiệm) & Thiết kế luồng người dùng, wireframe, giao diện web và trải nghiệm theo vai trò. & Tạo giao diện nhất quán, dễ sử dụng và phù hợp yêu cầu của quản trị viên, giảng viên, sinh viên.\\
+\hline
+Database Designer & 1 (kiêm nhiệm) & Mô hình hóa dữ liệu, thiết kế bảng và quan hệ trong MySQL. & Xây dựng cấu trúc dữ liệu hỗ trợ các phân hệ và bảo đảm tính nhất quán.\\
+\hline
+\end{ReportTable}
+
+\subsubsection*{4.2.1.3. Đội ngũ phát triển}
+\begin{ReportTable}[H]{Nguồn lực phát triển}{tab:nguon-luc-phat-trien}{|L{3.0cm}|C{1.2cm}|L{5.9cm}|L{5.6cm}|}
+\hline
+\textbf{Vai trò} & \textbf{SL} & \textbf{Kỹ năng yêu cầu} & \textbf{Năng lực cần vận dụng}\\
+\hline
+Development Team (Web) & 5 & React, TypeScript, Laravel, PHP, MySQL, REST API. & Phát triển và tích hợp các phân hệ đào tạo, lớp học, ngân hàng câu hỏi, thi trực tuyến và kết quả theo kế hoạch.\\
+\hline
+DevOps Engineer & 1 (kiêm nhiệm) & Cấu hình môi trường Linux/Nginx, quy trình triển khai và theo dõi ứng dụng. & Chuẩn bị môi trường, hỗ trợ phát hành và phối hợp xử lý sự cố vận hành.\\
+\hline
+\end{ReportTable}
+
+\subsubsection*{4.2.1.4. Đội ngũ kiểm thử và chất lượng}
+\begin{ReportTable}[H]{Nguồn lực kiểm thử và chất lượng}{tab:nguon-luc-kiem-thu}{|L{3.0cm}|C{1.2cm}|L{5.9cm}|L{5.6cm}|}
+\hline
+\textbf{Vai trò} & \textbf{SL} & \textbf{Kỹ năng yêu cầu} & \textbf{Năng lực cần vận dụng}\\
+\hline
+QA/Tester & 1 (kiêm nhiệm) & Lập test case, kiểm thử chức năng, tích hợp, hồi quy và ghi nhận lỗi. & Đối chiếu kết quả với yêu cầu, phân loại lỗi và kiểm tra lại sau khi sửa.\\
+\hline
+Security Specialist & 1 (kiêm nhiệm) & Rà soát xác thực, phân quyền, phiên đăng nhập và các tình huống an toàn cơ bản. & Nhận diện rủi ro bảo mật trong phạm vi ứng dụng và ghi nhận vấn đề cần xử lý.\\
+\hline
+\end{ReportTable}
+
+\subsubsection{Nguồn lực vật chất}
+Nguồn lực vật chất được xác định theo công nghệ và môi trường triển khai trong WBS. Nhóm sử dụng thiết bị và công cụ hiện có; các khoản nâng cấp hoặc dịch vụ bổ sung là giả định trong mục Quản lý chi phí. Nhà cung cấp dịch vụ cloud chưa được chốt \cite{workbook18}.
+
+\subsubsection*{4.2.2.1. Thiết bị phần cứng}
+\begin{ReportTable}[H]{Thiết bị phần cứng phục vụ dự án}{tab:thiet-bi-phan-cung}{|L{4.2cm}|L{2.4cm}|L{9.5cm}|}
+\hline
+\textbf{Loại thiết bị} & \textbf{SL} & \textbf{Mô tả}\\
+\hline
+Máy tính phát triển & Hiện có; nâng cấp 2 & Phục vụ lập trình, chạy môi trường phát triển, soạn tài liệu và phối hợp nhóm.\\
+\hline
+Thiết bị truy cập web & Hiện có; bổ sung 1 & Dùng kiểm tra giao diện và các luồng sử dụng trên trình duyệt.\\
+\hline
+Ổ cứng sao lưu & Dự kiến 1 & Lưu bản sao dữ liệu và thử quy trình khôi phục.\\
+\hline
+Máy chủ phát triển/kiểm thử & Theo môi trường được cấp hoặc thiết lập & Chạy ứng dụng và cơ sở dữ liệu trong quá trình tích hợp, kiểm thử.\\
+\hline
+\end{ReportTable}
+
+\subsubsection*{4.2.2.2. Phần mềm và công cụ}
+\begin{ReportTable}[H]{Phần mềm và công cụ sử dụng}{tab:phan-mem-cong-cu}{|L{4.2cm}|L{2.4cm}|L{9.5cm}|}
+\hline
+\textbf{Công cụ} & \textbf{SL/giấy phép} & \textbf{Mục đích}\\
+\hline
+Visual Studio Code & Theo máy phát triển & Soạn thảo mã nguồn Frontend và Backend.\\
+\hline
+DBeaver & Theo nhu cầu sử dụng & Kết nối, xem và truy vấn cơ sở dữ liệu trong quá trình phát triển.\\
+\hline
+MySQL Workbench & Theo nhu cầu sử dụng & Thiết kế mô hình dữ liệu và quản trị cơ sở dữ liệu MySQL.\\
+\hline
+Gói công cụ thiết kế giao diện & 1 tài khoản, 2 tháng & Thiết kế và rà soát bản mẫu giao diện.\\
+\hline
+Git/GitHub & Theo tài khoản nhóm & Quản lý mã nguồn, lịch sử thay đổi và phối hợp phát triển.\\
+\hline
+Workbook Excel/Google Sheets & Theo tài liệu nhóm & Lập và theo dõi WBS, OPPM, PERT, Gantt và tiến độ.\\
+\hline
+Zalo và trao đổi trực tiếp & Không áp dụng & Trao đổi và thống nhất công việc trong nhóm.\\
+\hline
+\end{ReportTable}
+
+\subsubsection*{4.2.2.3. Hạ tầng cloud}
+\begin{ReportTable}[H]{Hạ tầng cloud phục vụ triển khai}{tab:ha-tang-trien-khai}{|L{4.0cm}|L{4.0cm}|L{8.1cm}|}
+\hline
+\textbf{Dịch vụ} & \textbf{Cấu hình hoặc trạng thái} & \textbf{Mô tả}\\
+\hline
+Môi trường máy chủ & Linux, Nginx, PHP 8.2 & Cấu hình máy chủ ứng dụng được nêu trong WBS.\\
+\hline
+Cơ sở dữ liệu & MySQL 8.0 & Lưu trữ dữ liệu của hệ thống.\\
+\hline
+Dịch vụ hosting/cloud & Nhà cung cấp chưa được xác định & Môi trường triển khai ứng dụng; lựa chọn nhà cung cấp chưa có trong tài liệu hiện tại.\\
+\hline
+Email OTP và Google OAuth & Tích hợp theo cấu hình môi trường & Phục vụ xác thực tài khoản theo yêu cầu hệ thống.\\
+\hline
+Giám sát và sao lưu & Theo các gói triển khai/bảo trì trong WBS & Theo dõi vận hành, sao lưu và hỗ trợ khôi phục dữ liệu.\\
+\hline
+\end{ReportTable}
+
+\section{Quản lý nhân sự}
+Quản lý nhân sự tập trung vào khả năng tham gia, hiệu suất, sự phát triển và cách phối hợp của năm thành viên trong nhóm. Cơ cấu vai trò, yêu cầu năng lực và ma trận RACI đã được xác định ở mục Quản lý nguồn lực; phần này trình bày cách nhóm sử dụng, đánh giá và hỗ trợ nhân sự trong năm Sprint của kế hoạch hiện tại.
+
+\subsection{Lập kế hoạch nhân sự}
+\begin{itemize}
+  \item \textbf{Xác định nhu cầu:} năm thành viên đáp ứng các vai trò quản lý, phân tích, thiết kế, phát triển và kiểm thử. Một người có thể kiêm nhiệm nhiều vai trò; số vị trí trong bảng nguồn lực không được cộng thành số người của nhóm.
+  \item \textbf{Phân bổ theo Sprint:} đầu mỗi Sprint, nhóm đối chiếu backlog và OPPM với khả năng tham gia của từng thành viên, lịch học, thời hạn và kỹ năng cần dùng. Mỗi gói việc có một đầu mối chịu trách nhiệm, đầu ra và tiêu chí nghiệm thu; công việc phụ thuộc Frontend--Backend được chốt giao diện API trước khi triển khai.
+  \item \textbf{Dự phòng nhân sự:} mã nguồn, đặc tả API, dữ liệu thử và trạng thái công việc được lưu ở nơi dùng chung. Với phần việc trọng yếu, một thành viên khác tham gia rà soát để có thể tiếp nhận khi người phụ trách vắng mặt hoặc quá tải.
+  \item \textbf{Điều chỉnh tải việc:} khi khối lượng vượt khả năng của một thành viên, nhóm ưu tiên lại backlog, chia nhỏ công việc hoặc bố trí người hỗ trợ. Thay đổi người phụ trách và mốc hoàn thành được cập nhật trong OPPM, thay vì chỉ trao đổi miệng.
+\end{itemize}
+
+\subsection{Đánh giá năng lực và định hướng vai trò}
+Hai ma trận dưới đây thể hiện nhận định sơ bộ về mức độ phù hợp của từng thành viên với các vai trò dự án và mức độ am hiểu công nghệ. Kết quả giúp xác định vai trò nên đảm nhận và những năng lực cần tiếp tục bồi dưỡng.
+
+\noindent\textbf{Ký hiệu thành viên:}\par
+\begin{itemize}
+  \item \textbf{TQ}: Trần Thanh Quy.
+  \item \textbf{TA}: Nguyễn Ngọc Thiên Ân.
+  \item \textbf{NC}: Danh Thị Ngọc Châu.
+  \item \textbf{HH}: Lê Hữu Huy.
+  \item \textbf{MĐ}: Khưu Minh Đức.
+\end{itemize}
+
+\noindent\textbf{Ký hiệu vai trò:}\par
+\begin{itemize}
+  \item \textbf{PM}: Project Manager (quản lý dự án).
+  \item \textbf{BA}: Business Analyst (phân tích nghiệp vụ).
+  \item \textbf{TL}: Technical Lead (trưởng nhóm kỹ thuật).
+  \item \textbf{FE}: Frontend Developer (phát triển giao diện).
+  \item \textbf{BE}: Backend Developer (phát triển máy chủ/API).
+  \item \textbf{DB}: Database (cơ sở dữ liệu).
+  \item \textbf{UX}: User Experience (trải nghiệm người dùng).
+  \item \textbf{SEC}: Security (an toàn thông tin).
+  \item \textbf{QA}: Quality Assurance (đảm bảo chất lượng).
+  \item \textbf{DevOps}: Development and Operations (phát triển và vận hành).
+\end{itemize}
+
+\noindent\textbf{REST API:} giao diện lập trình ứng dụng theo kiến trúc REST.\par
+
+\noindent\textbf{Thang đánh giá chung cho hai ma trận kỹ năng:}\par
+\begin{itemize}
+  \item \textbf{1}: biết cơ bản, cần hỗ trợ khi thực hiện.
+  \item \textbf{2}: có thể thực hiện phần việc được giao ở mức độc lập trung bình.
+  \item \textbf{3}: thành thạo trong phạm vi được giao, có thể rà soát hoặc hỗ trợ thành viên khác.
+\end{itemize}
+
+\subsubsection{Ma trận kỹ năng theo vai trò}
+\begin{ReportTable}[H]{Ma trận kỹ năng của thành viên theo vai trò}{tab:ma-tran-ky-nang-vai-tro}{|L{2.2cm}|C{1.19cm}|C{1.19cm}|C{1.19cm}|C{1.19cm}|C{1.19cm}|C{1.19cm}|C{1.19cm}|C{1.19cm}|C{1.19cm}|C{1.19cm}|}
+\hline
+\textbf{Thành viên} & \textbf{PM} & \textbf{BA} & \textbf{TL} & \textbf{FE} & \textbf{BE} & \textbf{DB} & \textbf{UX} & \textbf{SEC} & \textbf{QA} & \shortstack{\textbf{Dev}\\\textbf{Ops}}\\
+\hline
+TQ & 3 & 2 & 3 & 3 & 2 & 2 & 3 & 2 & 2 & 2\\
+\hline
+TA & 1 & 2 & 2 & 2 & 3 & 2 & 1 & 2 & 3 & 2\\
+\hline
+NC & 1 & 3 & 2 & 2 & 3 & 2 & 1 & 2 & 3 & 1\\
+\hline
+HH & 1 & 1 & 2 & 2 & 2 & 2 & 1 & 3 & 3 & 3\\
+\hline
+MĐ & 1 & 1 & 2 & 3 & 3 & 2 & 2 & 1 & 2 & 2\\
+\hline
+\end{ReportTable}
+
+\subsubsection{Ma trận hiểu biết công nghệ}
+\begin{ReportTable}[H]{Ma trận hiểu biết công nghệ của thành viên}{tab:ma-tran-cong-nghe-thanh-vien}{|L{2.2cm}|C{1.55cm}|C{1.55cm}|C{1.55cm}|C{1.55cm}|C{1.55cm}|C{1.55cm}|C{1.55cm}|C{1.55cm}|}
+\hline
+\textbf{Thành viên} & \textbf{React} & \shortstack{\textbf{Type}\\\textbf{Script}} & \textbf{Laravel} & \textbf{PHP} & \textbf{MySQL} & \shortstack{\textbf{REST}\\\textbf{API}} & \shortstack{\textbf{QA/}\\\textbf{Security}} & \shortstack{\textbf{Dev}\\\textbf{Ops}}\\
+\hline
+TQ & 3 & 3 & 2 & 2 & 2 & 2 & 2 & 1\\
+\hline
+TA & 2 & 2 & 3 & 3 & 2 & 3 & 3 & 2\\
+\hline
+NC & 2 & 2 & 3 & 3 & 2 & 3 & 3 & 1\\
+\hline
+HH & 2 & 2 & 2 & 2 & 2 & 2 & 3 & 3\\
+\hline
+MĐ & 3 & 3 & 3 & 3 & 2 & 3 & 2 & 2\\
+\hline
+\end{ReportTable}
+\subsubsection{Nhận xét mức độ phù hợp và hướng bồi dưỡng}
+\begin{itemize}
+  \item \textbf{TQ:} điểm nổi bật ở PM, TL, FE và UX; phù hợp với điều phối dự án, dẫn dắt kỹ thuật và thiết kế trải nghiệm giao diện. Nên tiếp tục bồi dưỡng chuyên sâu về an toàn thông tin và vận hành.
+  \item \textbf{TA:} điểm cao ở BE, QA, Laravel/PHP và REST API; phù hợp với phát triển Backend/API và kiểm thử. Có thể củng cố thêm React/TypeScript để phối hợp tốt hơn ở các luồng Frontend--Backend.
+  \item \textbf{NC:} điểm nổi bật ở BA, BE và QA; phù hợp với phân tích nghiệp vụ, đặc tả yêu cầu, phát triển Backend/API và kiểm thử. Nên tiếp tục mở rộng hiểu biết về triển khai và vận hành.
+  \item \textbf{HH:} điểm cao ở SEC, QA và DevOps; phù hợp với kiểm thử, bảo mật và hỗ trợ vận hành. Có thể phát triển thêm năng lực thiết kế API và kỹ thuật Frontend/Backend.
+  \item \textbf{MĐ:} điểm nổi bật ở FE, BE, React/TypeScript và Laravel/PHP; phù hợp với phát triển phần mềm theo hướng full-stack. Nên tiếp tục bồi dưỡng về phân tích yêu cầu, bảo mật và kiểm thử.
+\end{itemize}
+
+\subsection{Đánh giá và quản lý hiệu suất}
+\subsubsection{Tiêu chí và cách chấm}
+Hiệu suất làm việc được đánh giá ở cuối mỗi Sprint dựa trên kết quả đã nghiệm thu, chất lượng bàn giao và cách phối hợp. Đầu Sprint, nhóm thống nhất đầu ra, thời hạn, giờ dự kiến và điều kiện hoàn thành; giữa Sprint ghi nhận trở ngại để có thể hỗ trợ kịp thời. Một chức năng chỉ được xem là hoàn thành khi đáp ứng tiêu chí nghiệm thu, mã nguồn đã được rà soát và các kiểm thử cần thiết đạt yêu cầu.
+
+\begin{ReportTable}[H]{Tiêu chí đánh giá hiệu suất của thành viên}{tab:tieu-chi-hieu-suat-nhan-su}{|L{3.0cm}|C{1.7cm}|L{5.6cm}|L{5.8cm}|}
+\hline
+\textbf{Tiêu chí} & \textbf{Trọng số} & \textbf{Minh chứng} & \textbf{Nội dung xem xét}\\
+\hline
+Tiến độ và chủ động báo rủi ro & 30\% & Gói việc được nghiệm thu đúng hạn; cập nhật trở ngại và giờ thực hiện. & Xét cả thay đổi yêu cầu, công việc tiền nhiệm và thời gian khả dụng.\\
+\hline
+Chất lượng bàn giao & 30\% & Test case đạt, kết quả rà soát mã nguồn, lỗi nghiêm trọng và lỗi tái xuất hiện. & Ưu tiên lỗi ảnh hưởng xác thực, phân quyền, lưu bài và chấm điểm.\\
+\hline
+Hợp tác & 20\% & Phản hồi khi tích hợp API, bàn giao tài liệu và hỗ trợ thành viên khác. & Ghi nhận cả đóng góp kiểm thử, tài liệu và xử lý trở ngại.\\
+\hline
+Học hỏi và cải tiến & 20\% & Phân tích nguyên nhân lỗi, cập nhật tài liệu và chia sẻ kiến thức. & Chọn nội dung bồi dưỡng và kiểm tra tác dụng ở Sprint sau.\\
+\hline
+\end{ReportTable}
+
+Mỗi tiêu chí được chấm từ 1 đến 5: \textbf{1} là chưa đáp ứng và cần hỗ trợ nhiều; \textbf{2} là đáp ứng một phần; \textbf{3} là đạt yêu cầu đã thống nhất; \textbf{4} là đạt tốt, chủ động xử lý vấn đề; \textbf{5} là đạt rất tốt và hỗ trợ được thành viên khác. Điểm tổng hợp của một Sprint được tính theo trọng số:
+\[
+  D = 0{,}30T + 0{,}30Q + 0{,}20H + 0{,}20C,
+\]
+trong đó $T$ là điểm tiến độ và báo rủi ro, $Q$ là điểm chất lượng, $H$ là điểm hợp tác, còn $C$ là điểm học hỏi và cải tiến. Chẳng hạn, các điểm lần lượt là 4, 4, 5 và 3 thì $D=4{,}0/5$. Điểm này phục vụ phản hồi và điều chỉnh công việc, không phải thước đo duy nhất về đóng góp của thành viên.
+
+\subsubsection{Quy trình đánh giá cuối Sprint}
+\begin{enumerate}
+  \item Thành viên tự đánh giá bốn tiêu chí và dẫn chứng bằng gói việc, kết quả kiểm thử, bản demo, tài liệu hoặc lịch sử rà soát mã nguồn.
+  \item Một thành viên đã cùng thực hiện hoặc kiểm thử đưa ra nhận xét chéo; người điều phối đối chiếu với mục tiêu và tiêu chí nghiệm thu đã thống nhất đầu Sprint.
+  \item Khi có chênh lệch đánh giá, nhóm trao đổi riêng để làm rõ yêu cầu thay đổi, phụ thuộc API, ước lượng thiếu hoặc trở ngại khác trước khi thống nhất điểm và nhận xét.
+  \item Ghi một hành động cải thiện cụ thể, người hỗ trợ và thời điểm kiểm tra ở Sprint tiếp theo. Kết quả được dùng để cân đối tải việc và lựa chọn nội dung bồi dưỡng.
+\end{enumerate}
+Việc đánh giá không dựa riêng vào số dòng mã hay số lần commit. Thang hiệu suất 1--5 ở mục này khác với thang năng lực 1--3 của hai ma trận kỹ năng ở mục trên: ma trận năng lực định hướng vai trò, còn kết quả nghiệm thu phản ánh hiệu suất thực hiện công việc trong từng Sprint.
+
+\subsection{Động viên và phát triển thành viên}
+Trong Sprint Review, nhóm ghi nhận đóng góp gắn với đầu ra cụ thể, kể cả kiểm thử, viết tài liệu, sửa lỗi và hỗ trợ người khác. Thành viên được đề xuất cách thực hiện trong phạm vi công việc của mình; thay đổi ảnh hưởng nhiều phân hệ được thảo luận chung. Việc nêu khó khăn sớm được xem là cơ sở điều chỉnh tải việc, không phải lý do quy trách nhiệm cá nhân.
+
+Hoạt động bồi dưỡng được chọn từ ma trận kỹ năng và vấn đề phát hiện trong Sprint. Nhóm ưu tiên học qua rà soát chéo và thực hành trên sản phẩm, đồng thời kiểm tra kết quả qua chất lượng bàn giao ở lần làm tiếp theo.
+\begin{itemize}
+  \item Rà soát chéo mã nguồn giữa Frontend, Backend và CSDL để chia sẻ cách tổ chức thành phần, API và dữ liệu.
+  \item Các thành viên phụ trách chức năng phối hợp thực hiện kiểm thử liên vai trò, ghi lại lỗi và cùng xác nhận kết quả sau khi sửa.
+  \item Cập nhật ma trận kỹ năng sau mỗi đợt tích hợp dựa trên kết quả thực hiện, code review và kiểm thử; điều chỉnh nội dung bồi dưỡng theo những mảng còn yếu.
+  \item Dành thời gian chia sẻ ngắn về lỗi hoặc kỹ thuật đã học trong mỗi Sprint; ghép người có kỹ năng phù hợp với người muốn học ở các phần việc có thể rà soát cùng nhau.
+\end{itemize}
+
+\subsection{Giải quyết xung đột trong nhóm}
+\subsubsection{Tình huống giả định}
+Trong Sprint thiết kế và phát triển, giao diện phòng thi hiển thị đáp án sinh viên vừa chọn, nhưng yêu cầu về thời điểm lưu đáp án lên máy chủ chưa được thống nhất. Thành viên làm Frontend hiểu rằng đáp án được gửi khi nộp bài; thành viên làm Backend thiết kế API lưu sau mỗi lần chọn và từ chối bản ghi quá hạn. Nếu kết nối bị gián đoạn, giao diện có thể hiển thị lựa chọn chưa được lưu. Hai bên bất đồng về trách nhiệm sửa lỗi, còn việc tích hợp có nguy cơ làm chậm kiểm thử hệ thống. Tình huống này được dùng để xác định cách xử lý, không phải sự cố đã xảy ra hay nhận xét về cá nhân.
+
+\subsubsection{Các bước xử lý}
+\begin{enumerate}
+  \item \textbf{Lắng nghe riêng:} người điều phối hỏi từng bên về cách hiểu yêu cầu, thời điểm nhận thông tin, phần đã hoàn thành và trở ngại; không kết luận lỗi trước khi đối chiếu bằng chứng.
+  \item \textbf{Đối chiếu thông tin:} cùng kiểm tra backlog, tiêu chí nghiệm thu, đặc tả API, lịch sử thay đổi và test case. Xác định phần nào do yêu cầu chưa rõ, phần nào do giao diện hoặc API chưa xử lý đúng.
+  \item \textbf{Thảo luận chung:} mỗi bên có thời gian trình bày như nhau. Nhóm thống nhất hành vi cần có: trạng thái lưu phải rõ ràng, máy chủ xác định hạn nộp, và bài làm chỉ được chấm theo dữ liệu đã xác nhận lưu.
+  \item \textbf{Chốt việc và thời hạn:} ghi lại hợp đồng API, đầu việc sửa giao diện, API và kiểm thử mất mạng, gửi trùng, hết giờ. Kiểm tra khả năng tham gia trước khi điều chỉnh backlog và mốc nghiệm thu.
+  \item \textbf{Kiểm tra và phòng ngừa:} kiểm thử tích hợp lại, xác nhận kết quả với hai bên và theo dõi tới khi lỗi được đóng. Trong Sprint Retrospective, nhóm bổ sung quy tắc chốt API và tiêu chí nghiệm thu trước các công việc phụ thuộc.
+\end{enumerate}
+Quyết định dựa trên đặc tả và kết quả kiểm thử, không dựa vào mức độ tranh luận của từng người. Phần việc phát sinh do yêu cầu thiếu được phân bổ theo khả năng còn lại; đóng góp của các bên được ghi nhận để duy trì sự hợp tác sau khi xử lý.
+
+\section{Quản lý chi phí}
+\subsection{Kế hoạch quản lý chi phí}
+\subsubsection{Nguyên tắc cơ bản}
+Dự toán chi phí được lập cho tám tuần thực hiện dự án (W1--W8), tính bằng triệu VNĐ. Phạm vi dự toán gồm lương của năm thành viên, thiết bị bổ sung, phần mềm và công cụ, hạ tầng dịch vụ và chi phí vận hành. Các mức lương, đơn giá và thời gian sử dụng trong mục này là giả định phục vụ lập kế hoạch; khi triển khai, nhóm sẽ đối chiếu với thỏa thuận nhân sự và báo giá thực tế.
+
+Chi phí lương được ước lượng từ mức lương ngày của từng thành viên và số ngày công dự kiến theo giai đoạn. Mức lương ngày phản ánh phạm vi kiêm nhiệm và độ phức tạp của công việc. Ngày công là lượng thời gian tham gia của từng người, được xác định riêng với thời lượng công việc trong bảng PERT. Các khoản ngoài lương được tính theo số lượng, đơn giá và thời hạn sử dụng; tổng chi phí dự kiến được trình bày trong bảng tổng hợp ngân sách.
+
+\subsubsection{Quy trình kiểm soát chi phí}
+Project Manager cập nhật chi phí dự kiến, khoản đã cam kết, khoản thực chi và ngân sách còn lại vào cuối mỗi tuần. Việc đối chiếu được thực hiện cùng tiến độ WBS và nhu cầu của Sprint tiếp theo. Khi kết thúc mỗi giai đoạn, nhóm rà soát chi phí theo sản phẩm đã hoàn thành, đồng thời ước lượng lại phần công việc còn lại nếu điều kiện thực hiện thay đổi.
+
+Mọi khoản phát sinh ngoài dự toán cần được ghi nhận cùng nguyên nhân và ảnh hưởng đến ngân sách. Khoản sai lệch trong phạm vi 5\% ngân sách cơ sở được xem xét sử dụng dự phòng. Nếu chi phí dự báo vượt ngưỡng này, Project Manager trình bên phê duyệt ngân sách trước khi thực hiện; khi mức vượt dự kiến trên 10\%, nhóm phải rà soát lại phạm vi, tiến độ và đường cơ sở chi phí.
+
+\subsection{Ước lượng chi phí}
+Các bảng sau thể hiện chi phí ước lượng theo từng nhóm nguồn lực. Đơn vị tiền tệ của toàn bộ số liệu là triệu VNĐ, trừ khi bảng có ghi chú khác.
+
+\subsubsection{Chi phí nhân sự}
+Mức lương ngày được xác định cho từng thành viên theo vai trò dự kiến. Trần Thanh Quy có mức cao nhất do đồng thời điều phối dự án và phụ trách kỹ thuật; mức của các thành viên còn lại phản ánh phạm vi phân tích, phát triển, kiểm thử và vận hành mà họ đảm nhiệm.
+\begin{table}[H]
+\centering
+\ReportTableSetup
+\begin{tabularx}{\textwidth}{|C{1.1cm}|L{3.2cm}|Y|R{2.7cm}|}
+\hline
+\textbf{Mã} & \textbf{Thành viên} & \textbf{Vai trò dự kiến} & \textbf{Lương/ngày}\\
+\hline
+TQ & Trần Thanh Quy & Project Manager, Technical Lead, Frontend/UI & 0,85\\
+\hline
+TA & Nguyễn Ngọc Thiên Ân & Backend Developer, kiểm thử API & 0,75\\
+\hline
+NC & Danh Thị Ngọc Châu & Business Analyst, Backend Developer, QA & 0,80\\
+\hline
+HH & Lê Hữu Huy & QA/Tester, Security, DevOps & 0,75\\
+\hline
+MĐ & Khưu Minh Đức & Frontend Developer, Backend Developer & 0,70\\
+\hline
+\end{tabularx}
+\caption{Mức lương ngày dự kiến theo thành viên}
+\label{tab:luong-ngay-thanh-vien}
+\end{table}
+Ngày công của từng thành viên được phân bổ theo năm giai đoạn WBS. Chi phí lương mỗi giai đoạn bằng tổng tích của số ngày công và mức lương ngày tương ứng; chẳng hạn, phần lương của TQ trong giai đoạn thiết kế và phát triển là $20\times0{,}85=17{,}00$ triệu VNĐ.
+\begin{table}[H]
+\centering
+\ReportTableSetup
+\begin{tabularx}{\textwidth}{|Y|C{1.0cm}|C{1.0cm}|C{1.0cm}|C{1.0cm}|C{1.0cm}|R{2.7cm}|}
+\hline
+\textbf{Giai đoạn} & \textbf{TQ} & \textbf{TA} & \textbf{NC} & \textbf{HH} & \textbf{MĐ} & \textbf{Chi phí lương}\\
+\hline
+Xác định dự án & 5 & 2 & 4 & 2 & 2 & 11,85\\
+\hline
+Phân tích yêu cầu & 5 & 4 & 5 & 3 & 3 & 15,60\\
+\hline
+Thiết kế và phát triển & 20 & 20 & 18 & 16 & 20 & 72,40\\
+\hline
+Kiểm thử hệ thống & 5 & 5 & 5 & 5 & 4 & 18,55\\
+\hline
+Triển khai và bảo trì & 5 & 5 & 4 & 5 & 3 & 17,05\\
+\hline
+\textbf{Tổng ngày công/chi phí} & \textbf{40} & \textbf{36} & \textbf{36} & \textbf{31} & \textbf{32} & \textbf{135,45}\\
+\hline
+\end{tabularx}
+\caption{Ngày công và chi phí lương theo giai đoạn}
+\label{tab:luong-theo-giai-doan}
+\end{table}
+
+\subsubsection{Thiết bị và công cụ}
+Nhóm sử dụng máy tính và điện thoại hiện có, đồng thời dự toán các khoản nâng cấp, bổ sung cần thiết cho phát triển, kiểm thử và sao lưu dữ liệu.
+\noindent\textbf{A. Thiết bị phần cứng}\par
+\begin{table}[H]
+\centering
+\ReportTableSetup
+\begin{tabularx}{\textwidth}{|Y|C{2.2cm}|R{2.8cm}|R{2.8cm}|}
+\hline
+\textbf{Hạng mục} & \textbf{SL} & \textbf{Đơn giá} & \textbf{Thành tiền}\\
+\hline
+Nâng cấp RAM/SSD máy phát triển & 2 & 1,50 & 3,00\\
+\hline
+Thiết bị di động kiểm thử bổ sung & 1 & 3,00 & 3,00\\
+\hline
+Ổ cứng phục vụ sao lưu và phục hồi & 1 & 1,20 & 1,20\\
+\hline
+\textbf{Tổng thiết bị} & & & \textbf{7,20}\\
+\hline
+\end{tabularx}
+\caption{Dự toán thiết bị bổ sung cho dự án}
+\label{tab:chi-phi-thiet-bi}
+\end{table}
+
+\noindent\textbf{B. Phần mềm và công cụ}\par
+Các công cụ lập trình, quản lý mã nguồn và cộng tác được sử dụng theo gói miễn phí. Ngân sách chỉ tính thêm một tài khoản công cụ thiết kế giao diện trả phí trong thời gian cần thiết.
+\begin{table}[H]
+\centering
+\ReportTableSetup
+\begin{tabularx}{\textwidth}{|Y|L{3.1cm}|R{2.8cm}|R{2.6cm}|}
+\hline
+\textbf{Hạng mục} & \textbf{SL/thời gian} & \textbf{Đơn giá} & \textbf{Thành tiền}\\
+\hline
+Visual Studio Code, DBeaver, MySQL Workbench & 5 người & Miễn phí & 0,00\\
+\hline
+Git/GitHub, Google Sheets, Zalo & 5 người & Miễn phí & 0,00\\
+\hline
+Gói thiết kế giao diện trả phí & 1 tài khoản, 2 tháng & 0,30/tháng & 0,60\\
+\hline
+\textbf{Tổng phần mềm và công cụ} & & & \textbf{0,60}\\
+\hline
+\end{tabularx}
+\caption{Dự toán phần mềm và công cụ cho dự án}
+\label{tab:chi-phi-cong-cu}
+\end{table}
+
+\subsubsection{Hạ tầng và dịch vụ}
+Hạ tầng được dự toán cho hai tháng phát triển, kiểm thử và triển khai thử nghiệm. MySQL sử dụng cùng máy chủ ứng dụng nên không phát sinh khoản thuê cơ sở dữ liệu riêng. Nhóm sẽ chọn cấu hình sau khi kiểm thử tải và đối chiếu đơn giá với nhà cung cấp.
+\begin{table}[H]
+\centering
+\ReportTableSetup
+\begin{tabularx}{\textwidth}{|Y|C{2.3cm}|R{3.2cm}|R{2.8cm}|}
+\hline
+\textbf{Hạng mục} & \textbf{Thời lượng} & \textbf{Đơn giá} & \textbf{Thành tiền}\\
+\hline
+Máy chủ ứng dụng và MySQL & 2 tháng & 1,20/tháng & 2,40\\
+\hline
+Tên miền triển khai thử nghiệm & 1 năm & 0,30/năm & 0,30\\
+\hline
+Dịch vụ gửi OTP email & 2 tháng & 0,10/tháng & 0,20\\
+\hline
+Sao lưu và giám sát cơ bản & 2 tháng & 0,40/tháng & 0,80\\
+\hline
+\textbf{Tổng hạ tầng và dịch vụ} & & & \textbf{3,70}\\
+\hline
+\end{tabularx}
+\caption{Dự toán hạ tầng và dịch vụ cho dự án}
+\label{tab:chi-phi-ha-tang}
+\end{table}
+
+\subsubsection{Chi phí khác}
+Chi phí vận hành được ước lượng cho không gian làm việc chung trong hai tháng, bao gồm điện, nước, Internet, đi lại, liên lạc, sinh hoạt nhóm và in ấn hồ sơ bàn giao.
+\begin{table}[H]
+\centering
+\ReportTableSetup
+\begin{tabularx}{\textwidth}{|Y|L{3.0cm}|R{3.0cm}|R{2.7cm}|}
+\hline
+\textbf{Hạng mục} & \textbf{Số lượng/thời gian} & \textbf{Đơn giá} & \textbf{Thành tiền}\\
+\hline
+Điện nơi làm việc & 2 tháng & 0,50/tháng & 1,00\\
+\hline
+Nước nơi làm việc & 2 tháng & 0,10/tháng & 0,20\\
+\hline
+Internet nơi làm việc & 2 tháng & 0,30/tháng & 0,60\\
+\hline
+Di chuyển và liên lạc & 5 người, 2 tháng & 0,15/người/tháng & 1,50\\
+\hline
+Sinh hoạt và họp nhóm & 2 tháng & 0,20/tháng & 0,40\\
+\hline
+In ấn hồ sơ bàn giao & 1 bộ & 0,30/bộ & 0,30\\
+\hline
+\textbf{Tổng chi phí khác} & & & \textbf{4,00}\\
+\hline
+\end{tabularx}
+\caption{Dự toán chi phí vận hành và chi phí khác}
+\label{tab:chi-phi-khac}
+\end{table}
+Do sử dụng không gian làm việc chung, dự toán không bao gồm chi phí thuê mặt bằng riêng. Các khoản marketing, tuyển dụng và dịch vụ pháp lý cũng nằm ngoài phạm vi ngân sách hiện tại.
+
+\subsubsection{Tổng hợp ngân sách}
+Ngân sách cơ sở là tổng của năm nhóm chi phí trên. Dự phòng rủi ro được ước lượng bằng 15\% ngân sách cơ sở và làm tròn đến hai chữ số thập phân.
+\begin{table}[H]
+\centering
+\ReportTableSetup
+\begin{tabularx}{\textwidth}{|Y|R{4.0cm}|}
+\hline
+\textbf{Hạng mục} & \textbf{Chi phí (triệu VNĐ)}\\
+\hline
+Lương nhân sự & 135,45\\
+\hline
+Thiết bị phần cứng & 7,20\\
+\hline
+Phần mềm và công cụ & 0,60\\
+\hline
+Hạ tầng và dịch vụ & 3,70\\
+\hline
+Chi phí vận hành và chi phí khác & 4,00\\
+\hline
+Cơ sở trước dự phòng & 150,95\\
+\hline
+Dự phòng rủi ro (15\% cơ sở, làm tròn) & 22,64\\
+\hline
+\textbf{Tổng ngân sách dự kiến} & \textbf{173,59}\\
+\hline
+\end{tabularx}
+\caption{Tổng hợp ngân sách dự kiến của dự án VinaClass}
+\label{tab:ngan-sach-do-an}
+\end{table}
+Tổng ngân sách dự kiến là 173,59 triệu VNĐ. Số liệu này là cơ sở lập kế hoạch, được cập nhật theo ngày công, số lượng mua và báo giá dịch vụ trước khi phê duyệt chi phí thực tế.
+
+
+\section{Quản lý rủi ro}
+\subsection{Sổ đăng ký rủi ro}
+Nhóm nhận diện rủi ro từ yêu cầu nghiệp vụ, phụ thuộc giữa các gói OPPM, kế hoạch kiểm thử và dự toán chi phí \cite{workbook18}. Sổ đăng ký ghi 15 tình huống cần theo dõi; đây là nhận định để lập kế hoạch, chưa phải sự cố đã xảy ra. Bảng đầu tách rủi ro, đánh giá, vai trò và dấu hiệu; bảng tiếp theo ghi biện pháp phòng ngừa và phương án dự phòng theo cùng mã.
+
+\subsubsection{Cách đánh giá và xác định ưu tiên}
+Xác suất là khả năng xảy ra trong thời gian dự án; tác động là ảnh hưởng đến tiến độ, chi phí, chất lượng, nghiệm thu hoặc dữ liệu. Cả hai dùng thang năm mức:
+
+\noindent\textbf{Thang đánh giá xác suất và tác động:}
+\begin{itemize}
+  \item \textbf{Rất thấp:} khả năng xảy ra rất nhỏ hoặc ảnh hưởng hầu như không đáng kể.
+  \item \textbf{Thấp:} ít có khả năng xảy ra hoặc ảnh hưởng nhỏ, có thể xử lý trong công việc thường lệ.
+  \item \textbf{Trung bình:} có thể xảy ra hoặc ảnh hưởng cần điều chỉnh một phần kế hoạch.
+  \item \textbf{Cao:} dễ xảy ra hoặc ảnh hưởng đáng kể đến mốc tiến độ, chất lượng hay nguồn lực.
+  \item \textbf{Rất cao:} rất dễ xảy ra hoặc ảnh hưởng nghiêm trọng đến mục tiêu, dữ liệu hay khả năng nghiệm thu.
+\end{itemize}
+Mức độ là nhận định ưu tiên theo xác suất, tác động, khả năng phát hiện và khôi phục; không tính bằng phép nhân hai cột. Năm rủi ro cốt lõi cần kiểm soát trước nghiệm thu là R02 (tải thi), R03 (mất đáp án), R05 (phân quyền), R06 (dữ liệu) và R11 (kiểm thử). Các rủi ro này có thể trực tiếp làm sai kết quả thi, lộ dữ liệu hoặc khiến sản phẩm không đủ điều kiện bàn giao.
+
+\subsubsection{Các rủi ro cần theo dõi}
+
+\begin{ReportLongTable}{Đánh giá và dấu hiệu theo dõi rủi ro VinaClass}{tab:so-rui-ro}{|C{0.8cm}|L{3.3cm}|C{1.25cm}|C{1.25cm}|C{1.25cm}|L{3.0cm}|L{4.2cm}|}
+\hline
+\textbf{Mã} & \textbf{Rủi ro} & \textbf{Xác suất} & \textbf{Tác động} & \textbf{Mức độ} & \textbf{Phụ trách} & \textbf{Dấu hiệu theo dõi}\\
+\hline
+\endfirsthead
+\hline
+\textbf{Mã} & \textbf{Rủi ro} & \textbf{Xác suất} & \textbf{Tác động} & \textbf{Mức độ} & \textbf{Phụ trách} & \textbf{Dấu hiệu theo dõi}\\
+\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
+\textbf{R01} & Kiến trúc, ERD hoặc hợp đồng API thay đổi sau khi phát triển & Trung bình & Rất cao & Cao & Technical Lead & API hoặc cấu trúc bảng đổi sau khi FE/BE bắt đầu tích hợp\\
+\hline
+\textbf{R02} & Hệ thống không đáp ứng lượt nộp bài đồng thời & Cao & Rất cao & Rất cao & Technical Lead & Kiểm thử 200 thí sinh đồng thời có lỗi 5xx hoặc nộp bài không thành công\\
+\hline
+\textbf{R03} & Đáp án bị mất khi mạng gián đoạn hoặc lưu ngầm thất bại & Trung bình & Rất cao & Cao & Backend Developer & Giao diện báo đã chọn nhưng máy chủ không có đáp án sau khi tải lại\\
+\hline
+\textbf{R04} & Dịch vụ OTP email hoặc Google OAuth làm gián đoạn đăng nhập & Trung bình & Cao & Cao & Backend Developer & OTP không đến hoặc OAuth trả lỗi trên môi trường thử\\
+\hline
+\textbf{R05} & Phân quyền RBAC cho phép truy cập dữ liệu ngoài quyền & Trung bình & Rất cao & Cao & Security Specialist & API chấp nhận tài khoản sai vai trò hoặc ngoài lớp được phân công\\
+\hline
+\textbf{R06} & Migration hoặc seed gây sai lệch dữ liệu lớp, câu hỏi, bài thi & Thấp & Rất cao & Cao & Database Designer & Migration lỗi hoặc số bản ghi không khớp sau triển khai thử\\
+\hline
+\textbf{R07} & Ngày công hoặc dịch vụ vượt ngân sách cơ sở 150,95 triệu VNĐ & Trung bình & Cao & Cao & Project Manager & Chi phí dự báo vượt 5\% cơ sở hoặc ngày công tăng liên tiếp\\
+\hline
+\textbf{R08} & Yêu cầu bổ sung sau khi chốt Sprint làm trễ kiểm thử & Trung bình & Cao & Trung bình & Business Analyst & Có yêu cầu mới nhưng chưa đánh giá ảnh hưởng đến WBS và lịch\\
+\hline
+\textbf{R09} & Ngưỡng tải 100/200 người dùng trong tài liệu chưa thống nhất & Trung bình & Cao & Trung bình & Project Manager & SRS và kế hoạch kiểm thử vẫn ghi hai ngưỡng khi chuẩn bị W7\\
+\hline
+\textbf{R10} & Thành viên giảm thời gian tham gia ở giai đoạn quan trọng & Trung bình & Cao & Trung bình & Project Manager & Công việc quá hạn hoặc thành viên báo không thể đáp ứng Sprint\\
+\hline
+\textbf{R11} & Thiếu kiểm thử tích hợp và hồi quy trước nghiệm thu & Cao & Cao & Cao & QA/Tester & Sang W7 vẫn còn ca cốt lõi chưa chạy hoặc lỗi Blocker/Critical\\
+\hline
+\textbf{R12} & Dữ liệu cá nhân thật xuất hiện trong môi trường thử/demo & Thấp & Rất cao & Cao & Security Specialist & Tệp seed, log hoặc ảnh demo chứa thông tin định danh thật\\
+\hline
+\textbf{R13} & Cấu hình môi trường triển khai khác staging làm lỗi hệ thống & Trung bình & Cao & Trung bình & DevOps Engineer & Smoke test lỗi sau triển khai hoặc biến môi trường thiếu\\
+\hline
+\textbf{R14} & Xung đột Git hoặc thiếu ghi nhận cấu hình làm chậm tích hợp & Trung bình & Trung bình & Trung bình & Technical Lead & Pull request xung đột lặp lại hoặc bản chạy thiếu thay đổi\\
+\hline
+\textbf{R15} & Phát triển kéo dài đến W8, thiếu thời gian demo và bàn giao & Trung bình & Cao & Cao & Project Manager & Bắt đầu W7 còn việc phát triển cốt lõi chưa hoàn tất\\
+\hline
+\end{ReportLongTable}
+
+\begin{ReportLongTable}{Biện pháp phòng ngừa và phương án dự phòng theo mã rủi ro}{tab:phuong-an-rui-ro}{|C{0.8cm}|L{7.7cm}|L{7.7cm}|}
+\hline
+\textbf{Mã} & \textbf{Biện pháp phòng ngừa} & \textbf{Phương án dự phòng}\\
+\hline
+\endfirsthead
+\hline
+\textbf{Mã} & \textbf{Biện pháp phòng ngừa} & \textbf{Phương án dự phòng}\\
+\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
+\textbf{R01} & Chốt ERD và hợp đồng API trước W3; duyệt thay đổi có phiên bản & Dừng phần phụ thuộc, thống nhất phiên bản mới, sửa migration và kiểm thử tích hợp lại\\
+\hline
+\textbf{R02} & Thử tải từ W6, đo truy vấn và thời gian ghi bài, xác định điểm nghẽn & Tối ưu truy vấn và cấu hình; thử lại cùng mức tải trước khi chốt chỉ tiêu nghiệm thu\\
+\hline
+\textbf{R03} & Hiển thị trạng thái lưu; kiểm thử mất mạng, gửi lặp và hết giờ & Cho gửi lại khi còn hạn, khôi phục bản đã xác nhận lưu và ghi nhận sự cố\\
+\hline
+\textbf{R04} & Kiểm thử cấu hình và giới hạn dịch vụ trước W7; theo dõi lỗi gửi & Dùng luồng đăng nhập thay thế đã kiểm thử nếu đáp ứng phạm vi; nêu rõ giới hạn demo\\
+\hline
+\textbf{R05} & Đối chiếu ma trận quyền với API; chạy ca kiểm thử bị từ chối & Khóa thao tác liên quan, sửa quyền tại máy chủ và rà soát truy cập đã phát sinh\\
+\hline
+\textbf{R06} & Sao lưu và diễn tập migration trên staging; đối soát bản ghi & Dừng phát hành, phục hồi bản sao hợp lệ và thử lại migration trước khi tiếp tục\\
+\hline
+\textbf{R07} & Đối chiếu ngày công, giá dịch vụ và chi phí đã cam kết hằng tuần & Trình phê duyệt phát sinh; dùng dự phòng theo quy trình và điều chỉnh phạm vi nếu cần\\
+\hline
+\textbf{R08} & Ghi tiêu chí chấp nhận và quy trình thay đổi phạm vi & Ưu tiên lại backlog; chỉ đưa vào Sprint sau khi thống nhất mốc và nguồn lực\\
+\hline
+\textbf{R09} & Chốt một ngưỡng nghiệm thu và cập nhật tài liệu trước kiểm thử & Báo cáo đúng mức tải đã thử; đánh giá lại hạ tầng nếu chọn ngưỡng cao hơn\\
+\hline
+\textbf{R10} & Chốt khả năng tham gia đầu Sprint; ghi trạng thái, mã nguồn và cách chạy & Chuyển giao phần việc có tài liệu, điều chỉnh người phụ trách và ưu tiên Sprint\\
+\hline
+\textbf{R11} & Liên kết yêu cầu với test case; kiểm thử liên vai trò sau từng lần tích hợp & Ưu tiên sửa lỗi nghiêm trọng, chạy hồi quy và chỉ demo phần đã đạt\\
+\hline
+\textbf{R12} & Dùng dữ liệu giả; rà soát tệp và quyền chia sẻ trước demo & Ngừng chia sẻ, thu hồi truy cập, xóa dữ liệu thử và báo người hướng dẫn\\
+\hline
+\textbf{R13} & Ghi phiên bản và cấu hình; chạy migration, smoke test trên staging & Quay về bản ổn định, sửa cấu hình và chỉ phát hành lại khi smoke test đạt\\
+\hline
+\textbf{R14} & Thống nhất nhánh, review trước merge và lưu mẫu cấu hình & Tạm dừng merge, trở về bản ổn định, xử lý xung đột rồi kiểm thử lại\\
+\hline
+\textbf{R15} & Đối chiếu đường găng và tiêu chí hoàn thành cuối mỗi Sprint & Chốt phạm vi đạt, dời phần ít ưu tiên; tập trung sửa lỗi, kiểm thử và demo\\
+\hline
+\end{ReportLongTable}
+
+\subsection{Chiến lược ứng phó rủi ro}
+Chiến lược trong Bảng~\ref{tab:phuong-an-rui-ro} được áp dụng theo bốn cách:
+\begin{itemize}
+  \item \textbf{Tránh (Avoid):} không đưa yêu cầu chưa duyệt vào Sprint (R08), không sử dụng dữ liệu cá nhân thật để thử nghiệm khi chưa được phép (R12).
+  \item \textbf{Giảm thiểu (Mitigate):} chốt thiết kế, kiểm thử sớm, sao lưu và rà soát mã nguồn để giảm khả năng hoặc tác động của R01--R03, R05--R06, R11 và R14--R15.
+  \item \textbf{Chuyển giao một phần (Transfer):} sử dụng hỗ trợ của nhà cung cấp email hoặc hosting khi xảy ra R04, R13; nhóm vẫn chịu trách nhiệm tích hợp và kiểm thử.
+  \item \textbf{Chấp nhận có kiểm soát (Accept):} chỉ chấp nhận phần tác động còn lại của R08, R10 khi không ảnh hưởng tiêu chí nghiệm thu, có người theo dõi và mốc xem xét lại.
+\end{itemize}
+
+\subsection{Kế hoạch giám sát rủi ro}
+\subsubsection{Theo dõi và kích hoạt phương án}
+Vai trò phụ trách rà soát dấu hiệu hằng tuần và cập nhật ngay khi có lỗi nghiêm trọng hoặc thay đổi yêu cầu. Project Manager tổng hợp tại Sprint Review. Với rủi ro cốt lõi, quyết định tiếp tục hay dừng phần việc phụ thuộc phải dựa vào các điểm kiểm soát sau:
+
+\begin{ReportTable}[H]{Điểm kiểm soát cho năm rủi ro cốt lõi}{tab:diem-kiem-soat-rui-ro}{|C{1.1cm}|C{1.8cm}|L{7.2cm}|L{5.8cm}|}
+\hline
+\textbf{Mã} & \textbf{Mốc} & \textbf{Bằng chứng cần kiểm tra} & \textbf{Quyết định nếu chưa đạt}\\
+\hline
+R02 & W7 & Kết quả thử tải theo ngưỡng đã thống nhất, gồm lượt nộp thành công và lỗi máy chủ & Chưa xác nhận chỉ tiêu tải; tối ưu và thử lại\\
+\hline
+R03 & W7 & Ca thử mất mạng, tải lại, hết giờ và đối chiếu đáp án đã lưu & Chưa nghiệm thu luồng thi; sửa và hồi quy\\
+\hline
+R05 & W7 & Ca kiểm thử API từ chối vai trò hoặc lớp không hợp lệ & Khóa thao tác sai quyền; sửa trước demo\\
+\hline
+R06 & W8 & Bản sao dữ liệu, biên bản chạy migration và đối soát bản ghi & Dừng phát hành; phục hồi và diễn tập lại\\
+\hline
+R11 & W7--W8 & Kết quả test case liên vai trò và danh sách lỗi Blocker/Critical & Chưa nghiệm thu phần lỗi; ưu tiên sửa và kiểm thử lại\\
+\hline
+\end{ReportTable}
+
+\subsubsection{Đánh giá lại rủi ro còn lại}
+Sau mỗi biện pháp giảm thiểu hoặc phương án dự phòng, nhóm nhận định lại xác suất, tác động và mức độ ưu tiên trên cùng thang đánh giá ban đầu. Căn cứ là kết quả có thể kiểm tra được, chẳng hạn ca kiểm thử lưu đáp án khi mất mạng, kiểm thử phân quyền, kiểm thử tải theo ngưỡng đã thống nhất, bản khôi phục dữ liệu hoặc số liệu chi phí cập nhật. Nếu chưa có bằng chứng, mức độ rủi ro chưa được hạ xuống chỉ vì biện pháp đã được đưa vào kế hoạch. Rủi ro chỉ được đóng khi nguyên nhân đã được loại bỏ hoặc phần còn lại đã được chấp nhận có ghi nhận; rủi ro còn cao phải tiếp tục theo dõi và điều chỉnh phạm vi, lịch hoặc nguồn lực.
+
+\subsubsection{Dự phòng cho ứng phó}
+Ngân sách dự phòng rủi ro của dự án là 22,64 triệu VNĐ, tương ứng 15\% ngân sách cơ sở trong Bảng~\ref{tab:ngan-sach-do-an}. Khoản này chỉ được sử dụng cho phát sinh có căn cứ và theo ngưỡng phê duyệt chi phí; không được xem là chi phí đã phát sinh. Về nhân sự, nhóm chuẩn bị khả năng rà soát và hỗ trợ chéo đối với các phần việc phụ thuộc một người. Về tiến độ, nhóm ưu tiên kiểm thử, sửa lỗi và chuẩn bị bàn giao trong W7--W8; nếu cần thay đổi mốc đã thống nhất, Project Manager phải đánh giá tác động và trình phê duyệt thay vì mặc nhiên cộng thêm thời gian dự phòng.

@@ -127,11 +127,30 @@ export interface CourseGroupStudentImportResult {
   added: Array<{
     id: number;
     username: string;
-    fullName: string;
+    full_name: string;
   }>;
   missing: Array<{
     row: number;
     username: string;
   }>;
   count: number;
+  created: string[];
+  skipped: number;
+  errors: number;
+  rows: CourseGroupStudentImportPreview["rows"];
+}
+
+export interface CourseGroupStudentImportPreview {
+  rows: Array<{
+    row: number;
+    username: string;
+    full_name: string;
+    email: string;
+    status: "create" | "enroll" | "skip" | "error";
+    reason: string | null;
+  }>;
+  create_count: number;
+  enroll_count: number;
+  skipped: number;
+  errors: number;
 }

@@ -53,7 +53,9 @@ const migratePersistedAuthState = (persistedState: unknown): AuthState => {
         fullName: profile?.fullName ?? fullName ?? "",
         phone: profile?.phone ?? phone ?? null,
         dateOfBirth: profile?.dateOfBirth ?? dateOfBirth ?? null,
-        isFemale: profile?.isFemale ?? isFemale ?? false,
+        isFemale: profile?.isFemale !== undefined
+          ? profile.isFemale
+          : isFemale ?? null,
         avatarUrl: profile?.avatarUrl ?? avatarUrl ?? null,
       },
     } as User,

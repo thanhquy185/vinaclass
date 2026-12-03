@@ -15,11 +15,18 @@ import type {
 import type { ClassScoreExportMetadata } from "@/features/assessments/utils/exportClassScores";
 
 type ReviewExamAction = (examAttemptId: number) => Promise<unknown>;
+type GrantRetakeAction = (payload: {
+  courseGroupId: number;
+  examId: number;
+  studentId: number;
+}) => Promise<unknown>;
 
 interface UseExamResultActionsOptions {
   examId: number;
+  courseGroupId: number;
   exam?: Exam;
   reviewExam: ReviewExamAction;
+  grantRetake: GrantRetakeAction;
   viewMode: ResultViewMode;
   studentRows: StudentResultRow[];
   exportMetadata: ClassScoreExportMetadata;
@@ -27,8 +34,10 @@ interface UseExamResultActionsOptions {
 
 export function useExamResultActions({
   examId,
+  courseGroupId,
   exam,
   reviewExam,
+  grantRetake,
   viewMode,
   studentRows,
   exportMetadata,
@@ -64,10 +73,24 @@ export function useExamResultActions({
       console.error("Failed to load exam result:", error);
       showToast(
         getApiErrorMessage(error) ?? t("resultPage.loadResultError"),
-        "error",
+        "error"
       );
     } finally {
       stopLoading();
+    }
+  };
+
+  const handleGrantRetake = async (studentId: number) => {
+    if (!courseGroupId || !examId || !studentId) return;
+
+    try {
+      await grantRetake({ courseGroupId, examId, studentId });
+      showToast(t("resultPage.actions.retakeGrantSuccess"), "success");
+    } catch (error: unknown) {
+      showToast(
+        getApiErrorMessage(error) ?? t("resultPage.actions.retakeGrantError"),
+        "error"
+      );
     }
   };
 
@@ -83,14 +106,14 @@ export function useExamResultActions({
         studentRows.map((student) => ({
           username: student.username,
           fullName: student.fullName,
-          totalScore: student.examAttempt?.totalScore,
+          totalScore: student.latestSubmittedAttempt?.totalScore,
         })),
-        exportMetadata,
+        exportMetadata
       );
     } catch (error: unknown) {
       showToast(
         getApiErrorMessage(error) ?? t("resultPage.exportError"),
-        "error",
+        "error"
       );
     }
   };
@@ -100,6 +123,7 @@ export function useExamResultActions({
     closeResultModal: () => setIsResultModalOpen(false),
     handleStartExam,
     handleViewResult,
+    handleGrantRetake,
     handleExportScores,
   };
 }

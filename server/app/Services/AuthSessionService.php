@@ -147,6 +147,15 @@ class AuthSessionService
             ->update(['revoked_at' => now(), 'updated_at' => now()]);
     }
 
+    public function revokeOtherSessionsForUser(int $userId, string $currentSessionId): void
+    {
+        AuthSession::query()
+            ->where('user_id', $userId)
+            ->where('session_id', '!=', $currentSessionId)
+            ->whereNull('revoked_at')
+            ->update(['revoked_at' => now(), 'updated_at' => now()]);
+    }
+
     public function currentSessionId(): ?string
     {
         try {

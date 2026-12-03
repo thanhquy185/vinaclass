@@ -6,13 +6,19 @@ use App\Http\Requests\ChangePassWordRequest;
 use App\Http\Requests\ResetPasswordRequest;
 use App\Http\Requests\StoreUserRequest;
 use App\Http\Requests\UpdateOwnProfileRequest;
+use App\Http\Requests\ResetPasswordWithOtpRequest;
 use App\Http\Requests\UpdateUserLockRequest;
 use App\Http\Requests\UpdateUserRequest;
 use App\Http\Resources\UserResource;
 use App\Models\User;
+use App\Services\UserAvatarService;
+use App\Services\AuthOtpService;
+use App\Services\AuthSessionService;
 use App\Services\UserService;
 use App\Services\UserQueryService;
+use App\Http\Requests\UploadOwnProfileAvatarRequest;
 use App\Traits\ApiResponseTrait;
+use RuntimeException;
 
 class UserController extends Controller
 {
@@ -113,6 +119,38 @@ class UserController extends Controller
         $user = $this->userService->updateOwnProfile($request->validated(), $request->user());
 
         return $this->success(new UserResource($user));
+    }
+
+    public function uploadOwnProfileAvatar(
+        UploadOwnProfileAvatarRequest $request,
+        UserAvatarService $avatarService
+    ) {
+        try {
+            $avatarUrl = $avatarService->uploadToCloudinary($request->file('avatar'));
+        } catch (RuntimeException $exception) {
+            report($exception);
+
+            return $this->error(null, 'Không thể tải ảnh đại diện lên. Vui lòng thử lại.', 502);
+        }
+
+        return $this->success(['avatar_url' => $avatarUrl], 'Tải ảnh đại diện thành công.');
+    }
+
+    public function resetOwnPasswordWithOtp(
+        ResetPasswordWithOtpRequest $request,
+        AuthOtpService $authOtpService,
+        AuthSessionService $authSessionService
+    ) {
+        $data = $request->validated();
+        $authOtpService->resetPassword(
+            $data['public_id'],
+            $data['verification_token'],
+            $data['new_password'],
+            $request->user(),
+            $authSessionService->currentSessionId()
+        );
+
+        return $this->success(true, 'Đặt lại mật khẩu thành công.');
     }
 
     /**

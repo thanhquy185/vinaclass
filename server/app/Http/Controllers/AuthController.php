@@ -142,7 +142,8 @@ class AuthController extends Controller
 
     public function handleGoogleCallback(Request $request)
     {
-        $frontendUrl = $request->session()->pull('google_frontend_redirect', (string) config('app.frontend_url'));
+        $defaultFrontendCallback = rtrim((string) config('app.frontend_url'), '/') . '/auth/callback';
+        $frontendUrl = $request->session()->pull('google_frontend_redirect', $defaultFrontendCallback);
 
         if (!$request->filled('code') && !$request->filled('error')) {
             if ($request->expectsJson()) {
@@ -166,13 +167,19 @@ class AuthController extends Controller
                 $refreshToken
             );
         } catch (HttpException $e) {
-            return $this->error(null, $e->getMessage(), $e->getStatusCode());
+            if ($request->expectsJson()) {
+                return $this->error(null, $e->getMessage(), $e->getStatusCode());
+            }
+
+            return redirect($frontendUrl . '?error=google_auth_error');
         } catch (Throwable $e) {
             Log::error('Google callback failed', [
                 'message' => $e->getMessage(),
             ]);
 
-            return $this->serverError();
+            return $request->expectsJson()
+                ? $this->serverError()
+                : redirect($frontendUrl . '?error=google_auth_error');
         }
     }
 

@@ -16,7 +16,7 @@ class UpdateOwnProfileRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'profile' => ['sometimes', 'array:full_name,phone,date_of_birth,is_female'],
+            'profile' => ['sometimes', 'array:full_name,phone,date_of_birth,is_female,avatar_url'],
             'full_name' => ['required_without:profile.full_name', 'string', 'max:255'],
             'profile.full_name' => ['required_without:full_name', 'string', 'max:255'],
             'phone' => ['nullable', 'string', 'max:20'],
@@ -25,6 +25,7 @@ class UpdateOwnProfileRequest extends FormRequest
             'profile.date_of_birth' => ['sometimes', 'nullable', 'date_format:Y-m-d', 'before:today'],
             'is_female' => ['required_without:profile.is_female', 'boolean'],
             'profile.is_female' => ['required_without:is_female', 'boolean'],
+            'profile.avatar_url' => ['sometimes', 'nullable', 'url', 'max:2048'],
         ];
     }
 

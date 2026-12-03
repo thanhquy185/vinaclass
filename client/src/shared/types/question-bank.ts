@@ -54,6 +54,8 @@ export interface Question {
   };
 
   selectedAnswer?: number | null;
+  earnedScore?: number | string;
+  isSelectedCorrect?: boolean;
 }
 
 export interface AnswerOption {

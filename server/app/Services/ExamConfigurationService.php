@@ -91,7 +91,11 @@ class ExamConfigurationService
             $changes = Arr::except($data, ['exam_id']);
             $candidate = clone $configuration;
             $candidate->fill($changes);
-            if ($candidate->isDirty()) {
+            $lockedSettings = array_diff(
+                array_keys($candidate->getDirty()),
+                ['show_score', 'show_detail_results']
+            );
+            if ($lockedSettings !== []) {
                 $this->assertNoAttempts((int) $exam->id);
             }
 

@@ -23,7 +23,7 @@ interface ExamSessionActions {
   initExam: (examAttempt: ExamAttempt, mode?: "STUDENT" | "PREVIEW") => void;
   startExam: () => void;
   updateAnswer: (questionId: number, answerOptionId: number) => void;
-  addViolation: () => void;
+  setViolationCount: (count: number, replaceLegacyCount?: boolean) => void;
   finishExam: (questions: Question[]) => void;
   setFinalResult: (result: ExamResponseData) => void;
   setMode: (mode: "STUDENT" | "PREVIEW") => void;
@@ -112,7 +112,7 @@ export const useExamSessionStore = create<
           };
         }),
 
-      addViolation: () =>
+      setViolationCount: (count, replaceLegacyCount = false) =>
         set((state) => {
           if (!state.currentExam) return state;
 
@@ -129,7 +129,11 @@ export const useExamSessionStore = create<
               ...state.currentExam,
               examAttemptLog: {
                 ...currentLog,
-                tabSwitchCount: currentLog.tabSwitchCount + 1,
+                // First server response replaces the old client-controlled count; later
+                // responses can arrive out of order, so retain the highest event count.
+                tabSwitchCount: replaceLegacyCount
+                  ? count
+                  : Math.max(currentLog.tabSwitchCount, count),
               },
             },
           };

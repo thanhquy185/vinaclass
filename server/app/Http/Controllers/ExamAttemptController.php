@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StartTestRequest;
+use App\Http\Requests\GrantExamRetakeRequest;
 use App\Http\Requests\StoreExamAttemptRequest;
 use App\Http\Requests\SubmitTestRequest;
 use App\Http\Requests\UpdateExamAttemptRequest;
@@ -73,6 +74,14 @@ class ExamAttemptController extends Controller
         $data = $request->validated();
         $data['student_id'] = (int) $request->user()->id;
         return $this->success($this->examAttemptService->startTest($data, $request->user()));
+    }
+
+    public function grantRetake(GrantExamRetakeRequest $request)
+    {
+        return $this->created(
+            $this->examAttemptService->grantRetake($request->validated(), $request->user()),
+            'Đã cấp thêm một lượt thi cho sinh viên'
+        );
     }
 
     public function updateStudentTest(

@@ -2,7 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { useParams } from "react-router-dom";
 import Logo from "@/shared/components/ui/Logo/Logo";
 import { useExamSessionStore } from "@/features/assessments/stores/useExamSessionStore";
-import { useLayoutEffect, useMemo, useRef } from "react";
+import { useCallback, useLayoutEffect, useMemo, useRef } from "react";
 import { useExamDraftStore } from "@/features/assessments/stores/useExamDraftStore";
 import { useAuthStore } from "@/shared/stores/useAuthStore";
 import { useExamActions } from "@/features/assessments/hooks/useExamActions";
@@ -23,13 +23,17 @@ export const ExamDoing = () => {
   const { id: examRouteId } = useParams();
   const { t } = useTranslation("common");
   const showToast = useToastStore((state) => state.showToast);
+  const handleViolationError = useCallback(
+    () => showToast(t("examTaking.violation.recordError"), "error"),
+    [showToast, t]
+  );
 
   const {
     mode,
     currentExam,
     answers,
     updateAnswer: updateStoreAnswer,
-    addViolation,
+    setViolationCount,
     finishExam,
     startExam,
     setFinalResult,
@@ -49,8 +53,9 @@ export const ExamDoing = () => {
     configuration: testData?.examConfiguration,
     mode,
     attemptId: currentExam?.id,
-    violationCount,
-    onViolation: addViolation,
+    attemptStatus: currentExam?.status,
+    onViolation: setViolationCount,
+    onViolationError: handleViolationError,
     updateViolation,
   });
 
@@ -118,7 +123,7 @@ export const ExamDoing = () => {
     currentPage,
     limitPerPage,
     canNavigateBack,
-    currentQuestion,
+    currentQuestions,
     currentQuestionIndex,
     handleNextQuestion,
     handleSubmitConfirmation,
@@ -132,12 +137,10 @@ export const ExamDoing = () => {
     onSubmit: handleFinish,
   });
 
-  const canGoPrevious =
-    currentQuestionIndex > 0 &&
-    (canNavigateBack ||
-      limitPerPage === -1 ||
-      Math.floor((currentQuestionIndex - 1) / limitPerPage) === currentPage);
-  const canGoNext = currentQuestionIndex < shuffledQuestions.length - 1;
+  const canGoPrevious = canNavigateBack && currentPage > 0;
+  const canGoNext =
+    limitPerPage !== -1 &&
+    (currentPage + 1) * limitPerPage < shuffledQuestions.length;
 
   return (
     <div className="relative flex h-full min-h-0 flex-col overflow-hidden text-text-secondary">
@@ -161,7 +164,7 @@ export const ExamDoing = () => {
           <div className="grid min-w-0 grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_300px]">
             <div className="order-last min-w-0 xl:order-first">
               <ExamQuestionList
-                question={currentQuestion}
+                questions={currentQuestions}
                 answers={answers}
                 questionIndex={currentQuestionIndex}
                 totalQuestions={shuffledQuestions.length}
@@ -197,6 +200,7 @@ export const ExamDoing = () => {
       {showKicked ? (
         <ExamViolationModal
           maxCount={testData?.examConfiguration?.tabSwitchLimit ?? 3}
+          limitEnabled={!!testData?.examConfiguration?.isLimitSwitchTab}
           type="kicked"
           count={violationCount}
           onConfirm={handleFinish}
@@ -204,6 +208,7 @@ export const ExamDoing = () => {
       ) : showWarning ? (
         <ExamViolationModal
           maxCount={testData?.examConfiguration?.tabSwitchLimit ?? 3}
+          limitEnabled={!!testData?.examConfiguration?.isLimitSwitchTab}
           type="warning"
           count={violationCount}
           onConfirm={() => setShowWarning(false)}

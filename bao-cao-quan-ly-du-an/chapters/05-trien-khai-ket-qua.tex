@@ -1,0 +1,111 @@
+\chapter{Triển khai và kết quả}
+\label{chap:trien-khai}
+
+\section{Theo dõi quá trình thực hiện}
+\subsection{Công cụ và cách phối hợp}
+Nhóm dùng workbook kế hoạch để theo dõi công việc, Git/GitHub để quản lý mã nguồn, Zalo và trao đổi trực tiếp để xử lý vướng mắc. Nhóm không sử dụng Jira hoặc Trello. Mã công việc trong OPPM liên kết đầu ra với WBS; PERT và Gantt thể hiện thời lượng, quan hệ phụ thuộc và lịch; trang BáoCaoTienDo ghi trạng thái và bằng chứng kỹ thuật \cite{workbook18,readme}.
+
+\begin{table}[htbp]
+\centering\ReportTableSetup
+\begin{tabularx}{\textwidth}{|L{3.0cm}|Y|Y|}
+\hline
+\textbf{Công cụ} & \textbf{Nội dung quản lý} & \textbf{Bằng chứng đối chiếu} \\ \hline
+Workbook Excel/Google Sheets & WBS, OPPM, PERT, Gantt, tiến độ. & Mã việc, người phụ trách, thời hạn, trạng thái. \\ \hline
+Git/GitHub & Giao diện React, API Laravel, migration. & Tệp mã nguồn và lịch sử thay đổi. \\ \hline
+Zalo, trao đổi trực tiếp & Vướng mắc và điều chỉnh công việc. & Quyết định ảnh hưởng kế hoạch được cập nhật vào workbook. \\ \hline
+\end{tabularx}
+\caption{Công cụ nhóm sử dụng để theo dõi dự án}
+\label{tab:cong-cu-thuc-hien}
+\end{table}
+
+\subsection{Tình trạng công việc}
+Tại ngày 02/12/2026, 41 hoạt động OPPM trong BáoCaoTienDo gồm 12 hoạt động ghi Hoàn thành, 20 hoạt động ghi Đúng tiến độ, 7 hoạt động ghi Đang thực hiện và 2 hoạt động ghi Cần xác nhận. Tám dòng đối chiếu chức năng theo vai trò nằm ngoài 41 hoạt động này. Đây là ảnh chụp tiến độ tại thời điểm ghi nhận; trạng thái Đúng tiến độ không đồng nghĩa với nghiệm thu \cite{workbook18}.
+
+Khi rà soát tiến độ, nhóm đối chiếu nội dung BáoCaoTienDo với đầu ra OPPM và bằng chứng mã nguồn. Thay đổi có ảnh hưởng đến phạm vi, phân công hoặc thời hạn phải được cập nhật vào các trang tính liên quan. Nhờ vậy, trạng thái tự báo cáo được phân biệt với kết quả có thể kiểm tra.
+
+\section{Kết quả sản phẩm dự án}
+\subsection{Giao diện người dùng}
+Giao diện web được tổ chức cho ba vai trò: quản trị viên, giảng viên và sinh viên. Mã nguồn Frontend có trang xác thực, quản trị tài khoản và quyền, lớp học, ngân hàng câu hỏi, đề thi, làm bài và kết quả. Bảng~\ref{tab:man-hinh-dai-dien} tổng hợp các luồng giao diện tiêu biểu của sản phẩm \cite{readme,workbook18}.
+
+\begin{table}[htbp]
+\centering\ReportTableSetup
+\begin{tabularx}{\textwidth}{|L{2.4cm}|Y|Y|}
+\hline
+\textbf{Vai trò} & \textbf{Luồng đại diện} & \textbf{Nội dung minh họa} \\ \hline
+Quản trị viên & Quản lý người dùng và phân quyền. & Trang người dùng hoặc ma trận quyền. \\ \hline
+Giảng viên & Quản lý câu hỏi, tạo và giao đề. & Trang ngân hàng câu hỏi hoặc cấu hình đề. \\ \hline
+Sinh viên & Làm bài, nộp bài và xem điểm. & Phòng thi và kết quả lượt thi mẫu. \\ \hline
+\end{tabularx}
+\caption{Các màn hình đại diện cho kết quả giao diện}
+\label{tab:man-hinh-dai-dien}
+\end{table}
+
+Ảnh giao diện được trình bày theo luồng sử dụng và vai trò đăng nhập. Chú thích từng ảnh nêu màn hình, thao tác và kết quả tương ứng để người đọc đối chiếu với chức năng đã mô tả.
+
+\subsection{Cơ sở dữ liệu}
+Cơ sở dữ liệu MySQL của VinaClass được mô tả từ các migration trong thư mục \texttt{server/database/migrations}. Mã nguồn khai báo 36 bảng, gồm dữ liệu tài khoản và phân quyền, đào tạo, khảo thí và các bảng hỗ trợ hệ thống. Bảng~\ref{tab:mo-ta-csdl} ghi mục đích chính của từng bảng; các khóa ngoại trong migration liên kết dữ liệu giữa những nhóm này.
+
+\begin{ReportLongTable}{Danh mục và chức năng các bảng trong cơ sở dữ liệu VinaClass}{tab:mo-ta-csdl}{|L{5.0cm}|L{11.46cm}|}
+\hline
+\textbf{Tên bảng} & \textbf{Dữ liệu và chức năng chính}\\
+\hline
+\endfirsthead
+\hline
+\textbf{Tên bảng} & \textbf{Dữ liệu và chức năng chính}\\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\multicolumn{2}{|l|}{\textbf{Tài khoản và phân quyền}}\\\hline
+\texttt{users} & Tài khoản đăng nhập, email, vai trò và trạng thái tài khoản.\\\hline
+\texttt{roles} & Danh mục vai trò của người dùng.\\\hline
+\texttt{functions} & Danh mục chức năng, cấu trúc phân cấp và thông tin điều hướng.\\\hline
+\texttt{role\_details} & Liên kết vai trò, chức năng và hành động theo cấu trúc quyền ban đầu.\\\hline
+\texttt{permissions} & Các quyền thao tác cụ thể được định nghĩa cho từng chức năng.\\\hline
+\texttt{role\_permissions} & Quan hệ giữa vai trò và các quyền được cấp.\\\hline
+\texttt{permission\_details} & Quyền cấp thêm hoặc từ chối riêng cho từng người dùng.\\\hline
+\texttt{user\_profiles} & Thông tin hồ sơ chung gắn với tài khoản.\\\hline
+\texttt{teacher\_profiles} & Mã giảng viên, đơn vị công tác và học hàm/học vị.\\\hline
+\texttt{student\_profiles} & Mã sinh viên, chương trình học và khóa học.\\\hline
+\texttt{auth\_otps} & Mã OTP, mục đích xác thực, thời hạn và trạng thái sử dụng.\\\hline
+\texttt{auth\_sessions} & Phiên đăng nhập, thiết bị, thời hạn và trạng thái thu hồi phiên.\\\hline
+\texttt{password\_resets} & Dữ liệu phục vụ quy trình đặt lại mật khẩu của framework.\\\hline
+\texttt{personal\_access\_tokens} & Token truy cập cá nhân theo cấu trúc của Laravel.\\\hline
+\multicolumn{2}{|l|}{\textbf{Đào tạo, lớp học và thông báo}}\\\hline
+\texttt{subjects} & Danh mục môn học và thông tin tín chỉ, số tiết.\\\hline
+\texttt{chapters} & Các chương thuộc từng môn học.\\\hline
+\texttt{difficulties} & Danh mục mức độ khó dùng để phân loại câu hỏi.\\\hline
+\texttt{teacher\_subjects} & Quan hệ phân công giảng viên phụ trách môn học.\\\hline
+\texttt{course\_groups} & Lớp học phần, giảng viên, môn học và mã tham gia lớp.\\\hline
+\texttt{course\_group\_students} & Quan hệ giữa sinh viên và lớp học phần đã tham gia.\\\hline
+\texttt{course\_group\_materials} & Thông tin học liệu, tệp đính kèm và lớp được chia sẻ.\\\hline
+\texttt{notifications} & Nội dung thông báo, người gửi, mức ưu tiên và thời điểm gửi.\\\hline
+\texttt{course\_group\_notifications} & Quan hệ giữa thông báo và lớp học phần nhận thông báo.\\\hline
+\multicolumn{2}{|l|}{\textbf{Câu hỏi, đề thi và bài làm}}\\\hline
+\texttt{questions} & Nội dung câu hỏi, môn học, độ khó, người tạo và điểm mặc định.\\\hline
+\texttt{answer\_options} & Các phương án trả lời và dấu hiệu đáp án đúng của câu hỏi.\\\hline
+\texttt{exams} & Đề thi, môn học, người tạo và thời gian tổ chức.\\\hline
+\texttt{exam\_configurations} & Cấu hình làm bài, xáo trộn, hiển thị kết quả và giám sát chuyển tab.\\\hline
+\texttt{exam\_questions} & Quan hệ câu hỏi--đề thi, thứ tự câu và điểm của câu trong đề.\\\hline
+\texttt{exam\_assignments} & Quan hệ giao đề thi cho lớp học phần và thời gian áp dụng.\\\hline
+\texttt{exam\_attempts} & Lượt làm bài của sinh viên, thời gian, trạng thái và tổng điểm.\\\hline
+\texttt{exam\_attempt\_answers} & Câu trả lời theo lượt thi, phương án chọn và điểm từng câu.\\\hline
+\texttt{exam\_attempt\_logs} & Số lần chuyển tab được ghi nhận cho một lượt thi.\\\hline
+\texttt{exam\_attempt\_retake\_grants} & Quyền làm lại bài thi được cấp cho sinh viên và lượt thi đã sử dụng quyền.\\\hline
+\texttt{exam\_attempt\_tab\_switch\_events} & Từng sự kiện chuyển tab gắn với lượt thi.\\\hline
+\multicolumn{2}{|l|}{\textbf{Bảng hỗ trợ hệ thống}}\\\hline
+\texttt{jobs} & Hàng đợi các tác vụ xử lý nền.\\\hline
+\texttt{failed\_jobs} & Các tác vụ nền thực thi không thành công.\\\hline
+\end{ReportLongTable}
+
+Luồng dữ liệu khảo thí có thể đọc từ các quan hệ chính: \texttt{users} tạo \texttt{questions} và \texttt{exams}; \texttt{exam\_questions} gắn câu hỏi vào đề; \texttt{exam\_assignments} giao đề cho lớp; \texttt{exam\_attempts} và \texttt{exam\_attempt\_answers} lưu lượt thi và câu trả lời. Ảnh chụp sơ đồ quan hệ cùng dữ liệu mẫu của một lượt thi giúp đối chiếu mô tả trên với CSDL đang chạy. Dữ liệu minh họa là dữ liệu giả lập, không hiển thị mật khẩu hoặc token.
+
+\subsection{Tài liệu yêu cầu phần mềm (SRS)}
+Yêu cầu được hình thành từ tài liệu phân tích nghiệp vụ, cây chức năng và các luồng Use Case. Nội dung bao quát xác thực, quản trị, lớp học, câu hỏi, đề thi, thi trực tuyến và kết quả theo vai trò. Các yêu cầu phi chức năng được đối chiếu khi nghiệm thu gồm phân quyền, an toàn dữ liệu, thời gian làm bài và lưu bài khi kết nối gián đoạn. Cây chức năng chi tiết đặt ở Phụ lục~\ref{app:danh-sach-chuc-nang}; kết quả kiểm thử được dùng để đánh giá mức đáp ứng từng yêu cầu \cite{nghiepvu,usecase,workbook18}.
+
+\subsection{Thiết kế mức cao (HLD)}
+Kiến trúc gồm giao diện React SPA, dịch vụ Laravel REST API và CSDL MySQL. Giao diện xử lý tương tác theo quyền; API kiểm tra xác thực, quyền truy cập và nghiệp vụ; CSDL lưu tài khoản, lớp học, câu hỏi, đề thi và lượt làm bài. Luồng thi đi từ màn hình làm bài qua API lượt thi tới các bảng lưu câu trả lời và kết quả, sau đó trả dữ liệu cho màn hình kết quả. Cấu trúc này có thể đối chiếu với các thư mục \texttt{client/src}, \texttt{server/routes/api} và \texttt{server/database/migrations} \cite{readme}.
+
+Sơ đồ kiến trúc và ERD là căn cứ để đối chiếu thiết kế với các tuyến API, migration và giao diện đã trình bày. Từ điển dữ liệu làm rõ ý nghĩa của các bảng, khóa và trường được sử dụng trong những luồng nghiệp vụ chính.

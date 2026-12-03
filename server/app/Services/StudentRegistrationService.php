@@ -88,6 +88,29 @@ class StudentRegistrationService
         });
     }
 
+    public function createTemporaryFromRoster(string $studentCode, string $email, string $fullName): User
+    {
+        return DB::transaction(function () use ($studentCode, $email, $fullName): User {
+            $studentRole = $this->lockStudentRole();
+            if (User::query()->where('username', $studentCode)->orWhere('email', $email)->exists()) {
+                throw ValidationException::withMessages([
+                    'file' => ['Mã sinh viên hoặc email đã được sử dụng. Vui lòng xem trước lại danh sách.'],
+                ]);
+            }
+
+            return $this->createAccount(
+                $studentRole,
+                $studentCode,
+                $email,
+                $fullName,
+                Str::random(48),
+                null,
+                null,
+                false
+            );
+        });
+    }
+
     private function lockStudentRole(): Role
     {
         $studentRole = Role::query()
@@ -111,7 +134,8 @@ class StudentRegistrationService
         string $fullName,
         string $password,
         ?string $googleId = null,
-        ?string $username = null
+        ?string $username = null,
+        bool $emailVerified = true
     ): User {
         $personalData = $this->userProfileService->personalDataForCreate([
             'full_name' => $fullName,
@@ -125,7 +149,7 @@ class StudentRegistrationService
                 'is_locked' => false,
                 'is_deleted' => false,
                 'ggid' => $googleId,
-                'email_verified_at' => now(),
+                'email_verified_at' => $emailVerified ? now() : null,
             ],
             $this->userProfileService->legacyIdentityAttributesForCreate($personalData),
             $this->userProfileService->legacyStudentFlagAttributesForCreate(true)

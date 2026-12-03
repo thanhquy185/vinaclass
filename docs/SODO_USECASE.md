@@ -26,11 +26,11 @@
      - 2.2.1. Phân hệ Thí sinh / Sinh viên (Student)
      - 2.2.2. Phân hệ Giảng viên / Giám thị (Teacher)
      - 2.2.3. Phân hệ Quản trị viên (Administrator)
-3. [Phần 3: Bảng Ma trận 24 Use Cases Toàn hệ thống](#phần-3-bảng-ma-trận-24-use-cases-toàn-hệ-thống)
+3. [Phần 3: Bảng Use Case Toàn hệ thống](#phần-3-bảng-use-case-toàn-hệ-thống)
 4. [Phần 4: Đặc tả Kỹ thuật Chi tiết các Use Case Cốt lõi](#phần-4-đặc-tả-kỹ-thuật-chi-tiết-các-use-case-cốt-lõi)
    - UC-01: Đăng ký tài khoản xác thực OTP qua Email
    - UC-02: Đăng nhập hệ thống & Quản lý phiên làm việc
-   - UC-05: Cấu hình Ma trận Phân quyền Động RBAC v2
+   - UC-06: Quản lý nhóm quyền
    - UC-07: Tạo Lớp học phần & Cấp mã mời ghi danh
    - UC-08: Tham gia Lớp học phần bằng Invite Code
    - UC-09: Nhập danh sách sinh viên vào lớp từ tập tin Excel (Roster Import)
@@ -54,7 +54,7 @@ Hệ thống Quản lý Thi trắc nghiệm trực tuyến **VinaClass** là n�
   2. *Thời gian đếm ngược máy chủ (Server-authoritative Deadline):* Độc lập hoàn toàn với đồng hồ máy tính thí sinh để ngăn chặn việc chỉnh giờ local.
   3. *Cơ chế lưu bài thi thích ứng (Adaptive Live Auto-save):* Lắng nghe từng thay đổi lựa chọn đáp án, tự động đẩy lên máy chủ ngầm với debounce 500ms, đảm bảo không mất dữ liệu ngay cả khi mất điện hoặc rớt mạng.
   4. *Giám sát hành vi gian lận (Anti-cheat Event Logging):* Giám sát sự kiện `visibilitychange` và `window.blur`, ghi nhận chính xác thời điểm và số lần rời khỏi màn hình thi; tự động kích hoạt cưỡng chế nộp bài khi vượt ngưỡng cho phép (`tab_switch_limit`).
-  5. *Phân quyền động đa tầng (RBAC v2 Engine):* Cho phép quản trị viên cấu hình ma trận quyền hạn ma trận theo từng hành động nguyên tử (`view`, `create`, `update`, `delete`, `publish`, `assign`) và hỗ trợ thiết lập ngoại lệ quyền cho từng tài khoản cụ thể (`User Permission Overrides`).
+  5. *Phân quyền theo nhóm:* Quản trị viên tạo nhóm quyền và chọn quyền truy cập theo từng chức năng cho các tài khoản trong nhóm.
 
 ## 1.2. Kiến trúc giải pháp kỹ thuật
 Hệ thống tuân thủ nghiêm ngặt mô hình **Clean Service-Oriented Architecture** trên nền tảng Laravel:
@@ -69,7 +69,7 @@ Hệ thống tuân thủ nghiêm ngặt mô hình **Clean Service-Oriented Archi
 | :--- | :--- | :--- | :--- |
 | **ACT-01** | **Sinh viên (Thí sinh)** | `STUDENT` | Người học tham gia hệ thống: Đăng ký tài khoản xác thực OTP, tham gia lớp học phần bằng mã mời (Invite Code), tải tài liệu học tập, làm bài kiểm tra trực tuyến, lưu đáp án tự động, nhận cảnh báo vi phạm khi đổi tab, nộp bài và xem lại kết quả/lịch sử thi. |
 | **ACT-02** | **Giảng viên (Giám thị)** | `TEACHER` | Cán bộ giảng dạy phụ trách môn học: Quản lý lớp học phần, cấp mã mời, nhập danh sách sinh viên từ file Excel, tải lên tài liệu học tập, soạn thảo ngân hàng câu hỏi KaTeX, tạo và cấu hình đề thi (thủ công hoặc sinh ngẫu nhiên theo ma trận), giám sát bài làm và xuất bảng điểm lớp ra file Excel. |
-| **ACT-03** | **Quản trị viên** | `ADMIN` | Người quản trị tối cao của hệ thống: Quản lý người dùng, phân công giảng dạy cho giảng viên, quản lý danh mục môn học / chương / độ khó, cấu hình ma trận phân quyền động RBAC v2, thiết lập ngoại lệ quyền người dùng và theo dõi Dashboard thống kê KPI hệ thống. |
+| **ACT-03** | **Quản trị viên** | `ADMIN` | Người quản trị tối cao của hệ thống: Quản lý người dùng, phân công giảng dạy cho giảng viên, quản lý danh mục môn học / chương / độ khó, quản lý nhóm quyền và theo dõi Dashboard thống kê KPI hệ thống. |
 | **ACT-04** | **Hệ thống (Tác nhân ngầm)** | `SYSTEM / WORKER` | Máy chủ nền, cron scheduler và queue worker: Thực hiện sinh mã OTP, gửi email SMTP, kiểm tra hết hạn bài thi (`deadline_at`), tự động chấm điểm bài nộp, và tự động cưỡng chế kết thúc bài thi khi vượt giới hạn đổi tab. |
 
 ---
@@ -97,9 +97,7 @@ flowchart LR
   end
 
   subgraph UC_RBAC["Phân hệ Phân quyền RBAC v2"]
-    UC06["UC-06: Quản lý Vai trò"]
-    UC07["UC-07: Cấu hình Ma trận Quyền hạn"]
-    UC08["UC-08: Thiết lập Ngoại lệ Quyền cá nhân"]
+    UC06["UC-06: Quản lý nhóm quyền"]
   end
 
   subgraph UC_CLASS["Phân hệ Lớp học phần & Roster"]
@@ -148,8 +146,6 @@ flowchart LR
   Admin --> UC02
   Admin --> UC05
   Admin --> UC06
-  Admin --> UC07
-  Admin --> UC08
   Admin --> UC15
   Admin --> UC21
 
@@ -239,9 +235,7 @@ flowchart LR
   subgraph AdminCases["Chức năng của Quản trị viên"]
     direction TB
     A1["UC-05: Giám sát & Thu hồi phiên làm việc từ xa"]
-    A2["UC-06: Quản lý Vai trò hệ thống"]
-    A3["UC-07: Cấu hình Ma trận Phân quyền RBAC v2"]
-    A4["UC-08: Thiết lập Ngoại lệ Quyền cá nhân (Override)"]
+    A2["UC-06: Quản lý nhóm quyền"]
     A5["UC-22: Quản lý Danh mục Môn học, Chương, Độ khó"]
     A6["UC-23: Phân công Học phần cho Giảng viên"]
     A7["UC-24: Quản lý Người dùng & Khóa/Mở tài khoản"]
@@ -250,8 +244,6 @@ flowchart LR
 
   Admin --> A1
   Admin --> A2
-  Admin --> A3
-  Admin --> A4
   Admin --> A5
   Admin --> A6
   Admin --> A7
@@ -260,7 +252,7 @@ flowchart LR
 
 ---
 
-## 2.3. Bảng Ma trận Use Case Toàn hệ thống (24 Use Cases)
+## 2.3. Bảng Use Case Toàn hệ thống
 
 | Mã Use Case | Tên Use Case | Phân hệ Chức năng | Tác nhân chính | Độ ưu tiên |
 | :--- | :--- | :--- | :--- | :--- |
@@ -269,9 +261,7 @@ flowchart LR
 | **UC-03** | Khôi phục mật khẩu qua Email OTP | Xác thực & Phiên | Sinh viên, Giảng viên, Admin | High |
 | **UC-04** | Đăng nhập một chạm bằng Google OAuth 2.0 | Xác thực & Phiên | Sinh viên, Giảng viên | Medium |
 | **UC-05** | Giám sát & Thu hồi phiên làm việc từ xa | Xác thực & Phiên | Quản trị viên | Medium |
-| **UC-06** | Quản lý Vai trò người dùng | Phân quyền RBAC v2 | Quản trị viên | High |
-| **UC-07** | Cấu hình Ma trận Phân quyền động RBAC v2 | Phân quyền RBAC v2 | Quản trị viên | Critical |
-| **UC-08** | Thiết lập Ngoại lệ Quyền cá nhân (User Overrides) | Phân quyền RBAC v2 | Quản trị viên | High |
+| **UC-06** | Quản lý nhóm quyền | Phân quyền | Quản trị viên | High |
 | **UC-09** | Tạo và Quản lý Lớp học phần & Cấp mã mời | Lớp học & Roster | Giảng viên | Critical |
 | **UC-10** | Tham gia Lớp học phần bằng Invite Code | Lớp học & Roster | Sinh viên | High |
 | **UC-11** | Nhập/Xuất danh sách sinh viên từ tập tin Excel | Lớp học & Roster | Giảng viên, Admin | Critical |
@@ -347,31 +337,22 @@ flowchart LR
 
 ---
 
-### UC-05: Cấu hình Ma trận Phân quyền Động RBAC v2
-- **Mã định danh:** `UC-05` (Tương đương UC-07 trong ma trận)
+### UC-06: Quản lý nhóm quyền
+- **Mã định danh:** `UC-06`
 - **Tác nhân:** Quản trị viên (Admin).
-- **Mục đích:** Cho phép Quản trị viên bật/tắt quyền hạn theo từng chức năng và hành động nguyên tử (`view`, `create`, `update`, `delete`, `publish`, `assign`) cho từng Vai trò (`Role`) trong hệ thống mà không cần sửa code.
-- **Tiền điều kiện:** Người dùng là ADMIN tối cao, có quyền `manage_rbac`.
-- **Hậu điều kiện:** Quyền hạn mới được ghi nhận vào bảng `permission_details` / pivot table, đồng bộ tương thích ngược với `role_details`, xóa sạch bộ nhớ đệm phân quyền (Cache Flush).
+- **Mục đích:** Tạo và chỉnh sửa nhóm quyền, chọn quyền truy cập theo chức năng cho các tài khoản thuộc nhóm.
+- **Tiền điều kiện:** Quản trị viên có quyền quản lý nhóm quyền.
+- **Hậu điều kiện:** Nhóm quyền và các quyền đã chọn được lưu để áp dụng cho tài khoản thuộc nhóm.
 - **Luồng sự kiện chính:**
-  1. Quản trị viên mở trang "Ma trận Phân quyền" (`/admin/permissions-v2`).
-  2. Frontend gọi `GET /api/permissions/catalog` và `GET /api/roles/{role}/permission-matrix`.
-  3. Backend trả về cây danh mục nhóm quyền (Học phần, Đề thi, Câu hỏi, Sinh viên, Điểm số...) và trạng thái bật/tắt (boolean) của từng quyền đối với vai trò được chọn.
-  4. Quản trị viên thao tác tích chọn hoặc bỏ tích các checkbox quyền hạn tương ứng.
-  5. Quản trị viên nhấn nút "Lưu Ma trận Quyền".
-  6. Frontend gửi payload `PUT /api/roles/{role}/permissions` chứa mảng `permission_ids`.
-  7. Backend kích hoạt `RolePermissionSyncService::sync()`:
-     - Mở Transaction và thực hiện khóa hàng `Role::lockForUpdate()`.
-     - Kiểm tra nếu là vai trò `ADMIN` tối cao thì từ chối sửa đổi để bảo vệ hệ thống không bị mất quyền quản trị.
-     - Kiểm tra tính hợp lệ của danh sách `permission_ids` (loại bỏ trùng lặp, đảm bảo quyền đang kích hoạt).
-     - Gọi `permissions()->sync($permissionIds)` cập nhật liên kết.
-     - Gọi `RolePermissionCompatibilityService::syncLegacyPermissionsFromV2()` để duy trì tương thích cho các middleware cũ.
-  8. Backend xóa cache phân quyền của vai trò trên Redis.
-  9. Backend trả về thông báo thành công HTTP 200 kèm danh sách quyền mới.
-  10. Frontend hiển thị thông báo "Cập nhật ma trận phân quyền thành công" và làm mới giao diện.
-- **Quy tắc nghiệp vụ:** Tuyệt đối không cho phép thu hồi quyền của vai trò hệ thống `ADMIN`. Mọi thay đổi quyền phải được ghi nhận vào nhật ký hệ thống.
-- **Giao diện liên quan:** [PermissionMatrixV2Page.tsx](file:///Users/macbook/Desktop/projects-src/vinaclass/client/src/features/authorization/pages/PermissionMatrixV2Page.tsx).
-- **Controller & Service:** [PermissionAdministrationController.php](file:///Users/macbook/Desktop/projects-src/vinaclass/server/app/Http/Controllers/PermissionAdministrationController.php), [RolePermissionSyncService.php](file:///Users/macbook/Desktop/projects-src/vinaclass/server/app/Services/Authorization/RolePermissionSyncService.php).
+  1. Quản trị viên mở trang "Nhóm quyền" (`/permission-groups`).
+  2. Frontend tải danh sách nhóm quyền và danh mục chức năng.
+  3. Quản trị viên chọn tạo nhóm mới hoặc chỉnh sửa một nhóm hiện có.
+  4. Biểu mẫu hiển thị các quyền của từng chức năng; quản trị viên chọn quyền cần cấp.
+  5. Quản trị viên lưu; frontend gửi `POST /api/roles` hoặc `PUT /api/roles/{role}`.
+  6. Backend kiểm tra dữ liệu, lưu nhóm quyền và trả về kết quả.
+  7. Frontend làm mới danh sách nhóm quyền.
+- **Giao diện liên quan:** [PermissionGroupManagementPage.tsx](file:///Users/macbook/Desktop/projects-src/vinaclass/client/src/features/authorization/pages/PermissionGroupManagementPage.tsx), [PermissionForm.tsx](file:///Users/macbook/Desktop/projects-src/vinaclass/client/src/features/authorization/components/PermissionForm.tsx).
+- **Controller:** [RoleController.php](file:///Users/macbook/Desktop/projects-src/vinaclass/server/app/Http/Controllers/RoleController.php).
 
 ---
 
@@ -425,20 +406,21 @@ flowchart LR
 - **Tác nhân:** Giảng viên, Quản trị viên.
 - **Mục đích:** Hỗ trợ Giảng viên thêm hàng loạt sinh viên vào lớp học phần từ danh sách Excel đào tạo mà không cần nhập thủ công từng người.
 - **Tiền điều kiện:** Giảng viên là người phụ trách lớp học phần, tệp Excel đúng định dạng mẫu (`.xlsx` hoặc `.xls`).
-- **Hậu điều kiện:** Tất cả sinh viên hợp lệ trong tệp Excel được ghi danh vào lớp (`chi_tiet_nhoms`). Nếu sinh viên chưa có tài khoản, hệ thống tự tạo tài khoản tạm thời.
+- **Hậu điều kiện:** Sau khi giảng viên xác nhận bản xem trước, tất cả sinh viên hợp lệ trong tệp Excel được ghi danh vào lớp (`course_group_students`). Nếu sinh viên chưa có tài khoản, hệ thống tạo tài khoản tạm với mật khẩu ngẫu nhiên; sinh viên đặt lại mật khẩu qua email trong danh sách.
 - **Luồng sự kiện chính:**
   1. Giảng viên vào chi tiết Lớp học phần -> tab "Thành viên", bấm "Nhập từ Excel".
   2. Giảng viên tải file mẫu nếu cần, sau đó kéo thả file Excel danh sách sinh viên lên form.
-  3. Frontend gửi `POST /api/course-groups/{courseGroup}/students/import` với `multipart/form-data`.
-  4. Backend `CourseGroupRosterService::importStudentsFromFile()` tiếp nhận file:
+  3. Frontend gửi `POST /api/course-groups/{courseGroup}/students/import/preview` với `multipart/form-data`. Backend chỉ đọc tệp, không ghi dữ liệu, và trả trạng thái dự kiến của từng dòng (tạo tài khoản, ghi danh, bỏ qua, lỗi).
+  4. Giảng viên xem trước số lượng và chi tiết từng dòng, rồi xác nhận. Frontend gửi lại cùng tệp tới `POST /api/course-groups/{courseGroup}/students/import`.
+  5. Backend `CourseGroupRosterService::importStudentsFromFile()` tiếp nhận file:
      - Đọc dữ liệu sheet 1 qua `Maatwebsite\Excel\Facades\Excel::toArray()`.
-     - Nhận diện dòng tiêu đề (tìm các cột: STT, Mã sinh viên / MSSV, Họ và tên, Email).
+     - Nhận diện dòng tiêu đề (Mã sinh viên / MSSV, Họ và tên hoặc Họ lót + Tên, Email), kể cả khi có dòng tiêu đề phụ trước đó.
      - Duyệt từng dòng dữ liệu: Chuẩn hóa MSSV, Email, Họ tên.
-     - Với mỗi sinh viên: Tìm tài khoản trong `users` theo Email hoặc MSSV. Nếu chưa có, tự động tạo tài khoản Sinh viên mới với mật khẩu mặc định được băm an toàn.
+     - Với mỗi sinh viên: Tìm tài khoản trong `users` theo Email hoặc MSSV. Nếu chưa có và thông tin hợp lệ, tạo tài khoản Sinh viên tạm với mật khẩu ngẫu nhiên được băm an toàn.
      - Kiểm tra nếu sinh viên chưa có trong lớp thì thêm vào `chi_tiet_nhoms`.
-  5. Backend tổng hợp kết quả: Số lượng thành công, số lượng bỏ qua do đã có sẵn, số lượng lỗi định dạng.
-  6. Backend trả về JSON tóm tắt kết quả import.
-  7. Frontend hiển thị Dialog tổng kết chi tiết cho Giảng viên và làm mới bảng danh sách sinh viên.
+  6. Backend tổng hợp kết quả: Số lượng thành công, số lượng tài khoản mới, số lượng bỏ qua và số lượng lỗi định dạng.
+  7. Backend trả về JSON tóm tắt kết quả import cùng trạng thái từng dòng.
+  8. Frontend hiển thị kết quả chi tiết cho Giảng viên và làm mới bảng danh sách sinh viên.
 - **Giao diện liên quan:** [StudentRosterImportForm.tsx](file:///Users/macbook/Desktop/projects-src/vinaclass/client/src/features/classrooms/components/StudentRosterImportForm.tsx), [CourseGroupStudentPage.tsx](file:///Users/macbook/Desktop/projects-src/vinaclass/client/src/features/classrooms/pages/CourseGroupStudentPage.tsx).
 - **Controller & Service:** [CourseGroupController.php](file:///Users/macbook/Desktop/projects-src/vinaclass/server/app/Http/Controllers/CourseGroupController.php), [CourseGroupRosterService.php](file:///Users/macbook/Desktop/projects-src/vinaclass/server/app/Services/CourseGroupRosterService.php).
 
@@ -599,9 +581,7 @@ Bảng ma trận truy vết dưới đây kết nối toàn diện giữa **Use 
 | **UC-03** | Khôi phục mật khẩu OTP | AD-01 | SD-01 | `AuthController.php`<br>`AuthOtpService.php`<br>`UserService.php` | `ForgotPasswordPage.tsx` | `users`<br>`auth_otps` |
 | **UC-04** | Đăng nhập Google OAuth | AD-02 | SD-02 | `AuthController.php`<br>`GoogleOAuthService.php` | `GoogleCallbackPage.tsx` | `users`<br>`auth_sessions` |
 | **UC-05** | Quản lý phiên làm việc đa thiết bị | AD-02 | SD-02 | `AuthController.php`<br>`AuthSessionService.php` | `ProfilePage.tsx` | `auth_sessions` |
-| **UC-06** | Quản lý Vai trò hệ thống | AD-03 | SD-03 | `RoleController.php`<br>`RoleService.php` | `PermissionGroupPage.tsx` | `roles` |
-| **UC-07** | Cấu hình Ma trận Quyền RBAC v2 | AD-03 | SD-03 | `PermissionAdministrationController.php`<br>`RolePermissionSyncService.php` | `PermissionMatrixV2Page.tsx`<br>`PermissionForm.tsx` | `roles`<br>`actions`<br>`role_details` |
-| **UC-08** | Thiết lập Ngoại lệ Quyền cá nhân | AD-03 | SD-03 | `PermissionAdministrationController.php`<br>`UserPermissionOverrideSyncService.php` | `PermissionMatrixPage.tsx` | `users`<br>`actions`<br>`user_permission_overrides` |
+| **UC-06** | Quản lý nhóm quyền | AD-03 | SD-03 | `RoleController.php`<br>`RoleService.php` | `PermissionGroupPage.tsx`<br>`PermissionForm.tsx` | `roles`<br>`role_details` |
 | **UC-09** | Tạo Lớp học phần & Cấp mã mời | AD-04 | SD-04 | `CourseGroupController.php`<br>`CourseGroupService.php`<br>`CourseGroupInvitationService.php` | `CourseGroupPage.tsx`<br>`CourseGroupForm.tsx` | `nhom_hoc_phans`<br>`phan_congs` |
 | **UC-10** | Tham gia Lớp bằng Invite Code | AD-04 | SD-04 | `CourseGroupController.php`<br>`CourseGroupMembershipService.php` | `JoinClassForm.tsx`<br>`CoursePage.tsx` | `nhom_hoc_phans`<br>`chi_tiet_nhoms` |
 | **UC-11** | Nhập Roster sinh viên từ Excel | AD-04 | SD-04 | `CourseGroupController.php`<br>`CourseGroupRosterService.php` | `StudentRosterImportForm.tsx`<br>`CourseGroupStudentPage.tsx` | `users`<br>`chi_tiet_nhoms` |

@@ -1,4 +1,4 @@
-import { PermissionDeniedAlert, QueryErrorAlert } from "@/shared/components/ui";
+import { PermissionDeniedState, QueryErrorAlert } from "@/shared/components/ui";
 import { Spin } from "antd";
 import ExamListToolbar from "@/features/assessments/components/ExamListToolbar";
 import ExamListContent from "@/features/assessments/components/ExamListContent";
@@ -62,7 +62,7 @@ export const TestPage = () => {
   if (!canView) {
     return (
       <MainContentLayout width="wide" className="w-full" hasFooter={false}>
-        <PermissionDeniedAlert
+        <PermissionDeniedState
           className="m-6"
           message={t("testPage.noViewPermission")}
         />

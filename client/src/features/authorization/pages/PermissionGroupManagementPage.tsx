@@ -6,7 +6,7 @@ import { PermissionGroupStats } from "@/features/authorization/components/Permis
 import { PermissionGroupTable } from "@/features/authorization/components/PermissionGroupTable";
 import { usePermissionGroupPageController } from "@/features/authorization/hooks/usePermissionGroupPageController";
 import { AdminHeaderPanel } from "@/shared/components/admin";
-import { PermissionDeniedAlert, QueryErrorAlert } from "@/shared/components/ui";
+import { PermissionDeniedState, QueryErrorAlert } from "@/shared/components/ui";
 import MainContentLayout from "@/shared/layout/MainContentLayout";
 
 export function PermissionGroupManagementPage() {
@@ -44,7 +44,7 @@ export function PermissionGroupManagementPage() {
   if (!page.canView) {
     return (
       <MainContentLayout width="wide" className="w-full" hasFooter={false}>
-        <PermissionDeniedAlert
+        <PermissionDeniedState
           className="m-6"
           message={t("permissionGroupPage.noViewPermission")}
         />

@@ -22,7 +22,6 @@ const fallbackAvailableActions: Record<string, PermissionAction[]> = {
   phan_cong: ["read", "create", "update", "delete"],
   de_thi: ["read", "create", "update", "delete"],
   nhom_quyen: ["read", "create", "update", "delete"],
-  ma_tran_quyen: ["read"],
   thong_bao: ["read", "create", "update", "delete"],
   tai_lieu: ["read", "create", "update", "delete"],
   thong_ke_ket_qua: ["read"],
@@ -33,7 +32,7 @@ const fallbackAvailableActions: Record<string, PermissionAction[]> = {
 
 export const permissionSupportsAction = (
   permission: PermissionItem,
-  action: PermissionAction,
+  action: PermissionAction
 ) => permission.availableActions?.includes(action) ?? true;
 
 const permissionKeys = [
@@ -45,7 +44,6 @@ const permissionKeys = [
   "phan_cong",
   "de_thi",
   "nhom_quyen",
-  "ma_tran_quyen",
   "thong_bao",
   "chuong",
   "tai_lieu",
@@ -69,7 +67,10 @@ export const mapFunctionCatalogToPermissions = (
   isEnglish: boolean
 ): PermissionItem[] =>
   functions
-    .filter((feature) => feature.status !== false)
+    .filter(
+      (feature) =>
+        feature.status !== false && feature.functionName !== "ma_tran_quyen"
+    )
     .map((feature) => ({
       key: feature.functionName,
       name:
@@ -77,8 +78,11 @@ export const mapFunctionCatalogToPermissions = (
         (isEnglish ? feature.nameVi : feature.nameEn) ??
         feature.functionName,
       availableActions:
-        feature.actionCodes?.map((actionCode) => CRUD_ACTION_MAP[actionCode])
-          .filter((action): action is PermissionAction => action !== undefined) ??
+        feature.actionCodes
+          ?.map((actionCode) => CRUD_ACTION_MAP[actionCode])
+          .filter(
+            (action): action is PermissionAction => action !== undefined
+          ) ??
         fallbackAvailableActions[feature.functionName] ??
         [],
       actions: { read: false, create: false, update: false, delete: false },
@@ -96,10 +100,18 @@ export const convertRoleDetailsToPermissions = (
     return {
       ...permission,
       actions: {
-        read: Boolean(roleDetail?.canView) && permissionSupportsAction(permission, "read"),
-        create: Boolean(roleDetail?.canCreate) && permissionSupportsAction(permission, "create"),
-        update: Boolean(roleDetail?.canUpdate) && permissionSupportsAction(permission, "update"),
-        delete: Boolean(roleDetail?.canDelete) && permissionSupportsAction(permission, "delete"),
+        read:
+          Boolean(roleDetail?.canView) &&
+          permissionSupportsAction(permission, "read"),
+        create:
+          Boolean(roleDetail?.canCreate) &&
+          permissionSupportsAction(permission, "create"),
+        update:
+          Boolean(roleDetail?.canUpdate) &&
+          permissionSupportsAction(permission, "update"),
+        delete:
+          Boolean(roleDetail?.canDelete) &&
+          permissionSupportsAction(permission, "delete"),
       },
     };
   });
@@ -110,10 +122,17 @@ export const convertPermissionsToRoleDetails = (
   permissions
     .map((permission) => ({
       functionName: permission.key,
-      canView: permission.actions.read && permissionSupportsAction(permission, "read"),
-      canCreate: permission.actions.create && permissionSupportsAction(permission, "create"),
-      canUpdate: permission.actions.update && permissionSupportsAction(permission, "update"),
-      canDelete: permission.actions.delete && permissionSupportsAction(permission, "delete"),
+      canView:
+        permission.actions.read && permissionSupportsAction(permission, "read"),
+      canCreate:
+        permission.actions.create &&
+        permissionSupportsAction(permission, "create"),
+      canUpdate:
+        permission.actions.update &&
+        permissionSupportsAction(permission, "update"),
+      canDelete:
+        permission.actions.delete &&
+        permissionSupportsAction(permission, "delete"),
     }))
     .filter(
       (permission) =>

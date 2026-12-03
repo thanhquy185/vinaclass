@@ -27,9 +27,15 @@ export function useExamQuestionPaging({
     selectedQuestionIndex,
     Math.max(questions.length - 1, 0)
   );
-  const currentQuestion = questions[currentQuestionIndex];
   const currentPage =
     limitPerPage === -1 ? 0 : Math.floor(currentQuestionIndex / limitPerPage);
+  const currentQuestions =
+    limitPerPage === -1
+      ? questions
+      : questions.slice(
+          currentPage * limitPerPage,
+          (currentPage + 1) * limitPerPage
+        );
   const canNavigateBack =
     configuration?.allowBackLastQuestion === true ||
     Number(configuration?.allowBackLastQuestion ?? 1) === 1;
@@ -59,31 +65,41 @@ export function useExamQuestionPaging({
           type: "warning",
           confirmLabel: t("examTaking.incomplete.continue"),
           cancelLabel: t("examTaking.incomplete.stay"),
-          onConfirm: () => setSelectedQuestionIndex(index),
+          onConfirm: () => setSelectedQuestionIndex(targetPage * limitPerPage),
         });
         return;
       }
 
-      setSelectedQuestionIndex(index);
+      if (targetPage === currentPage) {
+        document
+          .getElementById(`exam-question-${questions[index].id}`)
+          ?.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
+        return;
+      }
+
+      setSelectedQuestionIndex(targetPage * limitPerPage);
     },
     [
       canNavigateBack,
       currentPage,
       limitPerPage,
       openConfirm,
-      questions.length,
+      questions,
       t,
       unansweredOnCurrentPage,
     ]
   );
 
   const handlePreviousQuestion = useCallback(() => {
-    setQuestion(currentQuestionIndex - 1);
-  }, [currentQuestionIndex, setQuestion]);
+    setQuestion((currentPage - 1) * limitPerPage);
+  }, [currentPage, limitPerPage, setQuestion]);
 
   const handleNextQuestion = useCallback(() => {
-    setQuestion(currentQuestionIndex + 1);
-  }, [currentQuestionIndex, setQuestion]);
+    setQuestion((currentPage + 1) * limitPerPage);
+  }, [currentPage, limitPerPage, setQuestion]);
 
   const handleSubmitConfirmation = useCallback(() => {
     openConfirm({
@@ -103,7 +119,7 @@ export function useExamQuestionPaging({
   }, [hasUnansweredQuestions, onSubmit, openConfirm, t]);
 
   return {
-    currentQuestion,
+    currentQuestions,
     currentQuestionIndex,
     currentPage,
     limitPerPage,

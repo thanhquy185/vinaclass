@@ -21,9 +21,25 @@ export function buildExamStatisticsMetrics(
   students: User[],
   examAttempts: ExamAttempt[],
 ): ExamStatisticsMetrics {
-  const submittedAttempts = examAttempts.filter(
-    (attempt) => attempt.status === "SUBMITTED",
-  );
+  const latestSubmittedByStudent = new Map<number, ExamAttempt>();
+  examAttempts.forEach((attempt) => {
+    if (attempt.status !== "SUBMITTED") return;
+
+    const current = latestSubmittedByStudent.get(attempt.studentId);
+    const attemptTime = Date.parse(attempt.startTime ?? attempt.createdAt ?? "");
+    const currentTime = current
+      ? Date.parse(current.startTime ?? current.createdAt ?? "")
+      : Number.NEGATIVE_INFINITY;
+
+    if (
+      !current ||
+      attemptTime > currentTime ||
+      (attemptTime === currentTime && attempt.id > current.id)
+    ) {
+      latestSubmittedByStudent.set(attempt.studentId, attempt);
+    }
+  });
+  const submittedAttempts = Array.from(latestSubmittedByStudent.values());
   const scores = submittedAttempts.map(
     (attempt) => Number(attempt.totalScore) || 0,
   );

@@ -38,6 +38,7 @@ class GenerateExamByFilterRequest extends FormRequest
             'difficulty_filters.*.difficulty_id' => ['required', 'integer', 'exists:difficulties,id'],
             'difficulty_filters.*.question_count' => ['required', 'integer', 'min:0'],
             'configuration.limit_questions_per_page' => ['sometimes', 'integer', 'min:-1', 'not_in:0'],
+            'configuration.allow_back_last_question' => ['sometimes', 'boolean'],
 
             'configuration' => ['required', 'array'],
             'configuration.has_monitoring' => ['sometimes', 'boolean'],
@@ -49,7 +50,7 @@ class GenerateExamByFilterRequest extends FormRequest
             'configuration.show_score' => ['sometimes', 'boolean'],
             'configuration.show_detail_results' => ['sometimes', 'boolean'],
             'configuration.is_limit_switch_tab' => ['sometimes', 'boolean'],
-            'configuration.tab_switch_limit' => ['sometimes', 'integer', 'min:0'],
+            'configuration.tab_switch_limit' => ['sometimes', 'integer', 'min:1'],
             'configuration.message_on_warning' => ['sometimes', 'nullable', 'string'],
         ];
     }
@@ -106,7 +107,7 @@ class GenerateExamByFilterRequest extends FormRequest
             'configuration.show_detail_results.boolean' => ':attribute phải là kiểu đúng/sai',
             'configuration.is_limit_switch_tab.boolean' => ':attribute phải là kiểu đúng/sai',
             'configuration.tab_switch_limit.integer' => ':attribute phải là số nguyên',
-            'configuration.tab_switch_limit.min' => ':attribute phải lớn hơn hoặc bằng 0',
+            'configuration.tab_switch_limit.min' => ':attribute phải lớn hơn hoặc bằng 1',
             'configuration.message_on_warning.string' => ':attribute phải là chuỗi ký tự',
         ];
     }

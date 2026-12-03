@@ -42,8 +42,11 @@ export const useCreateCourseGroupNotification = () => {
     notificationService.createNotification,
     (_, variables) => {
       const courseGroupId = variables.courseGroupIds?.[0];
-      return [courseGroupQueryKeys.notifications(courseGroupId)];
-    }
+      return courseGroupId
+        ? [courseGroupQueryKeys.studentDetailPrefix(courseGroupId)]
+        : [];
+    },
+    { waitForInvalidation: true }
   );
 
   return {
@@ -61,7 +64,11 @@ export const useDeleteCourseGroupNotification = (courseGroupId?: number) => {
         notificationId,
         courseGroupId!
       ),
-    () => [courseGroupQueryKeys.notifications(courseGroupId)]
+    () =>
+      courseGroupId
+        ? [courseGroupQueryKeys.studentDetailPrefix(courseGroupId)]
+        : [],
+    { waitForInvalidation: true }
   );
 
   return {

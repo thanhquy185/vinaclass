@@ -78,6 +78,25 @@ export const shuffleArray = <T>(array: T[]): T[] => {
   return [...array].sort(() => Math.random() - 0.5);
 };
 
+/** Keep an attempt's question order stable when the student resumes it. */
+export const shuffleArrayForAttempt = <T>(array: T[], seed: number): T[] => {
+  const shuffled = [...array];
+  let state = seed | 0 || 1;
+
+  for (let index = shuffled.length - 1; index > 0; index--) {
+    state ^= state << 13;
+    state ^= state >>> 17;
+    state ^= state << 5;
+    const swapIndex = (state >>> 0) % (index + 1);
+    [shuffled[index], shuffled[swapIndex]] = [
+      shuffled[swapIndex],
+      shuffled[index],
+    ];
+  }
+
+  return shuffled;
+};
+
 /** Format the duration between two timestamps using Vietnamese units. */
 export const calculateDuration = (
   start: string | number | Date | undefined | null,
@@ -193,10 +212,14 @@ export const mapExamToCreatePayload = (
       showScore: source.examConfiguration?.showScore ?? true,
       showDetailResults: source.examConfiguration?.showDetailResults ?? false,
       isLimitSwitchTab: source.examConfiguration?.isLimitSwitchTab ?? false,
-      tabSwitchLimit: source.examConfiguration?.tabSwitchLimit ?? 0,
+      tabSwitchLimit: Math.max(
+        1,
+        source.examConfiguration?.tabSwitchLimit ?? 3
+      ),
       messageOnWarning:
-        source.examConfiguration?.messageOnWarning ??
-        "Bạn đã vi phạm quy chế thi!",
+        source.examConfiguration?.messageOnWarning !== undefined
+          ? source.examConfiguration.messageOnWarning
+          : "Bạn đã vi phạm quy chế thi!",
       limitQuestionsPerPage: Number(
         source.examConfiguration?.limitQuestionsPerPage ?? -1
       ),

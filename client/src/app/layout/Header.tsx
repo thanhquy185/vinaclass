@@ -1,6 +1,15 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { ChevronLeft, ChevronRight, LogOut, User } from "lucide-react";
+import { Popover } from "antd";
+import {
+  BellRing,
+  ChevronLeft,
+  ChevronRight,
+  LogOut,
+  Sparkles,
+  User,
+} from "lucide-react";
 import ThemeColorPicker from "@/app/layout/ThemeColorPicker";
 import { Header as HeaderBar } from "@/app/layout/HeaderBar";
 import {
@@ -14,6 +23,7 @@ import {
 import { useAuthStore } from "@/shared/stores/useAuthStore";
 import { useThemeStore } from "@/shared/stores/useThemeStore";
 import { authService } from "@/features/auth/api/auth.service";
+import { getAuthenticatedRoleKind } from "@/shared/utils/role";
 
 interface HeaderProps {
   isSidebarCollapsed: boolean;
@@ -24,14 +34,65 @@ export default function Header({
   isSidebarCollapsed,
   onToggleSidebar,
 }: HeaderProps) {
+  const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const { isDarkMode, toggleTheme } = useThemeStore();
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const currentLanguage = i18n.resolvedLanguage ?? i18n.language;
   const logout = useAuthStore((state) => state.logout);
   const user = useAuthStore((state) => state.user);
+  const role = useAuthStore((state) => state.role);
+  const roleKind = getAuthenticatedRoleKind(user, role);
+  const showNotificationPreview =
+    roleKind === "TEACHER" || roleKind === "STUDENT";
   const displayName =
     user?.profile.fullName?.trim() || user?.username || t("header.user");
+
+  const notificationButton = (
+    <Button
+      size="small"
+      isButtonIcon
+      aria-label={t("header.actions.notifications")}
+      aria-haspopup={showNotificationPreview ? "dialog" : undefined}
+      aria-expanded={showNotificationPreview ? isNotificationsOpen : undefined}
+      onClick={
+        showNotificationPreview
+          ? undefined
+          : () => navigate("/notifications")
+      }
+      tooltip={t("header.actions.notifications")}
+      className="!h-10 !w-10 !text-text-secondary hover:!bg-action-hover"
+    >
+      <Icon name="notificationsNone" size={20} />
+    </Button>
+  );
+
+  const notificationPreview = (
+    <div className="w-[min(18rem,calc(100vw-2rem))] overflow-hidden rounded-xl bg-background-paper">
+      <div className="flex items-start gap-3 p-3.5">
+        <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-main/10 text-primary-main">
+          <BellRing size={18} strokeWidth={1.9} aria-hidden="true" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <h2 className="text-sm font-semibold text-text-primary">
+              {t("header.notifications.title")}
+            </h2>
+            <span className="inline-flex items-center gap-1 rounded-full border border-primary-main/15 bg-primary-main/5 px-2 py-0.5 text-[10px] font-semibold text-primary-main">
+              <Sparkles size={11} aria-hidden="true" />
+              {t("header.notifications.comingSoon")}
+            </span>
+          </div>
+          <p className="mt-1.5 text-sm font-medium leading-5 text-text-primary">
+            {t("header.notifications.unavailable")}
+          </p>
+          <p className="mt-1 text-xs leading-4 text-text-secondary">
+            {t("header.notifications.description")}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
 
   const toggleLanguage = () => {
     void i18n.changeLanguage(
@@ -122,16 +183,20 @@ export default function Header({
               <Icon name="darkMode" size={20} />
             )}
           </Button>
-          <Button
-            size="small"
-            isButtonIcon
-            aria-label={t("header.actions.notifications")}
-            onClick={() => navigate("/notifications")}
-            tooltip={t("header.actions.notifications")}
-            className="!h-10 !w-10 !text-text-secondary hover:!bg-action-hover"
-          >
-            <Icon name="notificationsNone" size={20} />
-          </Button>
+          {showNotificationPreview ? (
+            <Popover
+              open={isNotificationsOpen}
+              onOpenChange={setIsNotificationsOpen}
+              trigger="click"
+              placement="bottomRight"
+              arrow={{ pointAtCenter: true }}
+              content={notificationPreview}
+            >
+              {notificationButton}
+            </Popover>
+          ) : (
+            notificationButton
+          )}
           <Dropdown
             align="right"
             trigger={

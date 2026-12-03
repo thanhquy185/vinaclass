@@ -243,8 +243,9 @@ Các thành phần giao diện trọng tâm:
 - **Xử lý vi phạm:**
   1. Ngay khi bạn rời khỏi màn hình thi, một hộp thoại cảnh báo màu đỏ sẽ bật lên:  
      *"CẢNH BÁO: BẠN ĐÃ RỜI KHỎI PHÒNG THI! Hành vi này đã được ghi nhận vào nhật ký khảo thí và báo cáo cho Giảng viên."*
-  2. Hệ thống tự động ghi nhận 1 lượt vi phạm mã lỗi `TAB_BLUR` kèm mốc thời gian chính xác (giờ:phút:giây) vào bảng `exam_attempt_logs`.
-  3. Giảng viên có quyền trừ điểm hoặc hủy bỏ kết quả thi nếu phát hiện số lần vi phạm bất thường (từ 3 lần trở lên).
+  2. Hệ thống ghi nhận sự kiện `TAB_BLUR`; khi quay lại sẽ ghi sự kiện `FOCUS` và thời lượng ngoài màn thi. Nhật ký chi tiết được lưu trong `exam_attempt_tab_switch_events`, còn tổng số lần rời màn hình nằm trong `exam_attempt_logs`.
+  3. Nếu giảng viên bật giám sát, việc thoát chế độ toàn màn hình cũng được lưu thành sự kiện `FULLSCREEN_EXIT` để giảng viên xem lại.
+  4. Giảng viên có quyền trừ điểm hoặc hủy bỏ kết quả thi nếu phát hiện số lần vi phạm bất thường (từ 3 lần trở lên).
 
 ---
 

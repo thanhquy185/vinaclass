@@ -19,7 +19,7 @@
 1. [Kiến trúc Tương tác Đa tầng (Clean Service-Oriented Architecture)](#kiến-trúc-tương-tác-đa-tầng-clean-service-oriented-architecture)
 2. [SD-01: Xác thực OTP Đăng ký tài khoản Sinh viên](#41-sd-01-xác-thực-otp-đăng-ký-tài-khoản-sinh-viên)
 3. [SD-02: Đăng nhập xác thực JWT & Khởi tạo phiên làm việc](#42-sd-02-đăng-nhập-xác-thực-jwt--khởi-tạo-phiên-làm-việc)
-4. [SD-03: Cập nhật ma trận phân quyền động RBAC v2](#43-sd-03-cập-nhật-ma-trận-phân-quyền-động-rbac-v2)
+4. [SD-03: Quản lý nhóm quyền](#43-sd-03-quản-lý-nhóm-quyền)
 5. [SD-04: Import danh sách sinh viên vào lớp học phần từ tệp Excel](#44-sd-04-import-danh-sách-sinh-viên-vào-lớp-học-phần-từ-tệp-excel)
 6. [SD-05: Soạn thảo và lưu câu hỏi trắc nghiệm KaTeX](#45-sd-05-soạn-thảo-và-lưu-câu-hỏi-trắc-nghiệm-katex)
 7. [SD-06: Sinh đề thi tự động theo bộ lọc ma trận kiến thức](#46-sd-06-sinh-đề-thi-tự-động-theo-bộ-lọc-ma-trận-kiến-thức)
@@ -121,33 +121,25 @@ sequenceDiagram
 
 ---
 
-## 4.3. SD-03: Cập nhật ma trận phân quyền động RBAC v2
+## 4.3. SD-03: Quản lý nhóm quyền
 
 ```mermaid
 sequenceDiagram
     autonumber
     actor Admin as Quản trị viên
-    participant UI as PermissionMatrixV2Page (React)
-    participant PermCtrl as PermissionAdministrationController
-    participant SyncSvc as RolePermissionSyncService
-    participant RuleSvc as PermissionAdministrationRules
-    participant Cache as Redis Cache
+    participant UI as PermissionGroupPage (React)
+    participant RoleCtrl as RoleController
+    participant RoleSvc as RoleService
     participant DB as MySQL Database
 
-    Admin->>UI: Bật/Tắt checkbox quyền trên ma trận -> Bấm "Lưu Ma trận"
-    UI->>PermCtrl: PUT /api/roles/{roleId}/permissions { permission_ids: [1, 5, 8...] }
-    PermCtrl->>SyncSvc: sync(role, permissionIds, currentAdmin)
-    SyncSvc->>DB: DB::transaction -> User::lockForUpdate(adminId)
-    SyncSvc->>DB: Role::lockForUpdate(roleId)
-    SyncSvc->>RuleSvc: assertNotAdministratorRole(role)
-    RuleSvc-->>SyncSvc: Hợp lệ (Không phải sửa role ADMIN)
-    SyncSvc->>RuleSvc: assertActivePermissionIds(permissionIds)
-    SyncSvc->>DB: role->permissions()->sync(permissionIds)
-    SyncSvc->>DB: Đồng bộ sang role_details (tương thích ngược)
-    SyncSvc->>Cache: Xóa cache quyền: Redis::del("role_permissions_{roleId}")
-    SyncSvc-->>PermCtrl: Role model đã đồng bộ quyền mới
-    PermCtrl-->>UI: HTTP 200 { message: "Cập nhật quyền thành công", role }
-    UI-->>Admin: Hiển thị Toast thông báo thành công
+    Admin->>UI: Tạo hoặc chỉnh sửa nhóm, chọn quyền rồi bấm Lưu
+    UI->>RoleCtrl: POST /api/roles hoặc PUT /api/roles/{roleId}
+    RoleCtrl->>RoleSvc: createRoleWithPermissions hoặc updateRoleWithPermissions
+    RoleSvc->>DB: Kiểm tra quyền quản trị và lưu nhóm trong transaction
+    RoleSvc->>DB: Lưu role_details và đồng bộ quyền tương thích
+    RoleSvc-->>RoleCtrl: Nhóm quyền đã cập nhật
+    RoleCtrl-->>UI: HTTP 200 hoặc 201
+    UI-->>Admin: Thông báo kết quả và làm mới danh sách
 ```
 
 ---
@@ -403,7 +395,7 @@ sequenceDiagram
 | :--- | :--- | :--- | :---: | :---: | :--- | :--- |
 | **SD-01** | Xác thực OTP Đăng ký | `/api/auth/otp/register`<br>`/api/register` | POST | 200, 201 | 422 (Email trùng), 400 (Sai OTP) | Transaction + SHA-256 Hash |
 | **SD-02** | Đăng nhập JWT & Phiên | `/api/auth/login`<br>`/api/auth/me` | POST<br>GET | 200 | 401 (Sai MK), 403 (Bị khóa), 429 (Rate limit) | Lưu vết IP & User Agent `auth_sessions` |
-| **SD-03** | Cập nhật RBAC v2 | `/api/roles/{id}/permissions` | PUT | 200 | 403 (Không có quyền MANAGE) | `DB::transaction()` đồng bộ `role_details` |
+| **SD-03** | Quản lý nhóm quyền | `/api/roles`, `/api/roles/{id}` | POST, PUT | 201, 200 | 403 (Không có quyền quản lý nhóm) | `DB::transaction()` lưu `role_details` |
 | **SD-04** | Import Roster Excel | `/api/course-groups/{id}/students/import` | POST | 200 | 422 (File sai định dạng/trùng MSSV) | Rollback toàn bộ nếu có lỗi nghiêm trọng |
 | **SD-05** | Soạn câu hỏi KaTeX | `/api/questions` | POST | 201 | 422 (Thiếu đáp án đúng/sai cú pháp KaTeX) | Transaction lưu câu hỏi + 4 đáp án |
 | **SD-06** | Sinh đề thi tự động | `/api/exams/generate-matrix` | POST | 201 | 400 (Ngân hàng thiếu câu theo tỷ lệ) | Thuật toán Fisher-Yates Shuffling |

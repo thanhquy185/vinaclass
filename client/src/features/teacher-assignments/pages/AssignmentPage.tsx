@@ -5,7 +5,7 @@ import AssignmentListPanel from "@/features/teacher-assignments/components/Assig
 import { AssignmentStats } from "@/features/teacher-assignments/components/AssignmentStats";
 import { TeacherAssignmentWorkspace } from "@/features/teacher-assignments/components/TeacherAssignmentWorkspace";
 import { AdminHeaderPanel } from "@/shared/components/admin";
-import { PermissionDeniedAlert, QueryErrorAlert } from "@/shared/components/ui";
+import { PermissionDeniedState, QueryErrorAlert } from "@/shared/components/ui";
 import MainContentLayout from "@/shared/layout/MainContentLayout";
 import { useAssignmentPageController } from "@/features/teacher-assignments/hooks/useAssignmentPageController";
 
@@ -40,7 +40,7 @@ export function AssignmentPage() {
   if (!page.canView) {
     return (
       <MainContentLayout width="wide" className="w-full" hasFooter={false}>
-        <PermissionDeniedAlert
+        <PermissionDeniedState
           className="m-6"
           message={t("assignmentPage.noViewPermission")}
         />

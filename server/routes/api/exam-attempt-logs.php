@@ -5,9 +5,9 @@ use Illuminate\Support\Facades\Route;
 
 
 
-Route::put(
-    '/exam-attempt-logs/{examAttempt}',
-    [ExamAttemptLogController::class, 'update']
+Route::post(
+    '/exam-attempt-logs/{examAttempt}/tab-switch',
+    [ExamAttemptLogController::class, 'recordTabSwitch']
 );
 
 

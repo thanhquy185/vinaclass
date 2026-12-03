@@ -40,7 +40,7 @@ class StoreExamConfigurationRequest extends FormRequest
             'show_score' => ['sometimes', 'boolean'],
             'show_detail_results' => ['sometimes', 'boolean'],
             'is_limit_switch_tab' => ['sometimes', 'boolean'],
-            'tab_switch_limit' => ['sometimes', 'integer', 'min:0'],
+            'tab_switch_limit' => ['sometimes', 'integer', 'min:1'],
             'message_on_warning' => ['sometimes', 'nullable', 'string'],
         ];
     }
@@ -68,7 +68,7 @@ class StoreExamConfigurationRequest extends FormRequest
             'is_limit_switch_tab.boolean' => ':attribute phải là kiểu đúng/sai',
 
             'tab_switch_limit.integer' => ':attribute phải là số nguyên',
-            'tab_switch_limit.min' => ':attribute phải lớn hơn hoặc bằng 0',
+            'tab_switch_limit.min' => ':attribute phải lớn hơn hoặc bằng 1',
 
             'message_on_warning.string' => ':attribute phải là chuỗi ký tự',
         ];

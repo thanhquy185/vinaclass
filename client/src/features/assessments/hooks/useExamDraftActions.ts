@@ -10,6 +10,7 @@ import { mapExamToCreatePayload } from "@/features/assessments/utils/exam";
 import { TestFormValidate } from "@/features/assessments/utils/test-form.validate";
 import { useLoadingStore } from "@/shared/stores/useLoadingStore";
 import { useToastStore } from "@/shared/stores/useToastStore";
+import { getApiErrorMessage } from "@/shared/utils/apiError";
 
 interface UseExamDraftActionsOptions {
   testData: Partial<Exam> | null;
@@ -99,8 +100,12 @@ export function useExamDraftActions({
         onSuccess: (response) => {
           navigate(`/tests/${response.data.id}`);
         },
-        onError: () =>
-          showToast(t("addQuestionTestPage.toast.saveError"), "error"),
+        onError: (error) =>
+          showToast(
+            getApiErrorMessage(error) ??
+              t("addQuestionTestPage.toast.saveError"),
+            "error"
+          ),
         onSettled: () => stopLoading(),
       });
       return;
@@ -113,8 +118,12 @@ export function useExamDraftActions({
           showToast(t("addQuestionTestPage.toast.saveSuccess"), "success");
           navigate(`/tests/${response.data.id}`);
         },
-        onError: () =>
-          showToast(t("addQuestionTestPage.toast.saveError"), "error"),
+        onError: (error) =>
+          showToast(
+            getApiErrorMessage(error) ??
+              t("addQuestionTestPage.toast.saveError"),
+            "error"
+          ),
         onSettled: () => stopLoading(),
       }
     );

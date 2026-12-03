@@ -362,7 +362,7 @@ function TeacherExamCard({ exam, actions }: { exam: Exam; actions: string[] }) {
         <p className="flex items-center gap-2">
           <FileQuestion size={16} className="shrink-0 text-text-disabled" />
           {t("testItem.questionCount", {
-            count: (exam.questions ?? []).length,
+            count: exam.questionsCount ?? (exam.questions ?? []).length,
           })}
         </p>
         <p className="flex items-center gap-2">

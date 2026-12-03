@@ -1,9 +1,4 @@
-import {
-  CalendarDays,
-  Clock3,
-  FileQuestion,
-  UsersRound,
-} from "lucide-react";
+import { CalendarDays, Clock3, FileQuestion, UsersRound } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/components/ui";
 import { ClassResultItem } from "@/features/assessments/components/ClassResultItem";
@@ -135,7 +130,7 @@ export default function ExamListItem({ data, actions }: ExamListItemProps) {
             <span className="text-text-disabled">·</span>
             <span className="truncate">
               {t("testItem.questionCount", {
-                count: (data.questions ?? []).length,
+                count: data.questionsCount ?? (data.questions ?? []).length,
               })}
             </span>
           </div>

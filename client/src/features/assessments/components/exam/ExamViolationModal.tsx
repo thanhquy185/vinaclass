@@ -6,6 +6,7 @@ interface ExamViolationModalProps {
   type: "warning" | "kicked";
   count: number;
   maxCount: number;
+  limitEnabled: boolean;
   onConfirm: () => void;
 }
 
@@ -13,6 +14,7 @@ export function ExamViolationModal({
   type,
   count,
   maxCount,
+  limitEnabled,
   onConfirm,
 }: ExamViolationModalProps) {
   const { t } = useTranslation("common");
@@ -55,7 +57,9 @@ export function ExamViolationModal({
         <p className="text-body-2 mb-8 text-text-secondary">
           {isKicked
             ? t("examTaking.violation.limitMessage", { maxCount })
-            : t("examTaking.violation.warningMessage", { count, maxCount })}
+            : limitEnabled
+              ? t("examTaking.violation.warningMessage", { count, maxCount })
+              : t("examTaking.violation.monitoringWarningMessage")}
         </p>
 
         <Button

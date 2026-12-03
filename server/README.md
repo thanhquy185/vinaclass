@@ -18,6 +18,98 @@ Chạy server Laravel:
 php artisan serve
 ```
 
+## Gửi mã OTP đăng ký và khôi phục mật khẩu
+
+Ứng dụng cần một dịch vụ SMTP đang hoạt động. Nếu `MAIL_HOST=mailhog` nhưng
+Laravel chạy trực tiếp trên máy (không ở trong cùng mạng Docker với MailHog),
+tên `mailhog` sẽ không phân giải được và yêu cầu gửi mã trả về HTTP 503.
+
+Để thử nghiệm trên máy, khởi động Docker Desktop rồi chạy ở thư mục gốc dự án:
+
+```bash
+docker compose -f compose.mail.yml up -d
+```
+
+Trong `server/.env`, dùng `MAIL_MAILER=smtp`, `MAIL_HOST=127.0.0.1`,
+`MAIL_PORT=1025`, `MAIL_ENCRYPTION=null`, `MAIL_USERNAME=null` và
+`MAIL_PASSWORD=null`. Sau khi sửa `.env`, chạy `php artisan config:clear` và
+khởi động lại Laravel. Mã OTP sẽ xuất hiện tại `http://localhost:8025`;
+Mailpit chỉ thu email thử nghiệm, **không gửi vào hộp thư thật**.
+
+Để người dùng nhận email thật, thay các giá trị `MAIL_HOST`, `MAIL_PORT`,
+`MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_ENCRYPTION` và `MAIL_FROM_ADDRESS`
+bằng thông tin của dịch vụ SMTP đã cấu hình. Không dùng `MAIL_MAILER=log` hoặc
+`array` cho luồng đăng ký thực tế vì ứng dụng sẽ báo gửi thành công dù không
+có email nào đến người dùng.
+
+Với Gmail cá nhân, cấu hình trong `server/.env`:
+
+```dotenv
+MAIL_MAILER=smtp
+MAIL_HOST=smtp.gmail.com
+MAIL_PORT=587
+MAIL_ENCRYPTION=tls
+MAIL_USERNAME=dia-chi-gmail-gui-ma@gmail.com
+MAIL_PASSWORD="mat-khau-ung-dung"
+MAIL_FROM_ADDRESS=dia-chi-gmail-gui-ma@gmail.com
+MAIL_FROM_NAME="VinaClass"
+```
+
+`MAIL_PASSWORD` là **mật khẩu ứng dụng**, không phải mật khẩu đăng nhập Gmail.
+Tài khoản gửi cần bật Xác minh 2 bước rồi tạo mật khẩu ứng dụng trong phần
+Bảo mật tài khoản Google. Với Google Workspace, quản trị viên có thể hạn chế
+mật khẩu ứng dụng; khi đó cần phương án SMTP do quản trị viên cung cấp.
+Sau khi điền thông tin, chạy `php artisan config:clear` và khởi động lại
+backend. Không đưa mật khẩu ứng dụng vào mã nguồn hoặc commit `.env`.
+
+## Queue worker cho tác vụ tự nộp bài thi
+
+`QUEUE_CONNECTION=database` được dùng để xếp lịch job tự nộp bài. Các migration tạo bảng `jobs` và `failed_jobs`; sau `php artisan migrate`, cần có worker chạy liên tục để xử lý các job đến hạn.
+
+Trong môi trường phát triển, mở Terminal thứ hai ở thư mục `server`:
+
+```bash
+php artisan queue:work database --queue=default --sleep=1 --tries=3 --backoff=10 --timeout=30
+```
+
+Lệnh này chạy liên tục cho đến khi dừng tiến trình. Mỗi lượt thi được xếp job tại hạn máy chủ tính được cộng thêm 10 giây; nếu không có worker, job nằm chờ trong `jobs` và chỉ được xử lý khi worker hoạt động trở lại.
+
+### Production với Supervisor
+
+Tạo cấu hình `/etc/supervisor/conf.d/vinaclass-queue.conf` và thay `/var/www/vinaclass/server` bằng đường dẫn cài đặt thực tế:
+
+```ini
+[program:vinaclass-queue]
+process_name=%(program_name)s_%(process_num)02d
+directory=/var/www/vinaclass/server
+command=/usr/bin/php artisan queue:work database --queue=default --sleep=1 --tries=3 --backoff=10 --timeout=30 --max-time=3600
+autostart=true
+autorestart=true
+stopasgroup=true
+killasgroup=true
+user=www-data
+numprocs=1
+redirect_stderr=true
+stdout_logfile=/var/log/supervisor/vinaclass-queue.log
+stopwaitsecs=60
+```
+
+Nạp cấu hình và xác nhận worker đã chạy:
+
+```bash
+sudo supervisorctl reread
+sudo supervisorctl update
+sudo supervisorctl status vinaclass-queue:*
+```
+
+Sau mỗi lần triển khai mã mới, yêu cầu worker nạp lại ứng dụng:
+
+```bash
+php artisan queue:restart
+```
+
+Theo dõi job lỗi bằng `php artisan queue:failed`; sau khi xử lý nguyên nhân, có thể chạy `php artisan queue:retry all`. Worker xử lý auto-submit không thay thế cron scheduler: scheduler hiện chỉ chạy công việc dọn OTP/phiên hết hạn.
+
 ---
 
 # 3. Migration Database

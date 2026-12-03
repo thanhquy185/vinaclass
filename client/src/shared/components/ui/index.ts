@@ -40,5 +40,5 @@ export { Toast } from "./Toast/Toast";
 export type { ToastProps, ToastType } from "./Toast/Toast";
 export { QueryErrorAlert } from "./QueryErrorAlert/QueryErrorAlert";
 export type { QueryErrorAlertProps } from "./QueryErrorAlert/QueryErrorAlert";
-export { PermissionDeniedAlert } from "./PermissionDeniedAlert/PermissionDeniedAlert";
-export type { PermissionDeniedAlertProps } from "./PermissionDeniedAlert/PermissionDeniedAlert";
+export { PermissionDeniedState } from "./PermissionDeniedState/PermissionDeniedState";
+export type { PermissionDeniedStateProps } from "./PermissionDeniedState/PermissionDeniedState";

@@ -1,0 +1,107 @@
+\chapter{Tổng quan dự án}
+\label{chap:tong-quan}
+
+\section{Kịch bản, bối cảnh triển khai}
+\begingroup
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0.25\baselineskip}
+\subsection{Bối cảnh thực tiễn}
+Trong môi trường đào tạo, quá trình quản lý lớp học phần và tổ chức kiểm tra thường liên quan đến nhiều công việc nối tiếp nhau: phân công giảng dạy, lập danh sách học viên, cung cấp học liệu, chuẩn bị câu hỏi và đề thi, theo dõi quá trình làm bài, chấm điểm và tổng hợp kết quả. Khi các công việc này được thực hiện trên nhiều công cụ riêng lẻ, thông tin lớp học, học liệu và kết quả có thể bị phân tán; giảng viên cũng mất thêm thời gian cập nhật danh sách và tổng hợp điểm.
+
+\project{} được xây dựng để hỗ trợ tập trung các hoạt động trên trong một hệ thống web. Hệ thống tổ chức quyền truy cập theo vai trò, hỗ trợ quản lý lớp học phần, học liệu, ngân hàng câu hỏi, đề thi và quy trình làm bài trực tuyến. Các chức năng này tạo thành một luồng nghiệp vụ từ khâu chuẩn bị lớp và đề thi đến khi sinh viên nộp bài, nhận kết quả và giảng viên xem sổ điểm \cite{readme,nghiepvu,usecase}.
+\par
+\endgroup
+
+\subsection{Đối tượng người dùng}
+Hệ thống có ba nhóm người dùng chính:
+\begin{itemize}
+  \item \textbf{Quản trị viên:} quản lý tài khoản và quyền truy cập; quản lý danh mục đào tạo, phân công giảng viên, thông báo và theo dõi báo cáo, thống kê của hệ thống.
+  \item \textbf{Giảng viên:} quản lý lớp học phần và danh sách học viên; cung cấp thông báo, học liệu; xây dựng ngân hàng câu hỏi, soạn và giao đề thi; theo dõi lượt thi, kết quả và sổ điểm.
+  \item \textbf{Sinh viên:} đăng ký và đăng nhập, tham gia lớp bằng mã mời, xem thông báo và học liệu, làm bài thi trực tuyến và tra cứu kết quả theo quyền được cấp.
+\end{itemize}
+
+\subsection{Kịch bản triển khai}
+Trong phạm vi đồ án, \project{} được triển khai dưới dạng ứng dụng web gồm giao diện người dùng, API phía máy chủ và cơ sở dữ liệu. Kịch bản sử dụng dự kiến như sau:
+\begin{enumerate}
+  \item Nhóm cài đặt và cấu hình môi trường; khởi tạo cơ sở dữ liệu cùng dữ liệu mẫu để trình diễn các vai trò và chức năng chính.
+  \item Quản trị viên tạo hoặc quản lý tài khoản, danh mục môn học, quyền truy cập và phân công giảng dạy.
+  \item Giảng viên tạo lớp học phần, quản lý danh sách học viên, đăng học liệu, xây dựng ngân hàng câu hỏi và cấu hình đề thi.
+  \item Sinh viên đăng nhập, tham gia lớp bằng mã mời, truy cập học liệu và làm bài trong phòng thi trực tuyến.
+  \item Hệ thống lưu bài làm, ghi nhận thời gian và sự kiện vi phạm theo chức năng được cấu hình; kết quả được chấm và hiển thị để sinh viên tra cứu, giảng viên xem sổ điểm và quản trị viên theo dõi thống kê.
+\end{enumerate}
+Phiên bản trong báo cáo tập trung vào môi trường phát triển và trình diễn phục vụ học phần. Nếu triển khai cho một đơn vị đào tạo thực tế, nhóm cần xác định thêm hạ tầng lưu trữ, quy trình sao lưu, tài khoản email, thông tin cấu hình Google OAuth và kế hoạch hỗ trợ người dùng. Mốc triển khai cụ thể được lập trong kế hoạch tiến độ tại Chương~\ref{chap:ke-hoach}.
+
+\subsection{Yêu cầu nhân lực dự án}
+Dự án được thực hiện bởi năm thành viên sinh viên dưới sự hướng dẫn của giảng viên phụ trách. Với quy mô học phần, các thành viên kiêm nhiệm nhiều vai trò thay vì bố trí một người chuyên trách cho từng vị trí như phân tích nghiệp vụ, thiết kế giao diện, phát triển giao diện, phát triển API và kiểm thử. Trưởng nhóm phụ trách điều phối và theo dõi tiến độ; các thành viên còn lại đảm nhiệm những phân hệ theo bảng phân công tại Mục~\ref{tab:phan-cong}. Toàn bộ thành viên cùng tham gia các công việc học phần như phân rã chức năng, xây dựng PBS/TBS/WBS, OPPM, ước lượng PERT, lập Gantt và quản lý chi phí, rủi ro.
+
+\subsection{Các giả định quan trọng khác}
+\begin{itemize}
+  \item \textbf{Về nền tảng:} người dùng có thiết bị và trình duyệt web hiện đại, kết nối mạng đủ ổn định để truy cập hệ thống.
+  \item \textbf{Về dữ liệu:} giai đoạn phát triển và trình diễn sử dụng dữ liệu mẫu; dữ liệu thật của người học chỉ được đưa vào khi có quy trình và sự chấp thuận phù hợp.
+  \item \textbf{Về dịch vụ bên ngoài:} chức năng gửi OTP qua email và đăng nhập Google cần thông tin cấu hình hợp lệ, cùng dịch vụ email/OAuth hoạt động.
+  \item \textbf{Về phạm vi:} phiên bản báo cáo tập trung vào web và các luồng chức năng hiện có; ứng dụng di động riêng và kết nối với hệ thống quản lý đào tạo bên ngoài được xem là hướng mở rộng, trừ khi được bổ sung vào phạm vi đã thống nhất.
+  \item \textbf{Về kế hoạch:} thời gian, nguồn lực và tiêu chí nghiệm thu cụ thể được xác nhận theo kế hoạch học phần và WBS của nhóm, không suy ra từ tài liệu dự án tham khảo.
+\end{itemize}
+
+\subsection{Các bên liên quan}
+\begin{itemize}
+  \item \textbf{Giảng viên phụ trách:} hướng dẫn nội dung học phần, góp ý phạm vi và đánh giá báo cáo, sản phẩm trình diễn.
+  \item \textbf{Nhóm thực hiện:} phân tích, lập kế hoạch, phát triển, kiểm thử và hoàn thiện tài liệu dự án.
+  \item \textbf{Quản trị viên:} quan tâm đến quản lý tài khoản, quyền, danh mục đào tạo và tình hình hoạt động của hệ thống.
+  \item \textbf{Giảng viên và sinh viên:} đại diện người dùng trực tiếp; cung cấp phản hồi về các luồng quản lý lớp, tổ chức thi, làm bài và tra cứu kết quả.
+  \item \textbf{Đơn vị cung cấp dịch vụ email, Google OAuth và hạ tầng triển khai:} là các bên phụ thuộc kỹ thuật khi cấu hình những chức năng liên quan.
+\end{itemize}
+
+\section{Mục tiêu, phạm vi tổng thể}
+\subsection{Mô tả dự án}
+\noindent\textbf{Tên dự án:} Hệ thống quản lý lớp học và thi trắc nghiệm trực tuyến \project{}.
+
+\noindent\textbf{Mô tả:} Dự án xây dựng ứng dụng web hỗ trợ quản lý tài khoản, quyền truy cập, danh mục đào tạo, lớp học phần, học liệu và hoạt động kiểm tra. Giảng viên có thể tạo ngân hàng câu hỏi, cấu hình đề thi, giao đề cho lớp và theo dõi kết quả; sinh viên có thể tham gia lớp, làm bài trực tuyến và tra cứu kết quả. Hệ thống sử dụng giao diện React, API Laravel và cơ sở dữ liệu MySQL theo cấu hình trong mã nguồn dự án \cite{readme,nghiepvu}.
+
+\subsection{Mục tiêu dự án}
+\subsubsection{Mục tiêu tổng quát}
+Hoàn thiện và trình diễn một hệ thống web có các luồng nghiệp vụ chính cho quản trị viên, giảng viên và sinh viên, đồng thời áp dụng kiến thức quản lý dự án phần mềm để xác định phạm vi, phân rã công việc, lập tiến độ, quản lý chi phí, rủi ro và chất lượng.
+
+\subsubsection{Mục tiêu cụ thể}
+\begin{itemize}
+  \item Hỗ trợ xác thực người dùng, quản lý hồ sơ và kiểm soát quyền truy cập theo vai trò.
+  \item Hỗ trợ quản lý danh mục đào tạo, phân công giảng viên, lớp học phần, danh sách học viên và học liệu.
+  \item Hỗ trợ giảng viên tạo câu hỏi, xây dựng đề thi theo cấu hình và giao đề cho lớp.
+  \item Hỗ trợ sinh viên tham gia lớp, làm bài trực tuyến với các chức năng thời gian, lưu bài và nộp bài.
+  \item Hỗ trợ chấm điểm, tra cứu kết quả, quản lý sổ điểm và xem báo cáo, thống kê theo quyền được cấp.
+  \item Hoàn thiện tài liệu phân tích, thiết kế, kiểm thử, hướng dẫn sử dụng và hồ sơ quản lý dự án để phục vụ đánh giá học phần.
+\end{itemize}
+
+\subsection{Phạm vi dự án}
+\subsubsection{Phạm vi sản phẩm}
+Phạm vi sản phẩm của phiên bản được trình bày trong báo cáo gồm:
+\begin{itemize}
+  \item \textbf{Xác thực và tài khoản:} đăng ký, đăng nhập OTP, quên mật khẩu, Google OAuth, hồ sơ cá nhân và quản lý phiên.
+  \item \textbf{Quản trị hệ thống:} quản lý người dùng, nhóm quyền, ma trận RBAC, quyền ngoại lệ, danh mục đào tạo, phân công giảng viên, thông báo, báo cáo và thống kê.
+  \item \textbf{Quản lý lớp học:} tạo và quản lý lớp học phần, mã mời, tham gia lớp, roster, học liệu và thông báo gắn với lớp; hỗ trợ nhập/xuất danh sách học viên bằng Excel.
+  \item \textbf{Ngân hàng câu hỏi và đề thi:} quản lý câu hỏi, phương án đáp án, độ khó; soạn đề, cấu hình điều kiện thi và tạo đề theo ma trận.
+  \item \textbf{Thi trực tuyến và kết quả:} quản lý lượt thi, thời gian làm bài, lưu bài, ghi nhận sự kiện đổi tab, chấm điểm, tra cứu kết quả, sổ điểm và thống kê.
+\end{itemize}
+Các nội dung như ứng dụng di động riêng, tích hợp sâu với hệ thống quản lý đào tạo của trường và giám sát thi bằng thiết bị chuyên dụng chưa thuộc phạm vi phiên bản này; chỉ được đưa vào khi có yêu cầu và kế hoạch riêng.
+
+\subsubsection{Phạm vi công nghệ}
+Mã nguồn hiện có sử dụng React và TypeScript cho ứng dụng giao diện web, Laravel và PHP cho API phía máy chủ, cùng MySQL làm cơ sở dữ liệu. Giao diện được phát triển bằng Vite; hệ thống trao đổi dữ liệu qua các API web. Phiên bản báo cáo không giả định một nhà cung cấp cloud cụ thể; cấu hình triển khai cần được chốt theo môi trường mà nhóm lựa chọn \cite{readme}.
+
+\subsubsection{Giới hạn}
+\begin{itemize}
+  \item Hệ thống tập trung vào quản lý lớp học và khảo thí, không thay thế toàn bộ hệ thống quản lý đào tạo hoặc hệ thống học trực tuyến quy mô trường.
+  \item Chức năng phát hiện đổi tab ghi nhận một số sự kiện trên trình duyệt; chức năng này không thể xác minh mọi hành vi gian lận ngoài thiết bị hoặc thay thế quy trình giám sát thi chuyên dụng.
+  \item OTP email và Google OAuth phụ thuộc cấu hình cũng như khả năng hoạt động của dịch vụ bên ngoài.
+  \item Báo cáo hiệu năng, tải đồng thời và khả năng vận hành quy mô lớn chỉ được xác nhận khi có kế hoạch kiểm thử tải và môi trường triển khai phù hợp.
+  \item Bản web hiện tại chưa bao gồm ứng dụng di động riêng và các tích hợp ngoài phạm vi đã nêu.
+\end{itemize}
+
+\subsection{Kết quả dự kiến}
+Các sản phẩm bàn giao của dự án gồm:
+\begin{itemize}
+  \item Mã nguồn ứng dụng web, API và cấu hình cơ sở dữ liệu của \project{}.
+  \item Tài liệu phân tích nghiệp vụ, use case, sơ đồ hoạt động, sơ đồ tuần tự và tài liệu hướng dẫn quản trị viên, giảng viên, sinh viên.
+  \item Hồ sơ quản lý dự án gồm phạm vi, PBS/TBS/WBS, OPPM, PERT, Gantt, kế hoạch chi phí, chất lượng và sổ đăng ký rủi ro.
+  \item Kết quả kiểm thử các luồng chính và bản trình diễn chức năng theo ba vai trò người dùng.
+\end{itemize}
+Sản phẩm được xem xét nghiệm thu khi các luồng chính có thể trình diễn theo tài liệu yêu cầu, dữ liệu được lưu và truy vấn đúng theo vai trò, các lỗi nghiêm trọng đã được ghi nhận và xử lý, đồng thời hồ sơ bàn giao được hoàn thiện.

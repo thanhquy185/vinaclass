@@ -29,6 +29,7 @@ export interface StudentExam {
 
   examAttempt: ExamAttempt | null;
   canResume?: boolean;
+  hasRetakeGrant?: boolean;
   assignedCourseGroups?: StudentExamCourseGroup[];
 }
 
@@ -59,6 +60,7 @@ export interface Exam {
   assignedCourseGroups?: StudentExamCourseGroup[];
 
   questions: Question[];
+  questionsCount?: number;
 
   examConfiguration: ExamConfiguration;
 }
@@ -84,7 +86,7 @@ export interface ExamConfiguration {
   showDetailResults: boolean;
   isLimitSwitchTab: boolean;
   tabSwitchLimit: number;
-  messageOnWarning: string; // The API may return null for this field.
+  messageOnWarning: string | null;
   limitQuestionsPerPage: number;
   allowBackLastQuestion: number | boolean;
   createdAt?: string; // ISO Date string
@@ -115,6 +117,9 @@ export interface ExamAttempt {
   exam?: Exam;
   examAttemptAnswers?: ExamAttemptAnswer[];
   examAttemptLog?: ExamAttemptLog;
+  tabSwitchEvents?: ExamAttemptTabSwitchEvent[];
+  hasRetakeGrant?: boolean;
+  canResume?: boolean;
 }
 
 export interface ExamAttemptAnswer {
@@ -131,6 +136,13 @@ export interface ExamAttemptLog {
   examAttemptId: number;
   tabSwitchCount: number;
   createdAt: string; // ISO string.
+}
+
+export interface ExamAttemptTabSwitchEvent {
+  id: number;
+  eventType: "TAB_BLUR" | "FOCUS" | "TAB_SWITCH" | "FULLSCREEN_EXIT";
+  durationSeconds?: number | null;
+  createdAt: string;
 }
 
 export interface CreateExamPayload {

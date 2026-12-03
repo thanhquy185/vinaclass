@@ -1,8 +1,9 @@
-import { Button } from "antd";
+import { ClipboardList } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import CourseGroupMaterialFormModal from "@/features/classrooms/components/CourseGroupMaterialFormModal";
 import CourseGroupMaterialList from "@/features/classrooms/components/CourseGroupMaterialList";
 import { useCourseGroupMaterialsController } from "@/features/classrooms/hooks/useCourseGroupMaterialsController";
+import { Button } from "@/shared/components/ui";
 
 interface CourseGroupMaterialsProps {
   courseGroupId: number;
@@ -32,7 +33,13 @@ export default function CourseGroupMaterials({
           </p>
         </div>
         {canCreate && (
-          <Button type="primary" onClick={controller.openCreateForm}>
+          <Button
+            variant="contained"
+            color="primary"
+            onClick={controller.openCreateForm}
+            className="rounded-full !px-5"
+          >
+            <ClipboardList size={18} aria-hidden="true" />
             {t("courseMaterials.add")}
           </Button>
         )}

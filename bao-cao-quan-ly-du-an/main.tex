@@ -1,0 +1,93 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{vietnamese}
+\usepackage[margin=2cm]{geometry}
+\usepackage{booktabs,longtable,tabularx,array,amsmath,graphicx,hyperref,setspace,tocloft,indentfirst,titlesec,caption,enumitem,etoolbox,float}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\input{components/tables}
+\onehalfspacing
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\newcommand{\project}{VinaClass}
+\newcommand{\candien}{\textit{[Cần điền]}}
+\makeatletter
+\def\@makechapterhead#1{%
+  \vspace*{0pt}%
+  {\parindent\z@\raggedright\normalfont
+    \interlinepenalty\@M\huge\bfseries
+    \@chapapp\space\thechapter.\enspace #1\par\nobreak\vskip 14\p@
+  }}
+\def\@makeschapterhead#1{%
+  \vspace*{0pt}%
+  {\parindent\z@\raggedright\normalfont
+    \interlinepenalty\@M\Huge\bfseries #1\par\nobreak\vskip 22\p@
+  }}
+\makeatother
+\titlespacing{\section}{0pt}{1.7ex plus 0.4ex minus 0.2ex}{0.65ex}
+\titlespacing{\subsection}{0pt}{1.35ex plus 0.35ex minus 0.15ex}{0.45ex}
+\titlespacing{\subsubsection}{0pt}{1.1ex plus 0.25ex minus 0.1ex}{0.35ex}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+\setcounter{secnumdepth}{3}
+\renewcommand{\cfttoctitlefont}{\Huge\bfseries}
+\renewcommand{\cftaftertoctitle}{\par\vspace{0.6em}}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftbeforelottitleskip}{0pt}
+\setlength{\cftbeforeloftitleskip}{0pt}
+\setlength{\cftbeforetabskip}{0.2em}
+\setlength{\cftbeforefigskip}{0.2em}
+% Loại bỏ khoảng cách 10pt mà lớp report tự chèn giữa các chương trong danh sách bảng/hình.
+\makeatletter
+\patchcmd{\@chapter}{\addtocontents{lof}{\protect\addvspace{10\p@}}}{}{}{}
+\patchcmd{\@chapter}{\addtocontents{lot}{\protect\addvspace{10\p@}}}{}{}{}
+\makeatother
+\renewcommand{\cftchapfont}{\bfseries}
+\renewcommand{\cftchappagefont}{\bfseries}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforechapskip}{0.65em}
+\setlength{\cftbeforesecskip}{0.15em}
+\setlength{\cftchapindent}{0pt}
+\setlength{\cftchapnumwidth}{2.4em}
+\setlength{\cftsecindent}{1.25em}
+\setlength{\cftsecnumwidth}{2.5em}
+\setlength{\cftsubsecindent}{2.5em}
+\setlength{\cftsubsecnumwidth}{2.8em}
+% Giữ đúng thứ tự và cấp mục của mục lục trong BaoCaoMauQLDA.pdf.
+\setcounter{tocdepth}{2}
+\begin{document}
+\input{frontmatter/title}
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\input{frontmatter/loi-cam-on}
+\clearpage
+\renewcommand{\listtablename}{Danh sách bảng}
+\renewcommand{\listfigurename}{Danh sách hình ảnh}
+\addcontentsline{toc}{chapter}{\listtablename}
+\listoftables
+\clearpage
+\addcontentsline{toc}{chapter}{\listfigurename}
+\listoffigures
+\clearpage
+\pagenumbering{arabic}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlist[itemize]{topsep=0pt,itemsep=0pt,parsep=0pt,partopsep=0pt,before={\setlength{\parskip}{0pt}\clubpenalty=10000\widowpenalty=10000}}
+\setlist[enumerate]{topsep=0pt,itemsep=0pt,parsep=0pt,partopsep=0pt,before={\setlength{\parskip}{0pt}\clubpenalty=10000\widowpenalty=10000}}
+\input{chapters/01-gioi-thieu-chung}
+\input{chapters/02-tong-quan-du-an}
+\input{chapters/03-khoi-tao-du-an}
+\input{chapters/04-ke-hoach-quan-ly}
+\input{chapters/05-trien-khai-ket-qua}
+\input{chapters/06-danh-gia-tong-ket}
+\appendix
+\input{appendices/a-wbs-chi-tiet}
+\input{appendices/b-danh-sach-chuc-nang}
+\input{references}
+\end{document}

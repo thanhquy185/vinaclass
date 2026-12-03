@@ -23,7 +23,7 @@ class ExamAttemptReviewService
         $this->assertCanReview($examAttempt, $viewer);
 
         if ($examAttempt->status !== 'SUBMITTED') {
-            throw new HttpException(500, 'Test has not been submitted yet');
+            throw new HttpException(409, 'Bài thi chưa được nộp nên chưa thể xem kết quả');
         }
 
         return $this->buildReviewResult($examAttempt, $viewer);
@@ -152,7 +152,7 @@ class ExamAttemptReviewService
 
         $this->assertCanReview($examAttempt, $viewer);
         if ($examAttempt->status !== 'SUBMITTED') {
-            throw new HttpException(500, 'Test has not been submitted yet');
+            throw new HttpException(409, 'Bài thi chưa được nộp nên chưa thể xem kết quả');
         }
 
         return $this->buildReviewResult($examAttempt, $viewer);

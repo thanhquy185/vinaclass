@@ -1,4 +1,4 @@
-import { PermissionDeniedAlert, QueryErrorAlert } from "@/shared/components/ui";
+import { PermissionDeniedState, QueryErrorAlert } from "@/shared/components/ui";
 import { AdminHeaderPanel } from "@/shared/components/admin";
 import MainContentLayout from "@/shared/layout/MainContentLayout";
 import { CourseGroupForm } from "@/features/classrooms/components/CourseGroupForm";
@@ -58,7 +58,7 @@ export function CourseGroupPage() {
     <MainContentLayout width="wide" className="w-full" hasFooter={false}>
       {isAccessDenied ? (
         <div className="w-full px-4 py-8">
-          <PermissionDeniedAlert message={t("courseGroup.noAccess")} />
+          <PermissionDeniedState message={t("courseGroup.noAccess")} />
         </div>
       ) : isPageLoading ? (
         <div className="flex items-center justify-center py-8">
@@ -77,7 +77,7 @@ export function CourseGroupPage() {
         </div>
       ) : !canView ? (
         <div className="w-full px-4 py-8">
-          <PermissionDeniedAlert message={t("courseGroup.noViewPermission")} />
+          <PermissionDeniedState message={t("courseGroup.noViewPermission")} />
         </div>
       ) : (
         <>

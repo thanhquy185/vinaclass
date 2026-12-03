@@ -1,4 +1,5 @@
 import { useQueryClient } from "@tanstack/react-query";
+import { useCallback } from "react";
 import { useEntityMutation } from "@/hooks/shared/useEntityMutation";
 import { examAttemptService } from "@/features/assessments/api/exam-attempt.service";
 import { assessmentQueryKeys } from "@/features/assessments/queryKeys";
@@ -7,6 +8,10 @@ import { useAuthStore } from "@/shared/stores/useAuthStore";
 import { useInvalidatingMutation } from "@/shared/query/useInvalidatingMutation";
 import { useExamDraftStore } from "@/features/assessments/stores/useExamDraftStore";
 import { useExamSessionStore } from "@/features/assessments/stores/useExamSessionStore";
+import type {
+  ExamViolationEventType,
+  ViolationUpdate,
+} from "@/features/assessments/types/examMonitoring";
 
 type AnswerInput = {
   questionId: number;
@@ -83,14 +88,14 @@ export const useExamAttemptMutations = () => {
   const updateViolationMutation = useEntityMutation({
     mutationFn: ({
       examAttemptId,
-      count,
+      eventId,
+      eventType,
     }: {
       examAttemptId: number;
-      count: number;
+      eventId: string;
+      eventType: ExamViolationEventType;
     }) =>
-      examAttemptService.updateAttemptLog(examAttemptId, {
-        tabSwitchCount: count,
-      }),
+      examAttemptService.recordTabSwitch(examAttemptId, { eventId, eventType }),
   });
 
   const reviewExamMutation = useEntityMutation({
@@ -101,13 +106,33 @@ export const useExamAttemptMutations = () => {
     },
   });
 
+  const grantRetakeMutation = useInvalidatingMutation(
+    (payload: { courseGroupId: number; examId: number; studentId: number }) =>
+      examAttemptService.grantRetake(payload),
+    () => [
+      assessmentQueryKeys.attempts.all,
+      assessmentQueryKeys.exams.studentRoot,
+    ]
+  );
+
+  const mutateViolation = updateViolationMutation.mutateAsync;
+  const updateViolation = useCallback(
+    async (input: ViolationUpdate) => {
+      const response = await mutateViolation(input);
+      return response.data;
+    },
+    [mutateViolation]
+  );
+
   return {
     startExam: startExamMutation.mutateAsync,
     isStarting: startExamMutation.isPending,
     updateAnswer: updateAnswerMutation.mutate,
     submitExam: submitExamMutation.mutateAsync,
     isSubmitting: submitExamMutation.isPending,
-    updateViolation: updateViolationMutation.mutate,
+    updateViolation,
     reviewExam: reviewExamMutation.mutateAsync,
+    grantRetake: grantRetakeMutation.mutateAsync,
+    isGrantingRetake: grantRetakeMutation.isPending,
   };
 };

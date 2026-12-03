@@ -19,7 +19,7 @@ class ResetPasswordWithOtpRequest extends FormRequest
             'verification_token' => ['required', 'string', 'size:64'],
             'new_password' => [
                 'required',
-                Password::min(6)->letters()->numbers()->mixedCase(),
+                Password::min(8)->letters()->numbers()->mixedCase(),
                 'confirmed',
             ],
         ];

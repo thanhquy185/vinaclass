@@ -1,4 +1,6 @@
-import type { RouteObject } from "react-router-dom";
+import { Navigate, type RouteObject } from "react-router-dom";
+import { useAuthStore } from "@/shared/stores/useAuthStore";
+import { getAuthenticatedRoleKind } from "@/shared/utils/role";
 import PermissionRoute from "@/features/authorization/components/PermissionRoute";
 import { lazyRoutePage } from "@/app/routing/lazyRoutePage";
 
@@ -26,6 +28,21 @@ const NotificationPage = lazyRoutePage(() =>
   )
 );
 
+function CourseGroupIndexRoute() {
+  const { user, role } = useAuthStore();
+  const roleKind = getAuthenticatedRoleKind(user, role);
+
+  if (roleKind === "TEACHER" || roleKind === "STUDENT") {
+    return <Navigate to="/courses" replace />;
+  }
+
+  return (
+    <PermissionRoute functionName="hoc_phan">
+      <CourseGroupPage />
+    </PermissionRoute>
+  );
+}
+
 export const classroomRoutes: RouteObject[] = [
   {
     path: "courses",
@@ -37,12 +54,15 @@ export const classroomRoutes: RouteObject[] = [
   },
   {
     path: "course-group",
-    element: <PermissionRoute functionName="hoc_phan" />,
     children: [
-      { index: true, element: <CourseGroupPage /> },
+      { index: true, element: <CourseGroupIndexRoute /> },
       {
         path: ":courseId/groups/:groupId/students",
-        element: <CourseGroupStudentPage />,
+        element: (
+          <PermissionRoute functionName="hoc_phan">
+            <CourseGroupStudentPage />
+          </PermissionRoute>
+        ),
       },
     ],
   },

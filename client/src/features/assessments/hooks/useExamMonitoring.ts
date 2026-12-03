@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { ExamConfiguration } from "@/shared/types";
+import type { ExamConfiguration, ExamStatus } from "@/shared/types";
 import type {
   ExamMode,
   UpdateViolation,
@@ -12,8 +12,9 @@ interface UseExamMonitoringOptions {
   configuration?: ExamConfiguration;
   mode: ExamMode;
   attemptId?: number;
-  violationCount: number;
-  onViolation: () => void;
+  attemptStatus?: ExamStatus;
+  onViolation: (count: number, replaceLegacyCount?: boolean) => void;
+  onViolationError: () => void;
   updateViolation: UpdateViolation;
 }
 
@@ -21,8 +22,9 @@ export function useExamMonitoring({
   configuration,
   mode,
   attemptId,
-  violationCount,
+  attemptStatus,
   onViolation,
+  onViolationError,
   updateViolation,
 }: UseExamMonitoringOptions) {
   const [showWarning, setShowWarning] = useState(false);
@@ -31,14 +33,18 @@ export function useExamMonitoring({
 
   useExamFullscreenMonitoring({
     configuration: activeConfiguration,
+    attemptId,
+    attemptStatus,
     onWarning: setShowWarning,
+    onViolationError,
+    updateViolation,
   });
   useExamFocusMonitoring({
     configuration: activeConfiguration,
     mode,
     attemptId,
-    violationCount,
     onViolation,
+    onViolationError,
     updateViolation,
     onWarning: setShowWarning,
     onKicked: setShowKicked,

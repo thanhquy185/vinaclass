@@ -123,7 +123,7 @@ class UserProfileService
     public function personalDataForCreate(array $data): array
     {
         return array_replace(
-            ['avatar_url' => 'example.png'],
+            ['avatar_url' => null],
             Arr::only($data, self::PERSONAL_FIELDS)
         );
     }

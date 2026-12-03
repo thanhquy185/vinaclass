@@ -14,7 +14,8 @@ class ExamAttemptService
         private ExamAttemptStartService $examAttemptStartService,
         private ExamAttemptTimingService $examAttemptTimingService,
         private ExamAttemptSubmissionService $examAttemptSubmissionService,
-        private ExamAttemptPolicy $examAttemptPolicy
+        private ExamAttemptPolicy $examAttemptPolicy,
+        private ExamAttemptRetakeGrantService $examAttemptRetakeGrantService
     ) {
     }
 
@@ -95,6 +96,11 @@ class ExamAttemptService
     public function startTest(array $data, User $actor)
     {
         return $this->examAttemptStartService->startTest($data, $actor);
+    }
+
+    public function grantRetake(array $data, User $actor)
+    {
+        return $this->examAttemptRetakeGrantService->grant($data, $actor);
     }
 
     public function calculateDuration(DateTime $startTime, DateTime $endTime, int $doTestTime): float

@@ -21,6 +21,7 @@ Route::get('/course-groups/assigned/{user}', [CourseGroupController::class, 'get
 Route::get('/course-groups/{courseGroup}/students', [CourseGroupController::class, 'getStudentList'])->middleware('permission:view_hoc_phan');
 Route::get('/course-groups/{courseGroup}/students/export', [CourseGroupController::class, 'exportStudents'])->middleware('permission:view_hoc_phan');
 Route::post('/course-groups/{courseGroup}/students/import', [CourseGroupController::class, 'importStudents'])->middleware('permission:update_hoc_phan');
+Route::post('/course-groups/{courseGroup}/students/import/preview', [CourseGroupController::class, 'previewStudentImport'])->middleware('permission:update_hoc_phan');
 Route::post('/course-groups/{courseGroup}/students', [CourseGroupController::class, 'addStudentToGroup'])->middleware('permission:update_hoc_phan');
 Route::delete('/course-groups/{courseGroup}/students', [CourseGroupController::class, 'removeStudentFromGroup'])->middleware('permission:update_hoc_phan');
 

@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { AdminHeaderPanel } from "@/shared/components/admin";
 import {
-  PermissionDeniedAlert,
+  PermissionDeniedState,
   QueryErrorAlert,
 } from "@/shared/components/ui";
 import MainContentLayout from "@/shared/layout/MainContentLayout";
@@ -46,7 +46,7 @@ export function SubjectPage() {
   if (!page.canView) {
     return (
       <MainContentLayout width="wide" className="w-full" hasFooter={false}>
-        <PermissionDeniedAlert
+        <PermissionDeniedState
           className="m-6"
           message={t("subjectPage.noViewPermission")}
         />

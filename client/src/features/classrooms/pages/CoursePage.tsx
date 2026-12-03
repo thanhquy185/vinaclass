@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Button, Empty, Input, Spin } from "antd";
 import { ArrowUpDown, Plus, RotateCcw, Search, UsersRound } from "lucide-react";
-import { PermissionDeniedAlert, QueryErrorAlert } from "@/shared/components/ui";
+import { PermissionDeniedState, QueryErrorAlert } from "@/shared/components/ui";
 import Pagination from "@/shared/components/ui/Pagination/Pagination";
 import { AdminFilterField } from "@/shared/components/admin/AdminFilterField";
 import SelectField from "@/shared/components/ui/Select/SelectField";
@@ -72,7 +72,7 @@ export const CoursePage = () => {
   if (!canBrowseClassrooms) {
     return (
       <MainContentLayout width="wide" hasFooter={false}>
-        <PermissionDeniedAlert message={t("coursePage.noAccess")} />
+        <PermissionDeniedState message={t("coursePage.noAccess")} />
       </MainContentLayout>
     );
   }

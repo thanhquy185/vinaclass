@@ -5,8 +5,20 @@ import type {
   ExamResponseData,
   ExamReviewResponse,
 } from "@/shared/types";
+import type { ExamViolationEventType } from "@/features/assessments/types/examMonitoring";
 
 export const examAttemptService = {
+  grantRetake: (payload: {
+    courseGroupId: number;
+    examId: number;
+    studentId: number;
+  }): Promise<ApiResponse<{ id: number }>> =>
+    axiosClient.post("/exam-attempts/retake-grants", {
+      course_group_id: payload.courseGroupId,
+      exam_id: payload.examId,
+      student_id: payload.studentId,
+    }),
+
   startExam: ({
     studentId,
     examId,
@@ -47,12 +59,15 @@ export const examAttemptService = {
     });
   },
 
-  updateAttemptLog: (
+  recordTabSwitch: (
     examAttemptId: number,
-    payload: { tabSwitchCount: number }
-  ): Promise<ApiResponse<number>> => {
-    return axiosClient.put(`/exam-attempt-logs/${examAttemptId}`, {
-      tab_switch_count: payload.tabSwitchCount,
+    payload: { eventId: string; eventType: ExamViolationEventType }
+  ): Promise<
+    ApiResponse<{ tabSwitchCount: number; autoSubmitted: boolean }>
+  > => {
+    return axiosClient.post(`/exam-attempt-logs/${examAttemptId}/tab-switch`, {
+      event_id: payload.eventId,
+      event_type: payload.eventType,
     });
   },
 

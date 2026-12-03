@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Exam;
 use App\Models\User;
 use App\Policies\ExamPolicy;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
 class ExamUpdateService
@@ -18,6 +19,14 @@ class ExamUpdateService
 
     public function update(array $data, Exam $exam, User $actor): Exam
     {
+        foreach (['start_time', 'end_time'] as $field) {
+            if (isset($data[$field])) {
+                $data[$field] = Carbon::parse($data[$field], config('app.timezone'))
+                    ->setTimezone(config('app.timezone'))
+                    ->format('Y-m-d H:i:s');
+            }
+        }
+
         $examId = (int) $exam->id;
         $actorId = (int) $actor->id;
 

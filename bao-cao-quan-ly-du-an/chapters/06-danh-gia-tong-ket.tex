@@ -1,0 +1,113 @@
+\chapter{Đánh giá tổng kết}
+\label{chap:danh-gia}
+
+\section{Kết quả đạt được}
+\subsection{Hoàn thành các mục tiêu dự án}
+Dự án hướng đến hai kết quả: vận dụng phương pháp quản lý dự án phần mềm và xây dựng hệ thống VinaClass phục vụ quản lý lớp học, tổ chức thi trắc nghiệm. Kết quả đạt được được nhìn nhận theo hai phương diện này.
+
+\noindent\textbf{Về quản lý dự án:}
+\begin{itemize}[leftmargin=*,itemsep=0.35em]
+  \item Xác định phạm vi theo ba vai trò quản trị viên, giảng viên và sinh viên; phân rã đầu ra bằng PBS và công việc bằng TBS/WBS.
+  \item Lập kế hoạch thực hiện bằng OPPM, PERT và Gantt; xác định người phụ trách, quan hệ phụ thuộc và các mốc công việc.
+  \item Xây dựng phương án quản lý nhân sự, dự toán chi phí và sổ đăng ký rủi ro. Các khoản chi là giả định để lập kế hoạch, không phải chi phí đã phát sinh.
+  \item Sử dụng Google Sheets/Excel để theo dõi kế hoạch, Git/GitHub để quản lý mã nguồn và Zalo hoặc trao đổi trực tiếp để phối hợp nhóm \cite{workbook18,readme}.
+\end{itemize}
+
+\noindent\textbf{Về sản phẩm:}
+\begin{itemize}[leftmargin=*,itemsep=0.35em]
+  \item Hình thành ứng dụng web gồm giao diện React, API Laravel và cơ sở dữ liệu MySQL; phân chia chức năng theo vai trò người dùng.
+  \item Xây dựng mã nguồn cho các luồng quản trị tài khoản và quyền, quản lý lớp học phần, ngân hàng câu hỏi, đề thi, làm bài và tra cứu kết quả.
+  \item Chuẩn bị tài liệu nghiệp vụ, Use Case, sơ đồ hoạt động, sơ đồ tuần tự và hướng dẫn sử dụng theo ba vai trò \cite{readme,nghiepvu,usecase}.
+\end{itemize}
+
+Những kết quả trên tạo thành nền tảng sản phẩm và hồ sơ quản lý tương ứng với mục tiêu đồ án. Việc đánh giá từng chức năng dựa trên trình diễn, kết quả kiểm thử và tiêu chí chấp nhận ở Chương~\ref{chap:ke-hoach}.
+
+\subsection{Sản phẩm bàn giao}
+Các đầu ra của dự án được nhóm thành hai bộ để thuận tiện đối chiếu khi nộp và trình bày:
+
+\noindent\textbf{Hồ sơ quản lý và phân tích:}
+\begin{itemize}[leftmargin=*,itemsep=0.3em]
+  \item Bản điều lệ, phạm vi, cây chức năng và các sơ đồ PBS, TBS/WBS.
+  \item Workbook kế hoạch gồm OPPM, PERT, Gantt; kế hoạch nguồn lực, chi phí và quản lý rủi ro.
+  \item Tài liệu nghiệp vụ, Use Case và các sơ đồ mô tả luồng hệ thống.
+\end{itemize}
+
+\noindent\textbf{Sản phẩm kỹ thuật:}
+\begin{itemize}[leftmargin=*,itemsep=0.3em]
+  \item Mã nguồn giao diện web, API và các migration cơ sở dữ liệu.
+  \item Tài liệu hướng dẫn sử dụng cho quản trị viên, giảng viên và sinh viên.
+  \item Các kịch bản và dữ liệu phục vụ kiểm thử trong phạm vi nhóm đã chuẩn bị \cite{readme,workbook18}.
+\end{itemize}
+
+Hồ sơ thiết kế kiến trúc, ERD, ảnh chụp phiên chạy và bảng kết quả kiểm thử giúp đối chiếu sản phẩm với yêu cầu đã đặt ra. Các nhóm minh chứng này được giới thiệu ở Chương~\ref{chap:trien-khai}.
+
+\section{Bài học kinh nghiệm}
+\subsection{Những điều làm tốt}
+\noindent\textbf{Trong tổ chức công việc:}
+\begin{itemize}[leftmargin=*,itemsep=0.3em]
+  \item Phân rã phạm vi thành đầu ra và gói việc giúp nhóm nhận diện phần việc của từng mảng, tránh chỉ liệt kê chức năng ở mức tổng quát.
+  \item Kết hợp lịch theo ngày, công việc theo giai đoạn và phân công theo vai trò giúp việc trao đổi giữa các thành viên có cùng điểm tham chiếu.
+\end{itemize}
+
+\noindent\textbf{Trong phát triển sản phẩm:}
+\begin{itemize}[leftmargin=*,itemsep=0.3em]
+  \item Tách giao diện, API và dữ liệu thành các phần rõ ràng, thuận tiện cho phân chia công việc và tích hợp.
+  \item Tổ chức các chức năng quanh ba vai trò giúp đối chiếu yêu cầu với màn hình, tuyến API và dữ liệu liên quan \cite{readme,usecase}.
+\end{itemize}
+
+\subsection{Khó khăn gặp phải và cách giải quyết}
+\noindent\textbf{Giữ thiết kế thống nhất với mã nguồn.} Khi API hoặc cấu trúc CSDL thay đổi, sơ đồ kiến trúc, ERD và từ điển dữ liệu phải được rà soát theo. Việc đối chiếu migration với các tài liệu này giúp nhóm phát hiện khác biệt giữa thiết kế và triển khai. Bài học là cập nhật tài liệu cùng lúc với thay đổi kỹ thuật.
+
+\noindent\textbf{Khó đối chiếu nhiều lớp kế hoạch.} OPPM thể hiện công việc theo tuần và giai đoạn, còn Gantt dùng mốc ngày. Khi rà soát tiến độ, nhóm cần dùng mã gói việc làm khóa chung, kiểm tra ngày bắt đầu và kết thúc thực tế, sau đó cập nhật các bảng liên quan. Bài học là mọi thay đổi về lịch cần có một nơi ghi nhận thống nhất.
+
+\noindent\textbf{Đánh giá chức năng bằng kết quả thực hiện.} Mã nguồn cho thấy chức năng đã được xây dựng, còn ảnh trình diễn, ca kiểm thử và nhật ký lỗi cho thấy chức năng vận hành ra sao. Bài học là xác định tiêu chí hoàn thành và loại minh chứng tương ứng ngay từ lúc giao việc.
+
+\subsection{Kỹ năng học được}
+\begin{itemize}[leftmargin=*,itemsep=0.35em]
+  \item \textbf{Quản lý dự án:} xác định phạm vi, phân rã công việc, lập tiến độ, dự toán nguồn lực và chuẩn bị phương án ứng phó rủi ro.
+  \item \textbf{Phối hợp nhóm:} phân công theo năng lực, trao đổi khi có phụ thuộc giữa giao diện và API, ghi lại các quyết định ảnh hưởng đến kế hoạch.
+  \item \textbf{Kỹ thuật và tài liệu:} đối chiếu yêu cầu với mã nguồn, mô tả luồng nghiệp vụ, thiết kế dữ liệu và chuẩn bị minh chứng kiểm thử.
+\end{itemize}
+
+\section{Đề xuất cải tiến}
+\subsection{Cho dự án tương lai}
+\noindent\textbf{Cải tiến quy trình:}
+\begin{itemize}[leftmargin=*,itemsep=0.35em]
+  \item Gắn mỗi gói OPPM với đầu ra, tiêu chí hoàn thành, người rà soát và nơi lưu bằng chứng.
+  \item Ước lượng lại thời lượng sau mỗi giai đoạn dựa trên công việc thực tế; dành khoảng dự phòng cho tích hợp và sửa lỗi.
+  \item Ghi nhận thay đổi yêu cầu cùng ảnh hưởng đến giao diện, API, CSDL và mốc thời gian trước khi phân công lại.
+  \item Lập ca kiểm thử song song với yêu cầu; ghi kết quả chạy và lỗi thay vì chỉ lưu danh sách ca dự kiến.
+\end{itemize}
+
+\noindent\textbf{Cải tiến công cụ và hồ sơ:}
+\begin{itemize}[leftmargin=*,itemsep=0.35em]
+  \item Duy trì một phiên bản workbook chung, liên kết mã công việc với tài liệu và phần mã nguồn liên quan.
+  \item Chuẩn hóa mẫu biên bản quyết định, nhật ký lỗi và danh mục ảnh minh chứng; lưu cùng repository để dễ tra cứu.
+\end{itemize}
+
+\subsection{Kỹ năng cần phát triển thêm}
+Nhóm cần rèn thêm kỹ năng ước lượng dựa trên dữ liệu thực tế, kiểm soát thay đổi và trình bày báo cáo ngắn gọn. Về kỹ thuật, các năng lực ưu tiên là thiết kế ERD và hợp đồng API, kiểm thử liên thông ba vai trò, kiểm thử phân quyền, tải đồng thời và khôi phục dữ liệu.
+
+\section{Định hướng phát triển dài hạn cho sản phẩm}
+Các đề xuất dưới đây thuộc giai đoạn phát triển tiếp theo của VinaClass, vượt ngoài phạm vi phiên bản web được đánh giá trong đồ án.
+
+\subsection{Mở rộng đối tượng sử dụng}
+\begin{itemize}[leftmargin=*,itemsep=0.35em]
+  \item Thử nghiệm VinaClass với thêm lớp học phần và môn học để thu thập phản hồi từ giảng viên, sinh viên.
+  \item Đánh giá nhu cầu tích hợp với hệ thống đào tạo của đơn vị sử dụng trước khi mở rộng phạm vi; không mặc định thay thế hệ thống hiện có.
+\end{itemize}
+
+\subsection{Cá nhân hóa và tự động hóa}
+\begin{itemize}[leftmargin=*,itemsep=0.35em]
+  \item Gợi ý nội dung ôn tập từ kết quả theo chủ đề và phân tích câu hỏi có tỷ lệ trả lời đúng bất thường.
+  \item Hỗ trợ giảng viên cân bằng nhiều mã đề theo chương và độ khó; kiểm tra lại chất lượng đề trước khi phát hành.
+\end{itemize}
+
+\subsection{Tối ưu vận hành và hiệu suất}
+\begin{itemize}[leftmargin=*,itemsep=0.35em]
+  \item Đo thời gian phản hồi và tải đồng thời, nhất là khi nhiều sinh viên bắt đầu hoặc nộp bài cùng lúc.
+  \item Bổ sung giám sát lỗi, sao lưu định kỳ và diễn tập khôi phục dữ liệu; chỉ nâng cấp hạ tầng dựa trên số đo và nhu cầu thực tế.
+\end{itemize}
+
+\subsection{Vận hành bền vững}
+Nếu triển khai ngoài phạm vi học phần, nhóm cần xác định đơn vị phụ trách hạ tầng, hỗ trợ người dùng, bảo vệ dữ liệu và chi phí duy trì. Khả năng cung cấp dịch vụ rộng hơn chỉ nên được xem xét sau khi có kết quả thử nghiệm thực tế và phương án vận hành rõ ràng.

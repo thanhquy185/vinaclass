@@ -1,0 +1,82 @@
+\chapter{Giới thiệu chung}
+\label{chap:gioi-thieu}
+\section{Thông tin nhóm}
+\subsection{Thông tin chung}
+\noindent\textbf{Tên nhóm:} Nhóm 18\par
+\noindent\textbf{Lớp học phần:} \candien\par
+\noindent\textbf{Môn học:} Quản lý dự án phần mềm\par
+\noindent\textbf{Giảng viên hướng dẫn:} Nguyễn Minh Cảnh\par
+\noindent\textbf{Đề tài:} Xây dựng hệ thống quản lý lớp học và thi trắc nghiệm trực tuyến \project{}\par
+\noindent\textbf{Thời gian thực hiện:} \candien\par
+
+\subsection{Thành viên nhóm}
+\begin{ReportTable}{Danh sách thành viên Nhóm 18}{tab:thanh-vien}{|C{1.2cm}|C{5.1cm}|L{9.95cm}|}
+\hline
+\textbf{STT} & \textbf{Mã số sinh viên} & \textbf{Họ và tên}\\
+\hline
+1 & 3123560072 & Trần Thanh Quy\\
+\hline
+2 & 3123560002 & Nguyễn Ngọc Thiên Ân\\
+\hline
+3 & 3123560005 & Danh Thị Ngọc Châu\\
+\hline
+4 & 3123560033 & Lê Hữu Huy\\
+\hline
+5 & 3123410083 & Khưu Minh Đức\\
+\hline
+\end{ReportTable}
+
+\section{Phân công công việc}
+\subsection{Bảng phân công nhiệm vụ}
+Toàn bộ thành viên cùng tham gia các công việc chung của học phần: phân rã chức năng; xây dựng PBS, TBS, WBS và OPPM; ước lượng tiến độ bằng PERT, lập biểu đồ Gantt; quản lý chi phí và rủi ro dự án. Bảng dưới đây nêu nhiệm vụ chuyên môn chính của từng thành viên.
+
+\begin{ReportLongTable}{Bảng phân công nhiệm vụ dự thảo của Nhóm 18}{tab:phan-cong}{|C{0.9cm}|L{3.3cm}|C{2cm}|L{9.8cm}|}
+\hline
+\textbf{STT} & \textbf{Họ và tên} & \textbf{Vai trò} & \textbf{Nhiệm vụ chính}\\
+\hline
+\endfirsthead
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+1 & Trần Thanh Quy & Trưởng nhóm &
+\begin{ReportTaskList}
+  \item Lập kế hoạch tổng thể, phân công công việc và theo dõi tiến độ thực hiện.
+  \item Điều phối hoạt động nhóm; tổng hợp báo cáo, tài liệu hướng dẫn và hồ sơ bàn giao.
+  \item Thiết kế giao diện chính cho xác thực, quản trị viên, giảng viên, sinh viên và phòng thi trực tuyến.
+  \item Phát triển giao diện và API xác thực: đăng ký, đăng nhập OTP, quên mật khẩu, Google OAuth, hồ sơ và phiên đăng nhập.
+  \item Phát triển giao diện và API Tài khoản \& Quyền: quản lý người dùng, nhóm quyền, ma trận RBAC v2 và quyền ngoại lệ.
+  \item Hỗ trợ, rà soát và kiểm tra các chức năng do thành viên phát triển.
+\end{ReportTaskList}\\\hline
+2 & Nguyễn Ngọc Thiên Ân & Thành viên &
+\begin{ReportTaskList}
+  \item Phát triển giao diện và API thi trực tuyến: lượt thi, thời gian, lưu bài, tự chấm, ghi nhận vi phạm và tạo dữ liệu kết quả sau khi nộp bài.
+  \item Phát triển giao diện và API truy vấn kết quả học tập, xem lại bài làm và sổ điểm từ các bài thi đã chấm.
+\end{ReportTaskList}\\\hline
+3 & Danh Thị Ngọc Châu & Thành viên &
+\begin{ReportTaskList}
+  \item Thu thập, phân tích yêu cầu và làm rõ nhu cầu của các nhóm người dùng.
+  \item Soạn đặc tả chức năng, use case và sơ đồ nghiệp vụ.
+  \item Thiết kế slide thuyết trình.
+  \item Phát triển giao diện và API quản lý môn học, chương học, phân công giảng viên và thông báo quản trị.
+\end{ReportTaskList}\\\hline
+4 & Lê Hữu Huy & Thành viên &
+\begin{ReportTaskList}
+  \item Phát triển giao diện và API quản lý lớp học phía quản trị viên, giảng viên: tạo lớp, quản lý roster, học liệu và thông báo lớp; nhập/xuất roster bằng Excel.
+\end{ReportTaskList}\\\hline
+5 & Khưu Minh Đức & Thành viên &
+\begin{ReportTaskList}
+  \item Phát triển giao diện và API ngân hàng câu hỏi, phương án đáp án và độ khó.
+  \item Phát triển giao diện dashboard và API thống kê quản trị: hoạt động đề thi, sĩ số lớp, ngân hàng câu hỏi và xuất Excel.
+  \item Phát triển giao diện và API lớp học phía học sinh, sinh viên: xem các lớp đã tham gia, tham gia lớp bằng mã mời, xem học liệu và thông báo của lớp.
+\end{ReportTaskList}\\
+\end{ReportLongTable}
+
+\subsection{Công cụ quản lý dự án}
+\noindent\textbf{Theo dõi tiến độ:} Google Sheets được dùng để cập nhật công việc và trạng thái dự án.\par
+\noindent\textbf{Lập kế hoạch:} Workbook Excel của Nhóm 18 lưu WBS, OPPM, ước lượng PERT, biểu đồ Gantt và báo cáo tiến độ.\par
+\noindent\textbf{Quản lý mã nguồn:} Git và GitHub được dùng để lưu trữ, theo dõi thay đổi mã nguồn.\par
+\noindent\textbf{Tài liệu dự án:} Tài liệu nghiệp vụ, hướng dẫn và sơ đồ được lưu trong repository của VinaClass.\par
+\noindent\textbf{Trao đổi nhóm:} Trực tiếp hoặc trực tuyến qua nhóm chat Zalo.

@@ -6,7 +6,7 @@ import { NotificationStats } from "@/features/classrooms/components/Notification
 import { NotificationTablePanel } from "@/features/classrooms/components/NotificationTablePanel";
 import { useNotificationPageController } from "@/features/classrooms/hooks/useNotificationPageController";
 import { AdminHeaderPanel } from "@/shared/components/admin";
-import { PermissionDeniedAlert, QueryErrorAlert } from "@/shared/components/ui";
+import { PermissionDeniedState, QueryErrorAlert } from "@/shared/components/ui";
 import MainContentLayout from "@/shared/layout/MainContentLayout";
 
 export const NotificationPage = () => {
@@ -51,7 +51,7 @@ export const NotificationPage = () => {
   if (!page.canView) {
     return (
       <MainContentLayout width="wide" className="w-full" hasFooter={false}>
-        <PermissionDeniedAlert
+        <PermissionDeniedState
           className="m-6"
           message={t("notificationPage.noViewPermission")}
         />

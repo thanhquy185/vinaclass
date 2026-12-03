@@ -46,10 +46,11 @@ class DatabaseSeeder extends Seeder
             ExamAttemptSeeder::class,
             QuestionSeeder::class,
             AnswerOptionSeeder::class,
-            ExamAttemptAnswerSeeder::class,
             ExamQuestionSeeder::class,
+            ExamAttemptAnswerSeeder::class,
             ExamAttemptLogSeeder::class,
             TeacherSubjectSeeder::class,
+            ClassExamDemoDataSeeder::class,
         ]);
     }
 }

@@ -1,8 +1,9 @@
 import { Form, Input } from "antd";
 import type { FormInstance } from "antd";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
 import { Button } from "@/shared/components/ui";
+import ProfilePasswordResetForm from "@/features/identity/components/ProfilePasswordResetForm";
 import type { ChangePassForm } from "@/shared/types";
 import { UserValidate } from "@/features/identity/utils/user.validate";
 import { FormField } from "@/shared/components/ui";
@@ -16,6 +17,7 @@ interface ChangePasswordFormProps {
   isChanging: boolean;
   onSubmit: (values: ChangePassForm) => void | Promise<void>;
   onCancel: () => void;
+  email: string;
 }
 
 export default function ChangePasswordForm({
@@ -23,21 +25,29 @@ export default function ChangePasswordForm({
   isChanging,
   onSubmit,
   onCancel,
+  email,
 }: ChangePasswordFormProps) {
   const { t } = useTranslation();
+  const [resetByEmail, setResetByEmail] = useState(false);
+
+  if (resetByEmail) {
+    return (
+      <ProfilePasswordResetForm
+        email={email}
+        onBack={() => setResetByEmail(false)}
+      />
+    );
+  }
 
   return (
-    <div className="w-full min-w-0 space-y-4 duration-500 animate-in slide-in-from-right-4">
-      <div className="border-b border-other-divider pb-4">
+    <div className="w-full min-w-0 space-y-6 duration-500 animate-in slide-in-from-right-4">
+      <div className="border-b border-other-divider pb-5">
         <h2 className="text-h6 font-bold text-text-primary">
           {t("profile.password.title")}
         </h2>
         <p className="text-helper-text mt-1 text-text-secondary">
           {t("profile.password.subtitle")}
         </p>
-        <Link to="/forgot-password" className="mt-2 inline-block text-primary-main underline">
-          {t("profile.password.resetByEmail")}
-        </Link>
       </div>
       <Form
         form={form}
@@ -48,9 +58,10 @@ export default function ChangePasswordForm({
           newPasswordConfirmation: "",
         }}
         onFinish={onSubmit}
-        className="space-y-6"
+        className="grid gap-4"
       >
         <FormField
+          className="!mb-0"
           name="currentPassword"
           label={t("profile.password.current")}
           rules={[
@@ -63,10 +74,11 @@ export default function ChangePasswordForm({
             placeholder="••••••••"
             autoComplete="current-password"
             disabled={isChanging}
+            size="large"
           />
         </FormField>
-        <div className="h-px w-full bg-other-divider"></div>
         <FormField
+          className="!mb-0"
           name="newPassword"
           label={t("profile.password.new")}
           dependencies={["currentPassword"]}
@@ -85,9 +97,11 @@ export default function ChangePasswordForm({
             placeholder={t("profile.password.newPlaceholder")}
             autoComplete="new-password"
             disabled={isChanging}
+            size="large"
           />
         </FormField>
         <FormField
+          className="!mb-0"
           name="newPasswordConfirmation"
           label={t("profile.password.confirm")}
           dependencies={["newPassword"]}
@@ -106,14 +120,24 @@ export default function ChangePasswordForm({
             placeholder={t("profile.password.confirmPlaceholder")}
             autoComplete="new-password"
             disabled={isChanging}
+            size="large"
           />
         </FormField>
-        <div className="flex justify-end gap-4 pt-4">
+        <div className="flex flex-wrap justify-end gap-3 pt-2">
+          <Button
+            variant="outline"
+            color="standard"
+            size="medium"
+            type="button"
+            disabled={isChanging}
+            onClick={onCancel}
+          >
+            {t("profile.password.cancel")}
+          </Button>
           <Button
             variant="contained"
             color="primary"
-            size="large"
-            className="font-bold"
+            size="medium"
             type="submit"
             disabled={isChanging}
           >
@@ -121,19 +145,20 @@ export default function ChangePasswordForm({
               ? t("profile.password.updating")
               : t("profile.password.update")}
           </Button>
-          <Button
-            variant="outline"
-            color="standard"
-            size="large"
-            className="font-bold"
-            type="button"
-            disabled={isChanging}
-            onClick={onCancel}
-          >
-            {t("profile.password.cancel")}
-          </Button>
         </div>
       </Form>
+      <div className="border-t border-other-divider pt-5 text-sm">
+        <p className="text-text-secondary">
+          {t("profile.password.forgotHint")}
+        </p>
+        <button
+          type="button"
+          onClick={() => setResetByEmail(true)}
+          className="mt-2 font-medium text-primary-main hover:underline"
+        >
+          {t("profile.password.resetByEmail")}
+        </button>
+      </div>
     </div>
   );
 }

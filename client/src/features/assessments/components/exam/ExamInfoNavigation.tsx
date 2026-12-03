@@ -103,7 +103,10 @@ export function ExamInfoNavigation({
               const isLocked =
                 !canNavigateBack &&
                 (questionPage < currentPage || questionPage > currentPage + 1);
-              const isActive = index === currentQuestionIndex;
+              const isActive =
+                limitPerPage === -1 ||
+                (index >= currentQuestionIndex &&
+                  index < currentQuestionIndex + limitPerPage);
 
               return (
                 <button

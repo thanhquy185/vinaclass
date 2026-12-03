@@ -168,7 +168,7 @@ return [
     |
     */
 
-    'secure' => true,
+    'secure' => env('SESSION_SECURE_COOKIE', env('APP_ENV') === 'production'),
 
     /*
     |--------------------------------------------------------------------------
@@ -196,6 +196,8 @@ return [
     |
     */
 
-    'same_site' => 'none', //cho phép cross-site
+    // Google redirects back with a top-level GET, so Lax retains the OAuth
+    // state cookie without requiring a Secure cookie on local HTTP.
+    'same_site' => env('SESSION_SAME_SITE', 'lax'),
 
 ];

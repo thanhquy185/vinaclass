@@ -1,6 +1,6 @@
 import { Spin } from "antd";
 import { useTranslation } from "react-i18next";
-import { PermissionDeniedAlert, QueryErrorAlert } from "@/shared/components/ui";
+import { PermissionDeniedState, QueryErrorAlert } from "@/shared/components/ui";
 import MainContentLayout from "@/shared/layout/MainContentLayout";
 import StudentTasksWorkspace from "@/features/assessments/components/StudentTasksWorkspace";
 import { useExamPageController } from "@/features/assessments/hooks/useExamPageController";
@@ -55,7 +55,7 @@ export const ExamPage = () => {
   if (!canViewExams) {
     return (
       <MainContentLayout className="w-full">
-        <PermissionDeniedAlert message={t("examPage.noViewPermission")} />
+        <PermissionDeniedState message={t("examPage.noViewPermission")} />
       </MainContentLayout>
     );
   }

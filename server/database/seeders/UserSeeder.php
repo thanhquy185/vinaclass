@@ -52,7 +52,7 @@ class UserSeeder extends Seeder
                 'date_of_birth' => now(),
                 'is_female' => true,
                 'ggid' => 'idexample',
-                'avatar_url' => 'example.icon',
+                'avatar_url' => null,
             ],
             [
                 'full_name' => 'Ân Giảng Viên',

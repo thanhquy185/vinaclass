@@ -1,9 +1,11 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Form, Input } from "antd";
 import { AtSign, IdCard, LockKeyhole, UserRound } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Icon from "@/shared/components/ui/Icon/Icon";
+import AuthOtpEntry from "@/features/auth/components/AuthOtpEntry";
+import { useOtpCountdown } from "@/features/auth/hooks/useOtpCountdown";
 import {
   authService,
   type AuthOtpChallenge,
@@ -23,56 +25,59 @@ export default function RegisterForm() {
     isLoading: isGoogleLoading,
     error: googleError,
   } = useGoogleAuth();
-  const [form] = Form.useForm<RegisterStudentInput & { otpCode?: string }>();
+  const [form] = Form.useForm<RegisterStudentInput & { code?: string }>();
+  const [step, setStep] = useState<"details" | "otp" | "password">("details");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [challenge, setChallenge] = useState<AuthOtpChallenge | null>(null);
   const [challengeEmail, setChallengeEmail] = useState<string | null>(null);
-  const [emailVerified, setEmailVerified] = useState(false);
   const [otpVerificationToken, setOtpVerificationToken] = useState<string | null>(null);
   const [isRequestingOtp, setIsRequestingOtp] = useState(false);
   const [isVerifyingOtp, setIsVerifyingOtp] = useState(false);
   const [isResendingOtp, setIsResendingOtp] = useState(false);
-  const [resendSeconds, setResendSeconds] = useState(0);
+  const { resend: resendSeconds, expires: expiresSeconds } = useOtpCountdown(challenge);
 
-  useEffect(() => {
-    if (!challenge?.resendAvailableAt) {
-      setResendSeconds(0);
-      return;
-    }
-
-    const updateCountdown = () => {
-      setResendSeconds(
-        Math.max(0, Math.ceil((Date.parse(challenge.resendAvailableAt) - Date.now()) / 1000))
-      );
-    };
-    updateCountdown();
-    const timer = window.setInterval(updateCountdown, 1000);
-    return () => window.clearInterval(timer);
-  }, [challenge?.resendAvailableAt]);
-
-  const handleSubmit = async (values: RegisterStudentInput) => {
+  const handleSubmit = async (values: RegisterStudentInput & { code?: string }) => {
     setErrorMessage(null);
 
     try {
-      if (!challenge) {
+      if (step === "details") {
         setIsRequestingOtp(true);
         const requested = await authService.requestRegistrationOtp(
           values.email.trim().toLowerCase()
         );
         setChallenge(requested);
         setChallengeEmail(values.email.trim().toLowerCase());
-        setEmailVerified(false);
         setOtpVerificationToken(null);
+        form.setFieldValue("code", "");
+        setStep("otp");
         return;
       }
 
-      if (!emailVerified || !otpVerificationToken) {
+      if (step === "otp") {
+        if (!challenge || expiresSeconds === 0) {
+          setErrorMessage(t("authOtp.expired"));
+          return;
+        }
+        setIsVerifyingOtp(true);
+        const token = await authService.verifyOtp(challenge.publicId, values.code ?? "");
+        setOtpVerificationToken(token);
+        setStep("password");
+        return;
+      }
+
+      if (!challenge || !otpVerificationToken) {
         setErrorMessage(t("register.otp.verifyBeforeRegister"));
         return;
       }
-
+      if (expiresSeconds === 0) {
+        setOtpVerificationToken(null);
+        setStep("otp");
+        form.setFieldValue("code", "");
+        setErrorMessage(t("authOtp.expired"));
+        return;
+      }
       const response = await registerStudent({
-        ...values,
+        ...form.getFieldsValue(true),
         otpPublicId: challenge.publicId,
         otpVerificationToken,
       });
@@ -83,24 +88,6 @@ export default function RegisterForm() {
       setErrorMessage(getApiErrorMessage(error) ?? t("register.error"));
     } finally {
       setIsRequestingOtp(false);
-    }
-  };
-
-  const verifyEmailOtp = async () => {
-    if (!challenge) return;
-    try {
-      const { otpCode } = await form.validateFields(["otpCode"]);
-      setErrorMessage(null);
-      setIsVerifyingOtp(true);
-      const verificationToken = await authService.verifyOtp(
-        challenge.publicId,
-        otpCode ?? ""
-      );
-      setOtpVerificationToken(verificationToken);
-      setEmailVerified(true);
-    } catch (error: unknown) {
-      setErrorMessage(getApiErrorMessage(error) ?? t("register.otp.verifyError"));
-    } finally {
       setIsVerifyingOtp(false);
     }
   };
@@ -111,9 +98,8 @@ export default function RegisterForm() {
       setErrorMessage(null);
       setIsResendingOtp(true);
       setChallenge(await authService.resendOtp(challenge.publicId));
-      setEmailVerified(false);
       setOtpVerificationToken(null);
-      form.setFieldValue("otpCode", "");
+      form.setFieldValue("code", "");
     } catch (error: unknown) {
       setErrorMessage(getApiErrorMessage(error) ?? t("register.otp.resendError"));
     } finally {
@@ -130,9 +116,8 @@ export default function RegisterForm() {
     ) {
       setChallenge(null);
       setChallengeEmail(null);
-      setEmailVerified(false);
       setOtpVerificationToken(null);
-      form.setFieldValue("otpCode", "");
+      form.setFieldValue("code", "");
     }
   };
 
@@ -141,15 +126,29 @@ export default function RegisterForm() {
       <div className="auth-form__heading">
         <p className="auth-form__eyebrow">VINACLASS</p>
         <h2>{t("register.title")}</h2>
-        <p>{t("register.subtitle")}</p>
+        <p>
+          {step === "details"
+            ? t("register.subtitle")
+            : step === "otp"
+              ? t("register.otp.stepDescription")
+              : t("register.otp.passwordDescription")}
+        </p>
       </div>
 
-      <div className="auth-register-note">
+      <div className="auth-step-indicator" aria-label={t("authOtp.progressLabel")}>
+        {["details", "otp", "password"].map((item, index) => (
+          <span key={item} className={step === item ? "is-active" : ""}>
+            {index + 1}. {t(`register.otp.step${index + 1}`)}
+          </span>
+        ))}
+      </div>
+
+      {step === "details" && <div className="auth-register-note">
         <UserRound size={17} aria-hidden="true" />
         <span>{t("register.studentAccountNote")}</span>
-      </div>
+      </div>}
 
-      <Form<RegisterStudentInput & { otpCode?: string }>
+      <Form<RegisterStudentInput & { code?: string }>
         form={form}
         layout="vertical"
         requiredMark={false}
@@ -157,7 +156,7 @@ export default function RegisterForm() {
         onValuesChange={handleValuesChange}
         autoComplete="on"
       >
-        <div className="auth-register-fields">
+        {step === "details" && <div className="auth-register-fields">
           <Form.Item
             label={t("register.fullName")}
             name="fullName"
@@ -235,7 +234,7 @@ export default function RegisterForm() {
                 message: t("register.validation.emailInvalid"),
               },
               {
-                max: 255,
+                max: 254,
                 message: t("register.validation.emailMax"),
               },
             ]}
@@ -248,75 +247,29 @@ export default function RegisterForm() {
               autoComplete="email"
               autoCapitalize="none"
               spellCheck={false}
-              maxLength={255}
+              maxLength={254}
             />
           </Form.Item>
 
-          {challenge && (
-            <div className="auth-field auth-field--full">
-              <p className="auth-register-note" role="status">
-                {emailVerified
-                  ? t("register.otp.verified")
-                  : t("register.otp.sent", { email: challenge.email })}
-              </p>
-              {!emailVerified && (
-                <>
-                  <Form.Item
-                    label={t("register.otp.codeLabel")}
-                    name="otpCode"
-                    rules={[
-                      {
-                        required: true,
-                        message: t("register.otp.codeRequired"),
-                      },
-                      {
-                        len: 6,
-                        message: t("register.otp.codeLength"),
-                      },
-                      {
-                        pattern: /^\d{6}$/,
-                        message: t("register.otp.codeDigits"),
-                      },
-                    ]}
-                  >
-                    <Input
-                      id="auth-register-otp"
-                      size="large"
-                      inputMode="numeric"
-                      autoComplete="one-time-code"
-                      maxLength={6}
-                      placeholder={t("register.otp.codePlaceholder")}
-                    />
-                  </Form.Item>
-                  <div className="flex flex-wrap items-center gap-3">
-                    <button
-                      type="button"
-                      className="auth-text-button"
-                      onClick={() => void verifyEmailOtp()}
-                      disabled={isVerifyingOtp || isResendingOtp}
-                    >
-                      {isVerifyingOtp
-                        ? t("register.otp.verifying")
-                        : t("register.otp.verify")}
-                    </button>
-                    <button
-                      type="button"
-                      className="auth-text-button"
-                      onClick={() => void resendEmailOtp()}
-                      disabled={isResendingOtp || isVerifyingOtp || resendSeconds > 0}
-                    >
-                      {resendSeconds > 0
-                        ? t("register.otp.resendIn", { seconds: resendSeconds })
-                        : isResendingOtp
-                          ? t("register.otp.resending")
-                          : t("register.otp.resend")}
-                    </button>
-                  </div>
-                </>
-              )}
-            </div>
-          )}
+        </div>}
 
+        {step === "otp" && challenge && (
+          <AuthOtpEntry
+            challenge={challenge}
+            resendSeconds={resendSeconds}
+            expiresSeconds={expiresSeconds}
+            isResending={isResendingOtp}
+            isBusy={isVerifyingOtp || isRequestingOtp || isRegistering}
+            onResend={() => void resendEmailOtp()}
+            id="auth-register-otp"
+          />
+        )}
+
+        {step === "password" && <>
+          <div className="auth-verified-email" role="status">
+            {t("register.otp.verified")} <strong>{challenge?.email}</strong>
+          </div>
+          <div className="auth-register-fields">
           <Form.Item
             label={t("register.password")}
             name="password"
@@ -375,7 +328,8 @@ export default function RegisterForm() {
               autoComplete="new-password"
             />
           </Form.Item>
-        </div>
+          </div>
+        </>}
 
         {(errorMessage || googleError) && (
           <div className="auth-form__error" role="alert">
@@ -389,21 +343,42 @@ export default function RegisterForm() {
           disabled={
             isRegistering ||
             isGoogleLoading ||
-            isRequestingOtp ||
-            (Boolean(challenge) && (!emailVerified || !otpVerificationToken))
+            isRequestingOtp || isVerifyingOtp || isResendingOtp ||
+            (step === "otp" && expiresSeconds === 0)
           }
         >
           {isRequestingOtp
             ? t("register.otp.sending")
+            : isVerifyingOtp
+              ? t("register.otp.verifying")
             : isRegistering
               ? t("register.submitting")
-              : challenge
-                ? t("register.submit")
-                : t("register.otp.send")}
+              : step === "details"
+                ? t("register.otp.send")
+                : step === "otp"
+                  ? t("register.otp.verify")
+                  : t("register.submit")}
         </button>
+        {step !== "details" && (
+          <button
+            type="button"
+            className="auth-step-back"
+            disabled={isRequestingOtp || isVerifyingOtp || isResendingOtp || isRegistering}
+            onClick={() => {
+              setStep("details");
+              setChallenge(null);
+              setChallengeEmail(null);
+              setOtpVerificationToken(null);
+              setErrorMessage(null);
+              form.setFieldsValue({ code: "", password: "", passwordConfirmation: "" });
+            }}
+          >
+            {t("register.otp.backToDetails")}
+          </button>
+        )}
       </Form>
 
-      <div className="auth-divider auth-divider--compact">
+      {step === "details" && <><div className="auth-divider auth-divider--compact">
         {t("register.or")}
       </div>
 
@@ -415,7 +390,7 @@ export default function RegisterForm() {
       >
         <Icon name="googleIcon" />
         {t("register.googleSignup")}
-      </button>
+      </button></>}
 
       <p className="auth-form__switch">
         {t("register.hasAccount")}{" "}

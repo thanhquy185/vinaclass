@@ -25,6 +25,14 @@ export function CourseGroupExamNameCell({
   const testStatus = getTestsStatus(exam.startTime, exam.endTime, now);
   const isOpening = testStatus.status === "OPENING";
   const isUpcoming = testStatus.status === "UPCOMING";
+  const attempt = exam.examAttempt;
+  const canResume =
+    exam.canResume &&
+    (attempt?.status === "IN_PROGRESS" || attempt?.status === "SAVED");
+  const canRetake =
+    (attempt?.status === "SUBMITTED" || attempt?.status === "CANCELLED") &&
+    Boolean(exam.hasRetakeGrant || attempt.hasRetakeGrant);
+  const canStart = isOpening && (!attempt || canResume || canRetake);
   const buttonLabel = isUpcoming
     ? t("courseElement.classwork.status.notOpen")
     : isOpening
@@ -56,9 +64,7 @@ export function CourseGroupExamNameCell({
             {buttonLabel}
           </Tag>
         ) : (
-          (!exam.examAttempt ||
-            (exam.canResume && exam.examAttempt.status !== "SUBMITTED")) &&
-          isOpening && (
+          canStart && (
             <Button
               className="mt-2"
               size="medium"
@@ -66,9 +72,11 @@ export function CourseGroupExamNameCell({
               variant="contained"
               onClick={() => onStartExam(exam.id)}
             >
-              {exam.examAttempt
-                ? t("courseElement.classwork.status.resume")
-                : buttonLabel}
+              {canRetake
+                ? t("courseElement.classwork.status.retake")
+                : attempt
+                  ? t("courseElement.classwork.status.resume")
+                  : buttonLabel}
             </Button>
           )
         )}

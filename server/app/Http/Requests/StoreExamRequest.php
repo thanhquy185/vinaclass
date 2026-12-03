@@ -45,7 +45,7 @@ class StoreExamRequest extends FormRequest
             'configuration.show_score' => ['sometimes', 'boolean'],
             'configuration.show_detail_results' => ['sometimes', 'boolean'],
             'configuration.is_limit_switch_tab' => ['sometimes', 'boolean'],
-            'configuration.tab_switch_limit' => ['sometimes', 'integer', 'min:0'],
+            'configuration.tab_switch_limit' => ['sometimes', 'integer', 'min:1'],
             'configuration.message_on_warning' => ['sometimes', 'nullable', 'string'],
             'configuration.limit_questions_per_page' => ['sometimes', 'integer', 'min:-1', 'not_in:0'],
             'configuration.allow_back_last_question' => ['sometimes', 'boolean'],

@@ -33,30 +33,30 @@ class GoogleOAuthService
     public function resolveFrontendRedirectUrl(Request $request, string $frontendUrl): string
     {
         $requestedUrl = $request->query('redirect_url');
-        if ($requestedUrl) {
-            $requested = parse_url($requestedUrl);
-            $configured = parse_url($frontendUrl);
-            if (!$requested || !$configured) {
-                abort(400, 'Địa chỉ chuyển hướng không hợp lệ');
-            }
-
-            $requestedPort = $requested['port'] ?? (($requested['scheme'] ?? null) === 'https' ? 443 : 80);
-            $configuredPort = $configured['port'] ?? (($configured['scheme'] ?? null) === 'https' ? 443 : 80);
-            if (strtolower((string) ($requested['host'] ?? '')) !== strtolower((string) ($configured['host'] ?? ''))
-                || strtolower((string) ($requested['scheme'] ?? '')) !== strtolower((string) ($configured['scheme'] ?? ''))
-                || $requestedPort !== $configuredPort
-                || ($requested['path'] ?? '/') !== '/auth/callback'
-                || isset($requested['user'])
-                || isset($requested['pass'])
-                || isset($requested['query'])
-                || isset($requested['fragment'])) {
-                abort(400, 'Địa chỉ chuyển hướng không hợp lệ');
-            }
-
-            $frontendUrl = $requestedUrl;
+        if (!$requestedUrl) {
+            return rtrim($frontendUrl, '/') . '/auth/callback';
         }
 
-        return $frontendUrl;
+        $requested = parse_url($requestedUrl);
+        $configured = parse_url($frontendUrl);
+        if (!$requested || !$configured) {
+            abort(400, 'Địa chỉ chuyển hướng không hợp lệ');
+        }
+
+        $requestedPort = $requested['port'] ?? (($requested['scheme'] ?? null) === 'https' ? 443 : 80);
+        $configuredPort = $configured['port'] ?? (($configured['scheme'] ?? null) === 'https' ? 443 : 80);
+        if (strtolower((string) ($requested['host'] ?? '')) !== strtolower((string) ($configured['host'] ?? ''))
+            || strtolower((string) ($requested['scheme'] ?? '')) !== strtolower((string) ($configured['scheme'] ?? ''))
+            || $requestedPort !== $configuredPort
+            || ($requested['path'] ?? '/') !== '/auth/callback'
+            || isset($requested['user'])
+            || isset($requested['pass'])
+            || isset($requested['query'])
+            || isset($requested['fragment'])) {
+            abort(400, 'Địa chỉ chuyển hướng không hợp lệ');
+        }
+
+        return $requestedUrl;
     }
 
     public function handleGoogleCallback(): array
@@ -95,7 +95,28 @@ class GoogleOAuthService
 
         $email = mb_strtolower(trim($email));
         $googleId = $googleUser->getId();
-        $user = User::where('email', $email)->first();
+        if (!$googleId) {
+            return ['error' => 'google_auth_error'];
+        }
+
+        // Google's subject ID is stable; an email address may change or be
+        // reassigned. Never let a different Google account enter a linked user.
+        $user = User::query()->where('ggid', $googleId)->first();
+        if (!$user) {
+            $user = User::query()->where('email', $email)->first();
+            if ($user && $user->ggid && $user->ggid !== $googleId) {
+                return ['error' => 'google_account_mismatch'];
+            }
+
+            // Google is authoritative for Gmail and verified Workspace email.
+            // A verified third-party email alone is insufficient for linking.
+            $hostedDomain = trim((string) ($googleUser->getRaw()['hd'] ?? ''));
+            $googleOwnsEmail = str_ends_with($email, '@gmail.com') || $hostedDomain !== '';
+            if (!$googleOwnsEmail) {
+                return ['error' => 'google_email_not_authoritative'];
+            }
+        }
+
         if (!$user && $registerStudent) {
             try {
                 $user = $this->studentRegistrationService->createFromGoogle(
@@ -110,6 +131,10 @@ class GoogleOAuthService
 
         if (!$user) {
             return ['error' => 'unauthorized_domain'];
+        }
+
+        if ($user->ggid && $user->ggid !== $googleId) {
+            return ['error' => 'google_account_mismatch'];
         }
 
         if ($user->is_locked || $user->is_deleted) {

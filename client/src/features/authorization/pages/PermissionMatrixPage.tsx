@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { AdminHeaderPanel } from "@/shared/components/admin";
 import {
   Button,
-  PermissionDeniedAlert,
+  PermissionDeniedState,
   QueryErrorAlert,
 } from "@/shared/components/ui";
 import { PermissionGroupIdentityCard } from "@/features/authorization/components/PermissionGroupIdentityCard";
@@ -243,7 +243,7 @@ export function PermissionMatrixPage() {
   if (!canManage) {
     return (
       <MainContentLayout width="wide" className="w-full" hasFooter={false}>
-        <PermissionDeniedAlert
+        <PermissionDeniedState
           className="m-6"
           message={t("permissionGroupPage.noManagePermission")}
         />

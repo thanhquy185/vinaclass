@@ -19,7 +19,7 @@
 1. [Tổng quan về Mô hình Hóa Hoạt động (Activity Modeling)](#tổng-quan-về-mô-hình-hóa-hoạt-động-activity-modeling)
 2. [AD-01: Quy trình Đăng ký tài khoản & Xác thực Email OTP 2 bước](#31-ad-01-quy-trình-đăng-ký-tài-khoản--xác-thực-email-otp-2-bước)
 3. [AD-02: Quy trình Đăng nhập, Cấp JWT & Quản lý phiên đa thiết bị](#32-ad-02-quy-trình-đăng-nhập-cấp-jwt--quản-lý-phiên-đa-thiết-bị)
-4. [AD-03: Quy trình Phân quyền động RBAC v2 & Đồng bộ ma trận quyền hạn](#33-ad-03-quy-trình-phân-quyền-động-rbac-v2--đồng-bộ-ma-trận-quyền-hạn)
+4. [AD-03: Quy trình Quản lý nhóm quyền](#33-ad-03-quy-trình-quản-lý-nhóm-quyền)
 5. [AD-04: Quy trình Tạo Lớp học phần & Nhập Roster sinh viên từ Excel](#34-ad-04-quy-trình-tạo-lớp-học-phần--nhập-roster-sinh-viên-từ-excel)
 6. [AD-05: Quy trình Soạn thảo câu hỏi ngân hàng KaTeX & Đồng bộ đáp án](#35-ad-05-quy-trình-soạn-thảo-câu-hỏi-ngân-hàng-katex--đồng-bộ-đáp-án)
 7. [AD-06: Quy trình Sinh đề thi tự động theo ma trận tỷ lệ & Fisher-Yates Shuffle](#36-ad-06-quy-trình-sinh-đề-thi-tự-động-theo-ma-trận-tỷ-lệ--fisher-yates-shuffle)
@@ -101,7 +101,7 @@ flowchart TD
 
     CheckStatus -- Không --> CreateSession[Tạo bản ghi auth_sessions trích xuất IP/User-Agent]
     CreateSession --> IssueJWT[Tạo Access Token JWT & Refresh Token]
-    IssueJWT --> LoadPerms[Truy vấn Ma trận Quyền hạn RBAC v2 theo Role]
+    IssueJWT --> LoadPerms[Truy vấn quyền của nhóm người dùng]
     LoadPerms --> ResponsePayload[Trả về User Profile, Role, Menu & Tokens]
     ResponsePayload --> ClientInit[Client lưu Token vào Memory & Cấu hình Axios Bearer]
     ClientInit --> RedirectDashboard[Điều hướng tới Dashboard theo vai trò]
@@ -110,27 +110,20 @@ flowchart TD
 
 ---
 
-## 3.3. AD-03: Quy trình Phân quyền động RBAC v2 & Đồng bộ ma trận quyền hạn
+## 3.3. AD-03: Quy trình Quản lý nhóm quyền
 
 ```mermaid
 flowchart TD
-    Start([Bắt đầu]) --> AdminOpen[Quản trị viên mở trang Ma trận Phân quyền]
-    AdminOpen --> FetchMatrix[Gọi GET /api/roles/{role}/permission-matrix]
-    FetchMatrix --> RenderTable[Hiển thị bảng 2 chiều: Module x Hành động nguyên tử]
-    RenderTable --> AdminToggle[Admin thao tác Toggle Checkbox cấp/thu hồi quyền]
-    AdminToggle --> AdminSave[Admin bấm 'Lưu Ma trận Phân quyền']
-    AdminSave --> ServerLock[Server mở Transaction & Role::lockForUpdate]
-
-    ServerLock --> CheckAdminRole{Vai trò có phải là ADMIN tối cao?}
-    CheckAdminRole -- Đúng --> ThrowProtect[Báo lỗi: Không được chỉnh sửa quyền của ADMIN]
-    ThrowProtect --> EndNode([Kết thúc])
-
-    CheckAdminRole -- Không --> ValidatePermIds[Kiểm tra tính hợp lệ & Loại bỏ ID trùng lặp]
-    ValidatePermIds --> SyncPivot[Gọi permissions->sync: Cập nhật permission_details]
-    SyncPivot --> SyncLegacy[Gọi RolePermissionCompatibilityService đồng bộ role_details]
-    SyncLegacy --> FlushCache[Flush toàn bộ Redis Cache quyền hạn của Role]
-    FlushCache --> CommitTx[Commit DB Transaction]
-    CommitTx --> NotifySuccess[Trả về HTTP 200 & Toast thông báo thành công]
+    Start([Bắt đầu]) --> AdminOpen[Quản trị viên mở trang Nhóm quyền]
+    AdminOpen --> FetchRoles[GET /api/roles và GET /api/functions]
+    FetchRoles --> ChooseRole{Tạo mới hay chỉnh sửa?}
+    ChooseRole -- Tạo mới --> OpenForm[Nhập tên nhóm và chọn quyền theo chức năng]
+    ChooseRole -- Chỉnh sửa --> FetchRole[GET /api/roles/:id]
+    FetchRole --> OpenForm
+    OpenForm --> Save[Nhấn Lưu]
+    Save --> Submit[POST /api/roles hoặc PUT /api/roles/:id]
+    Submit --> Validate[Backend kiểm tra và lưu nhóm quyền]
+    Validate --> NotifySuccess[Thông báo kết quả và làm mới danh sách]
     NotifySuccess --> EndNode
 ```
 
@@ -317,7 +310,7 @@ flowchart TD
 | :--- | :--- | :---: | :--- | :--- |
 | **AD-01** | Đăng ký tài khoản & Xác thực Email OTP | UC-01, UC-03 | `AuthController.php`<br>`AuthOtpService.php`<br>`StudentRegistrationService.php` | `client/src/features/auth/pages/RegisterPage.tsx`<br>`client/src/features/auth/components/RegisterForm.tsx` |
 | **AD-02** | Đăng nhập JWT & Quản lý phiên đa thiết bị | UC-02, UC-04, UC-05 | `AuthController.php`<br>`AuthService.php`<br>`AuthSessionService.php` | `client/src/features/auth/pages/LoginPage.tsx`<br>`client/src/features/identity/pages/ProfilePage.tsx` |
-| **AD-03** | Phân quyền động RBAC v2 & Đồng bộ ma trận | UC-06, UC-07, UC-08 | `PermissionAdministrationController.php`<br>`RoleController.php`<br>`RolePermissionSyncService.php` | `client/src/features/authorization/pages/PermissionMatrixV2Page.tsx`<br>`PermissionGroupPage.tsx` |
+| **AD-03** | Quản lý nhóm quyền | UC-06 | `RoleController.php`<br>`RoleService.php` | `client/src/features/authorization/pages/PermissionGroupPage.tsx`<br>`PermissionForm.tsx` |
 | **AD-04** | Tạo Lớp học phần & Nhập Roster từ Excel | UC-09, UC-10, UC-11 | `CourseGroupController.php`<br>`CourseGroupRosterService.php`<br>`CourseGroupInvitationService.php` | `client/src/features/classrooms/pages/CourseGroupPage.tsx`<br>`client/src/features/classrooms/components/StudentRosterImportForm.tsx` |
 | **AD-05** | Soạn thảo câu hỏi KaTeX & Đồng bộ đáp án | UC-13, UC-14 | `QuestionController.php`<br>`AnswerOptionController.php`<br>`QuestionAnswerSynchronizer.php` | `client/src/features/question-bank/pages/QuestionBankPage.tsx`<br>`client/src/features/question-bank/components/QuestionEditorForm.tsx` |
 | **AD-06** | Sinh đề thi tự động theo ma trận tỷ lệ | UC-15 | `ExamController.php`<br>`ExamCreationService.php`<br>`ExamQuestionSelectionService.php` | `client/src/features/assessments/pages/TestFormPage.tsx`<br>`client/src/features/assessments/pages/AddQuestionTestPage.tsx` |

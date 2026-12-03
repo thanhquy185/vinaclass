@@ -4,6 +4,8 @@ namespace App\Services;
 
 use App\Models\CourseGroup;
 use App\Models\Exam;
+use App\Models\ExamAttempt;
+use App\Models\ExamAttemptRetakeGrant;
 use App\Models\User;
 use App\Policies\ExamPolicy;
 use Illuminate\Database\Eloquent\Builder;
@@ -11,14 +13,17 @@ use Illuminate\Support\Carbon;
 
 class ExamQueryService
 {
-    public function __construct(private ExamPolicy $examPolicy)
-    {
+    public function __construct(
+        private ExamPolicy $examPolicy,
+        private ExamAttemptTimingService $examAttemptTimingService
+    ) {
     }
 
     public function getAll(User $viewer)
     {
         $query = Exam::query()
             ->where('is_deleted', false)
+            ->withCount('questions')
             ->with([
                 'subject',
                 'courseGroups' => fn ($groups) => $groups->where('course_groups.is_deleted', false),
@@ -206,20 +211,33 @@ class ExamQueryService
                 $examQuery->where('exams.is_deleted', false)->with([
                     'examConfiguration',
                     'attempts' => function ($query) use ($user) {
-                        $query->where('student_id', $user->id)->orderByDesc('created_at');
+                        $query->where('student_id', $user->id)
+                            ->orderByDesc('created_at')
+                            ->orderByDesc('id');
                     },
                 ]);
             },
         ]);
 
-        $courseGroup->exams->each(function ($exam) use ($courseGroup, $viewer) {
+        $pendingRetakeExamIds = ExamAttemptRetakeGrant::query()
+            ->where('student_id', $user->id)
+            ->whereNull('consumed_attempt_id')
+            ->whereIn('exam_id', $courseGroup->exams->modelKeys())
+            ->pluck('exam_id')
+            ->map(fn ($id) => (int) $id)
+            ->all();
+        $pendingRetakeExamIdSet = array_fill_keys($pendingRetakeExamIds, true);
+
+        $courseGroup->exams->each(function ($exam) use ($courseGroup, $viewer, $pendingRetakeExamIdSet) {
             [$startsAt, $endsAt] = $this->effectiveAssignmentWindow($exam, $courseGroup);
             $exam->start_time = $startsAt;
             $exam->end_time = $endsAt;
             $exam->attempt = $exam->attempts->first() ?? null;
-            $exam->can_resume = $exam->attempt !== null
-                && $exam->attempt->status !== 'SUBMITTED'
-                && (bool) $exam->examConfiguration?->is_enable_resume;
+            $exam->can_resume = $this->canResumeAttempt($exam, $exam->attempt);
+            $exam->has_retake_grant = isset($pendingRetakeExamIdSet[(int) $exam->id]);
+            if ($exam->attempt) {
+                $exam->attempt->setAttribute('has_retake_grant', $exam->has_retake_grant);
+            }
 
             if ($viewer->hasRoleCode('STUDENT') && $exam->attempt && !$exam->examConfiguration?->show_score) {
                 $exam->attempt->makeHidden(['total_score', 'correct_answer_count']);
@@ -229,6 +247,14 @@ class ExamQueryService
         });
 
         return $courseGroup;
+    }
+
+    public function canResumeAttempt(Exam $exam, ?ExamAttempt $attempt): bool
+    {
+        return $attempt !== null
+            && in_array($attempt->status, ['IN_PROGRESS', 'SAVED'], true)
+            && (bool) $exam->examConfiguration?->is_enable_resume
+            && $this->examAttemptTimingService->remainingSeconds($attempt, $exam) > 0;
     }
 
     /**

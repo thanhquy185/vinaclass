@@ -37,6 +37,25 @@ export function useTestFormSubjectOptions({
 
     if (!contextualCourseGroup) return subjects;
 
+    const hasContextSubject = subjects.some(
+      (subject) => subject.id === contextualCourseGroup.subjectId,
+    );
+    if (!hasContextSubject && contextualCourseGroup.subject) {
+      const contextualSubject = contextualCourseGroup.subject;
+      return [
+        ...subjects,
+        {
+          ...contextualSubject,
+          courseGroups: [
+            ...(contextualSubject.courseGroups ?? []).filter(
+              (group) => group.id !== contextualCourseGroup.id,
+            ),
+            contextualCourseGroup,
+          ],
+        },
+      ];
+    }
+
     return subjects.map((subject) =>
       subject.id === contextualCourseGroup.subjectId
         ? {

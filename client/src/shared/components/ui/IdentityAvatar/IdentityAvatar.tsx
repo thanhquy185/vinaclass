@@ -53,6 +53,7 @@ export function IdentityAvatar({
       <span aria-hidden="true">{getFirstCharOfLastName(name)}</span>
       {avatarUrl && (
         <img
+          key={avatarUrl}
           src={avatarUrl}
           alt=""
           className="absolute inset-0 h-full w-full object-cover"

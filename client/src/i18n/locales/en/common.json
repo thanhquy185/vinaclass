@@ -81,6 +81,12 @@
     "or": "or",
     "googleSignup": "Sign up with Google",
     "otp": {
+      "step1": "Details",
+      "step2": "Verify",
+      "step3": "Password",
+      "stepDescription": "Enter the code sent to your email to verify your account.",
+      "passwordDescription": "Your email is verified. Create a password to finish signing up.",
+      "backToDetails": "Edit registration details",
       "send": "SEND VERIFICATION CODE",
       "sending": "SENDING CODE...",
       "sent": "A verification code was sent to {{email}}. It is valid for 5 minutes.",
@@ -101,7 +107,22 @@
     },
     "googleLogin": "Login with Google"
   },
+  "authOtp": {
+    "progressLabel": "Account verification steps",
+    "checkEmail": "Check your inbox",
+    "enterCode": "Enter the six-digit verification code. Check Spam if you cannot find the email.",
+    "codeRequired": "Enter the verification code.",
+    "codeInvalid": "The verification code must have exactly six digits.",
+    "expiresIn": "Code expires in {{seconds}} seconds",
+    "expired": "This code has expired. Please request a new one.",
+    "resend": "Resend code",
+    "resending": "Resending...",
+    "resendIn": "Resend in {{seconds}} seconds"
+  },
   "forgotPasswordPage": {
+    "step1": "Email",
+    "step2": "Verify",
+    "step3": "New password",
     "title": "Reset your password",
     "subtitle": "Enter your registered email to receive a verification code.",
     "email": "Email",
@@ -127,7 +148,7 @@
     "confirmPassword": "Confirm new password",
     "passwordPlaceholder": "Enter a new password",
     "passwordRequired": "Enter a new password.",
-    "passwordLength": "Use at least 6 characters.",
+    "passwordLength": "Use at least 8 characters.",
     "passwordComplexity": "Include an uppercase letter, a lowercase letter, and a number.",
     "confirmRequired": "Confirm your password.",
     "passwordMismatch": "The passwords do not match.",
@@ -150,6 +171,8 @@
       "accountInactive": "This account is locked or inactive.",
       "emailNotFound": "No email address was provided by Google.",
       "emailNotVerified": "Google has not verified this account's email address.",
+      "accountMismatch": "This email is linked to a different Google account. Please use the linked account.",
+      "emailNotAuthoritative": "Google cannot confirm ownership of this email. Please sign up or sign in with email and password.",
       "loginFailed": "Login failed. Please try again.",
       "connectionFailed": "Unable to connect to the authentication service.",
       "currentUserFailed": "Unable to load your user information.",
@@ -209,7 +232,6 @@
       "tests": "Tests",
       "notifications": "Notifications",
       "permissionGroups": "Permission Groups",
-      "permissionMatrix": "Permission Matrix",
       "difficultyLevel": "Difficulty Level",
       "statistics": "Statistics"
     }
@@ -221,6 +243,12 @@
       "toggleLanguage": "Switch language",
       "toggleTheme": "Light/Dark mode",
       "notifications": "Notifications"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "comingSoon": "Coming soon",
+      "unavailable": "This feature is not available yet.",
+      "description": "We are working on classroom notifications. Please check back later."
     },
     "menu": {
       "title": "Account",
@@ -458,8 +486,8 @@
       "studentNotFound": "Student account {{studentCode}} was not found.",
       "importFileRequired": "Select a file to import.",
       "importError": "Unable to import the student list.",
-      "importSuccess": "Added {{count}} students to the class.",
-      "importPartialSuccess": "Added {{added}} students; skipped {{missing}} accounts that were not found (for example: {{studentCodes}}).",
+      "importSuccess": "Added {{count}} students to the class, including {{created}} new temporary accounts.",
+      "importPartialSuccess": "Added {{added}} students; {{missing}} invalid rows were not imported. Review the file before importing again.",
       "importNoAccountsFound": "No students were added. Could not find {{count}} accounts in the file (for example: {{studentCodes}}).",
       "importNoChanges": "There are no new students to add.",
       "copySuccess": "Class code copied.",
@@ -471,9 +499,24 @@
       "content": "Content",
       "chooseFile": "Choose file",
       "noFileSelected": "No file selected",
-      "formatInstruction": "Please format users correctly.",
+      "formatInstruction": "The file needs Student ID, Full name (or Family name and Given name), and Email columns.",
       "downloadSampleFile": "Download sample file.",
-      "addToSystem": "Add to system"
+      "addToSystem": "Add to system",
+      "previewImport": "Preview list",
+      "confirmImport": "Confirm import",
+      "previewTitle": "Import preview",
+      "resultTitle": "Import result",
+      "resultSummary": "Enrolled: {{added}} (including {{created}} new temporary accounts) · Skipped: {{skipped}} · Errors: {{errors}}",
+      "previewSummary": "Temporary accounts: {{create}} · Existing accounts to enroll: {{enroll}} · Skipped: {{skipped}} · Errors: {{errors}}",
+      "temporaryAccountNotice": "Temporary accounts have random passwords. Students can use their listed email to reset the password before signing in.",
+      "fullName": "Full name",
+      "previewStatus": "Planned action",
+      "previewStatuses": {
+        "create": "Create temporary account and enroll",
+        "enroll": "Enroll",
+        "skip": "Skip",
+        "error": "Error"
+      }
     }
   },
   "coursePage": {
@@ -604,6 +647,7 @@
     "status": {
       "start": "Start test",
       "resume": "Resume test",
+      "retake": "Take retake",
       "submitted": "Submitted",
       "waitingForScore": "Awaiting score",
       "inProgress": "In progress",
@@ -653,7 +697,9 @@
       "warningTitle": "Exam rule warning",
       "kickedTitle": "Exam suspended",
       "warningMessage": "You left the exam screen. Violations: {{count}}/{{maxCount}}",
+      "monitoringWarningMessage": "The system recorded that you left the exam screen. Return to the exam to continue.",
       "limitMessage": "You reached the {{maxCount}}-violation limit. Select “View results” to submit your exam.",
+      "recordError": "We couldn't record the tab switch. Check your connection and continue the exam.",
       "understood": "I understand",
       "viewResult": "View results"
     }
@@ -1045,12 +1091,13 @@
   "authorization": {
     "permissionLoading": "Checking access permissions...",
     "permissionLoadError": "Unable to load access permissions. Please try again.",
+    "accessDeniedTitle": "Access denied",
     "routeDenied": "You do not have permission to access this feature.",
     "retry": "Retry"
   },
   "permissionGroupPage": {
     "pageTitle": "Permission group management",
-    "pageDescription": "Manage permission groups, function-level access, and assigned accounts. Permission Matrix supports centralized configuration and account-specific overrides.",
+    "pageDescription": "Create permission groups, review assigned users, and set access for each group.",
     "tableTitle": "Permission groups",
     "tableDescription": "Review group details and manage the groups assigned to accounts.",
     "searchPlaceholder": "Search by the selected criterion",
@@ -1658,6 +1705,14 @@
   },
   "profile": {
     "avatarAlt": "Avatar",
+    "avatar": {
+      "label": "Profile photo",
+      "choose": "Choose photo",
+      "removeSelection": "Remove selected photo",
+      "help": "JPG, PNG, or WebP · up to 5 MB",
+      "invalidType": "Profile photos must be JPG, PNG, or WebP images.",
+      "tooLarge": "Profile photos cannot exceed 5 MB."
+    },
     "edit": "Edit profile",
     "save": "Save changes",
     "saving": "Saving...",
@@ -1696,7 +1751,15 @@
       "update": "Update password",
       "updating": "Updating...",
       "updateSuccess": "Password changed successfully. Please sign in again.",
-      "resetByEmail": "Forgot your current password? Verify your email to reset it.",
+      "resetByEmail": "Verify email to reset password",
+      "forgotHint": "Forgot your current password? Verify your email here.",
+      "resetTitle": "Reset password by email",
+      "resetDescription": "Verify your account email, then create a new password without leaving your profile.",
+      "accountEmail": "Account email",
+      "invalidAccountEmail": "This account has no valid email address. Add one in User Management before using this option.",
+      "backToChange": "← Back to change password",
+      "resetSuccess": "Password reset successfully.",
+      "sessionKept": "You remain signed in on this device. Other sessions have been signed out.",
       "cancel": "Cancel"
     },
     "validation": {
@@ -2040,7 +2103,7 @@
       "allowBack": "Allow returning to the previous question",
       "showScore": "Show score",
       "showDetail": "Show detailed results",
-      "enableResume": "Allow retake"
+      "enableResume": "Allow resuming unfinished attempts"
     },
     "labels": {
       "maxSwitches": "Maximum switches",
@@ -2160,6 +2223,7 @@
         "all": "All statuses",
         "submitted": "Submitted",
         "inProgress": "In progress",
+        "cancelled": "Cancelled",
         "notJoined": "Not joined"
       }
     },
@@ -2178,7 +2242,11 @@
       "backToExams": "Back to exam management",
       "exportScores": "Export score table",
       "exportError": "Unable to export the score table.",
-      "result": "Result"
+      "result": "Result",
+      "attemptHistory": "Attempt history",
+      "allowRetake": "Allow retake",
+      "retakeGrantSuccess": "One additional attempt was granted.",
+      "retakeGrantError": "Unable to grant a retake. Please try again."
     },
     "viewModes": {
       "label": "Result view mode",
@@ -2194,13 +2262,37 @@
     },
     "status": {
       "inProgress": "In progress...",
-      "notJoined": "Not joined yet"
+      "notJoined": "Not joined yet",
+      "retakeGranted": "Retake granted"
+    },
+    "history": {
+      "title": "Attempt history",
+      "attempt": "Attempt {{number}}",
+      "latest": "Latest",
+      "score": "Score: {{score}}/10",
+      "violations": "Violation log",
+      "violationCount": "{{count}} occurrences",
+      "noEvents": "No detailed violation log is available for this attempt.",
+      "outsideDuration": "Time outside the exam: {{duration}}",
+      "status": {
+        "submitted": "Submitted",
+        "in_progress": "In progress",
+        "saved": "Saved",
+        "cancelled": "Cancelled"
+      },
+      "event": {
+        "tab_blur": "Left the exam screen",
+        "focus": "Returned to the exam screen",
+        "tab_switch": "Switched tab (legacy event)",
+        "fullscreen_exit": "Exited fullscreen mode"
+      }
     },
     "columns": {
       "studentId": "Student ID",
       "fullName": "Full name",
       "percent": "Percent",
       "score": "Score",
+      "previousScore": "last submitted attempt",
       "startTime": "Start time",
       "switchCount": "Tab switches",
       "stt": "No.",
@@ -2215,6 +2307,8 @@
     "description": "Files and resources shared with this class.",
     "add": "Add material",
     "edit": "Edit material",
+    "createdSuccessfully": "Material created successfully.",
+    "updatedSuccessfully": "Material updated successfully.",
     "empty": "There are no materials in this class yet.",
     "loadError": "Unable to load class materials.",
     "download": "Download",
@@ -2234,7 +2328,21 @@
       "description": "Description",
       "file": "Attachment",
       "currentFile": "Current file: {{fileName}}",
-      "chooseFile": "Choose file"
+      "chooseFile": "Choose file",
+      "kicker": "Class resources",
+      "classShared": "Shared with class",
+      "createDescription": "Add a resource for class members to view and download.",
+      "editDescription": "Update the details or replace the shared material file.",
+      "cloudStorageHint": "Files are stored securely and can only be downloaded by authorized class members.",
+      "titlePlaceholder": "For example: Course guide, week 1 reading...",
+      "descriptionPlaceholder": "Add a note or instructions for this material (optional)",
+      "currentFileLabel": "Currently shared:",
+      "dropPrompt": "Drop a file here or choose it from your device",
+      "dropHint": "PDF, Office, CSV, TXT, ZIP, or image · up to 25 MB",
+      "readyToUpload": "Ready to upload",
+      "removeFile": "Remove selected file",
+      "saveChanges": "Save changes",
+      "createAction": "Create material"
     }
   },
   "courseElement": {
@@ -2255,15 +2363,16 @@
       "description": "Browse class tests and open their gradebooks.",
       "viewResults": "View grades",
       "empty": "There are no tests to grade in this class yet.",
-      "eyebrow": "Class overview",
-      "tests": "Assigned tests",
-      "students": "Students in class",
-      "closedTests": "Closed tests",
       "noStudentsTitle": "No students in this class yet",
       "noStudentsDescription": "Share the class code so students can join and take assigned tests.",
       "assignedTests": "Tests and results",
       "assignedTestsHint": "Open a test to review class scores and progress.",
-      "testCount": "{{count}} tests"
+      "testCount": "{{count}} tests",
+      "studentTitle": "My grades",
+      "studentDescription": "Track your test scores and status in this class.",
+      "studentTests": "My tests",
+      "studentTestsHint": "Only your own attempts and scores are shown.",
+      "studentEmpty": "You do not have any tests in this class yet."
     },
     "common": {
       "minuteUnit": "minutes"
@@ -2288,6 +2397,7 @@
         "start": "Start",
         "expired": "Expired",
         "resume": "Resume",
+        "retake": "Take retake",
         "notStarted": "Not started",
         "inProgress": "In progress",
         "submitted": "Submitted · awaiting score",

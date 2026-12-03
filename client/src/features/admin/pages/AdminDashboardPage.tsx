@@ -18,7 +18,7 @@ export const AdminDashboardPage = () => {
   }
 
   if (roleCode === "TEACHER") {
-    return <Navigate to="/course-group" replace />;
+    return <Navigate to="/courses" replace />;
   }
 
   if (roleCode !== "ADMIN") {

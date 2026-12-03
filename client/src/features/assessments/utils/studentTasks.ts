@@ -37,7 +37,11 @@ function latestAttemptsByExam(
       ? new Date(current.createdAt ?? current.submissionTime ?? 0).getTime()
       : -Infinity;
 
-    if (!current || attemptTime >= currentTime) {
+    if (
+      !current ||
+      attemptTime > currentTime ||
+      (attemptTime === currentTime && attempt.id > current.id)
+    ) {
       latest.set(attempt.examId, attempt);
     }
   });

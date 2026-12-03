@@ -30,7 +30,7 @@ export default function ExamSecuritySettings({
             isLimitSwitchTab: false,
             allowCopy: true,
             allowPrint: true,
-          },
+          }
     );
   };
 
@@ -38,7 +38,7 @@ export default function ExamSecuritySettings({
     onChange(
       enabled
         ? { limitQuestionsPerPage: 1, allowBackLastQuestion: 0 }
-        : { limitQuestionsPerPage: -1, allowBackLastQuestion: 1 },
+        : { limitQuestionsPerPage: -1, allowBackLastQuestion: 1 }
     );
   };
 
@@ -70,19 +70,26 @@ export default function ExamSecuritySettings({
               label={t("testConfigSidebar.toggles.limitSwitchTab")}
               checked={!!data.isLimitSwitchTab}
               disabled={disabled}
-              onChange={(checked) => onChange({ isLimitSwitchTab: checked })}
+              onChange={(checked) =>
+                onChange({
+                  isLimitSwitchTab: checked,
+                  tabSwitchLimit: Math.max(1, data.tabSwitchLimit ?? 3),
+                })
+              }
             />
             {data.isLimitSwitchTab && (
               <label className="flex flex-col gap-1 text-sm">
                 <span>{t("testConfigSidebar.labels.maxSwitches")}</span>
                 <InputNumber
-                  min={0}
+                  min={1}
                   precision={0}
                   className="w-full"
                   value={data.tabSwitchLimit ?? 3}
                   placeholder={t("testConfigSidebar.placeholders.maxSwitches")}
                   disabled={disabled}
-                  onChange={(value) => onChange({ tabSwitchLimit: value ?? 0 })}
+                  onChange={(value) =>
+                    onChange({ tabSwitchLimit: Math.max(1, value ?? 1) })
+                  }
                 />
               </label>
             )}
@@ -91,11 +98,11 @@ export default function ExamSecuritySettings({
 
         <ExamConfigurationSwitch
           label={t("testConfigSidebar.toggles.limitQuestionsPerPage")}
-          checked={data?.limitQuestionsPerPage !== -1}
+          checked={(data?.limitQuestionsPerPage ?? -1) !== -1}
           disabled={disabled}
           onChange={handleQuestionLimitChange}
         />
-        {data?.limitQuestionsPerPage !== -1 && (
+        {(data?.limitQuestionsPerPage ?? -1) !== -1 && (
           <div className="border-primary-main/20 flex flex-col gap-2 border-l-2 pl-4">
             <label className="flex flex-col gap-1 text-sm">
               <span>{t("testConfigSidebar.labels.questionsPerPage")}</span>

@@ -1,5 +1,6 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { History } from "lucide-react";
 import { Button, Icon } from "@/shared/components/ui";
 import DataTable from "@/shared/components/DataTable";
 import type {
@@ -8,9 +9,11 @@ import type {
   ResultSortOrder,
   ResultTableRow,
   ResultViewMode,
+  StudentResultRow,
 } from "@/features/assessments/utils/buildResultTableData";
 import { buildResultTableColumns } from "@/features/assessments/components/result-table/resultTableColumns";
 import ResultTableControls from "@/features/assessments/components/result-table/ResultTableControls";
+import StudentAttemptHistoryModal from "@/features/assessments/components/result-table/StudentAttemptHistoryModal";
 
 interface ClassScoreResultsProps {
   viewMode: ResultViewMode;
@@ -37,6 +40,9 @@ interface ClassScoreResultsProps {
   onResetFilters: () => void;
   onExportScores: () => void;
   onViewResult: (examAttemptId: number) => void;
+  canGrantRetake: boolean;
+  isGrantingRetake: boolean;
+  onGrantRetake: (studentId: number) => void;
 }
 
 export default function ClassScoreResults({
@@ -59,8 +65,14 @@ export default function ClassScoreResults({
   onResetFilters,
   onExportScores,
   onViewResult,
+  canGrantRetake,
+  isGrantingRetake,
+  onGrantRetake,
 }: ClassScoreResultsProps) {
   const { t } = useTranslation();
+  const [historyStudent, setHistoryStudent] = useState<StudentResultRow | null>(
+    null
+  );
 
   const columns = useMemo(
     () =>
@@ -69,6 +81,7 @@ export default function ClassScoreResults({
         fullName: t("resultPage.columns.fullName"),
         percent: t("resultPage.columns.percent"),
         score: t("resultPage.columns.score"),
+        previousScore: t("resultPage.columns.previousScore"),
         startTime: t("resultPage.columns.startTime"),
         switchCount: t("resultPage.columns.switchCount"),
         avatarAlt: t("resultPage.avatarAlt"),
@@ -122,26 +135,97 @@ export default function ClassScoreResults({
             if (item.rowType !== "student" || item.isAverage) return null;
 
             const attemptStatus = item.examAttempt?.status;
+            const historyAction = item.attemptHistory?.length ? (
+              <Button
+                variant="outline"
+                color="primary"
+                size="small"
+                onClick={() => setHistoryStudent(item as StudentResultRow)}
+              >
+                <History size={15} className="mr-1" aria-hidden="true" />
+                {t("resultPage.actions.attemptHistory")}
+              </Button>
+            ) : null;
+            const submittedAttemptId = item.latestSubmittedAttempt?.id;
+            const resultAction = submittedAttemptId ? (
+              <Button
+                variant="contained"
+                color="success"
+                size="small"
+                onClick={() => onViewResult(submittedAttemptId)}
+              >
+                <Icon name="eye" size={16} className="mr-1" />
+                {t("resultPage.actions.result")}
+              </Button>
+            ) : null;
 
             if (attemptStatus === "SUBMITTED") {
               return (
-                <Button
-                  variant="contained"
-                  color="success"
-                  size="small"
-                  onClick={() => onViewResult(item.examAttempt?.id || 0)}
-                >
-                  <Icon name="eye" size={16} className="mr-1" />
-                  {t("resultPage.actions.result")}
-                </Button>
+                <div className="flex items-center justify-end gap-2">
+                  {historyAction}
+                  {resultAction}
+                  {item.examAttempt?.hasPendingRetake ? (
+                    <span className="text-caption font-medium text-primary-main">
+                      {t("resultPage.status.retakeGranted")}
+                    </span>
+                  ) : (
+                    canGrantRetake && (
+                      <Button
+                        variant="outline"
+                        color="primary"
+                        size="small"
+                        disabled={isGrantingRetake}
+                        onClick={() => onGrantRetake(item.id as number)}
+                      >
+                        {t("resultPage.actions.allowRetake")}
+                      </Button>
+                    )
+                  )}
+                </div>
               );
             }
 
-            if (attemptStatus === "IN_PROGRESS") {
+            if (attemptStatus === "IN_PROGRESS" || attemptStatus === "SAVED") {
               return (
-                <span className="text-caption rounded bg-warning-background px-2 py-1 font-medium text-warning-main">
-                  {t("resultPage.status.inProgress")}
-                </span>
+                <div className="flex items-center justify-end gap-2">
+                  {historyAction}
+                  {resultAction}
+                  <span className="text-caption rounded bg-warning-background px-2 py-1 font-medium text-warning-main">
+                    {t("resultPage.status.inProgress")}
+                  </span>
+                </div>
+              );
+            }
+
+            if (attemptStatus === "CANCELLED") {
+              if (item.examAttempt?.hasPendingRetake) {
+                return (
+                  <div className="flex items-center justify-end gap-2">
+                    {historyAction}
+                    {resultAction}
+                    <span className="text-caption font-medium text-primary-main">
+                      {t("resultPage.status.retakeGranted")}
+                    </span>
+                  </div>
+                );
+              }
+
+              return (
+                <div className="flex items-center justify-end gap-2">
+                  {historyAction}
+                  {resultAction}
+                  {canGrantRetake && (
+                    <Button
+                      variant="outline"
+                      color="primary"
+                      size="small"
+                      disabled={isGrantingRetake}
+                      onClick={() => onGrantRetake(item.id as number)}
+                    >
+                      {t("resultPage.actions.allowRetake")}
+                    </Button>
+                  )}
+                </div>
               );
             }
 
@@ -154,6 +238,10 @@ export default function ClassScoreResults({
           pagination={pagination}
         />
       </div>
+      <StudentAttemptHistoryModal
+        student={historyStudent}
+        onClose={() => setHistoryStudent(null)}
+      />
     </div>
   );
 }

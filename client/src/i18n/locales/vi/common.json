@@ -81,6 +81,12 @@
     "or": "hoặc",
     "googleSignup": "Đăng ký bằng Google",
     "otp": {
+      "step1": "Thông tin",
+      "step2": "Xác minh",
+      "step3": "Mật khẩu",
+      "stepDescription": "Nhập mã đã gửi đến email để xác minh tài khoản của bạn.",
+      "passwordDescription": "Email đã xác minh. Tạo mật khẩu để hoàn tất đăng ký.",
+      "backToDetails": "Chỉnh sửa thông tin đăng ký",
       "send": "GỬI MÃ XÁC MINH",
       "sending": "ĐANG GỬI MÃ...",
       "sent": "Mã xác minh đã gửi đến {{email}}. Mã có hiệu lực trong 5 phút.",
@@ -101,7 +107,22 @@
     },
     "googleLogin": "Đăng nhập với Google"
   },
+  "authOtp": {
+    "progressLabel": "Các bước xác minh tài khoản",
+    "checkEmail": "Kiểm tra hộp thư của bạn",
+    "enterCode": "Nhập mã xác minh gồm 6 chữ số. Kiểm tra cả thư mục Spam nếu chưa thấy email.",
+    "codeRequired": "Vui lòng nhập mã xác minh.",
+    "codeInvalid": "Mã xác minh phải gồm đúng 6 chữ số.",
+    "expiresIn": "Mã còn hiệu lực {{seconds}} giây",
+    "expired": "Mã đã hết hạn. Vui lòng gửi lại mã mới.",
+    "resend": "Gửi lại mã",
+    "resending": "Đang gửi lại...",
+    "resendIn": "Gửi lại sau {{seconds}} giây"
+  },
   "forgotPasswordPage": {
+    "step1": "Email",
+    "step2": "Xác minh",
+    "step3": "Mật khẩu mới",
     "title": "Khôi phục mật khẩu",
     "subtitle": "Nhập email đã đăng ký để nhận mã xác minh.",
     "email": "Email",
@@ -127,7 +148,7 @@
     "confirmPassword": "Xác nhận mật khẩu mới",
     "passwordPlaceholder": "Nhập mật khẩu mới",
     "passwordRequired": "Vui lòng nhập mật khẩu mới.",
-    "passwordLength": "Mật khẩu cần có ít nhất 6 ký tự.",
+    "passwordLength": "Mật khẩu cần có ít nhất 8 ký tự.",
     "passwordComplexity": "Mật khẩu cần có chữ hoa, chữ thường và chữ số.",
     "confirmRequired": "Vui lòng xác nhận mật khẩu.",
     "passwordMismatch": "Mật khẩu xác nhận không khớp.",
@@ -150,6 +171,8 @@
       "accountInactive": "Tài khoản đã bị khóa hoặc ngừng hoạt động.",
       "emailNotFound": "Không tìm thấy email từ Google.",
       "emailNotVerified": "Google chưa xác minh email của tài khoản này.",
+      "accountMismatch": "Email này đã liên kết với một tài khoản Google khác. Vui lòng dùng đúng tài khoản đã liên kết.",
+      "emailNotAuthoritative": "Không thể xác nhận quyền sở hữu email này qua Google. Vui lòng đăng ký hoặc đăng nhập bằng email và mật khẩu.",
       "loginFailed": "Đăng nhập thất bại. Vui lòng thử lại.",
       "connectionFailed": "Không thể kết nối với hệ thống đăng nhập.",
       "currentUserFailed": "Không thể tải thông tin người dùng.",
@@ -209,7 +232,6 @@
       "tests": "Đề kiểm tra",
       "notifications": "Thông báo",
       "permissionGroups": "Nhóm quyền",
-      "permissionMatrix": "Ma trận quyền",
       "difficultyLevel": "Độ khó",
       "statistics": "Thống kê"
     }
@@ -221,6 +243,12 @@
       "toggleLanguage": "Chuyển đổi ngôn ngữ",
       "toggleTheme": "Chế độ sáng/tối",
       "notifications": "Thông báo"
+    },
+    "notifications": {
+      "title": "Thông báo",
+      "comingSoon": "Sắp ra mắt",
+      "unavailable": "Tính năng này chưa phát triển.",
+      "description": "Chúng tôi đang hoàn thiện thông báo dành cho lớp học. Vui lòng quay lại sau nhé."
     },
     "menu": {
       "title": "Tài khoản",
@@ -458,8 +486,8 @@
       "studentNotFound": "Không tìm thấy tài khoản sinh viên {{studentCode}}.",
       "importFileRequired": "Vui lòng chọn tệp cần nhập.",
       "importError": "Không thể nhập danh sách sinh viên.",
-      "importSuccess": "Đã thêm {{count}} sinh viên vào lớp.",
-      "importPartialSuccess": "Đã thêm {{added}} sinh viên; bỏ qua {{missing}} tài khoản không tìm thấy (ví dụ: {{studentCodes}}).",
+      "importSuccess": "Đã thêm {{count}} sinh viên vào lớp, gồm {{created}} tài khoản tạm mới.",
+      "importPartialSuccess": "Đã thêm {{added}} sinh viên; {{missing}} dòng lỗi không được nhập. Xem lại tệp trước khi nhập tiếp.",
       "importNoAccountsFound": "Không có sinh viên nào được thêm. Không tìm thấy {{count}} tài khoản trong file (ví dụ: {{studentCodes}}).",
       "importNoChanges": "Không có sinh viên mới cần thêm.",
       "copySuccess": "Đã sao chép mã lớp.",
@@ -471,9 +499,24 @@
       "content": "Nội dung",
       "chooseFile": "Chọn tệp",
       "noFileSelected": "Không có tệp được chọn",
-      "formatInstruction": "Vui lòng soạn người dùng theo đúng định dạng.",
+      "formatInstruction": "Tệp cần có cột Mã sinh viên/MSSV, Họ và tên (hoặc Họ lót và Tên) và Email.",
       "downloadSampleFile": "Tải về file mẫu.",
-      "addToSystem": "Thêm vào hệ thống"
+      "addToSystem": "Thêm vào hệ thống",
+      "previewImport": "Xem trước danh sách",
+      "confirmImport": "Xác nhận nhập",
+      "previewTitle": "Xem trước kết quả nhập",
+      "resultTitle": "Kết quả nhập danh sách",
+      "resultSummary": "Đã ghi danh: {{added}} (tạo mới {{created}} tài khoản tạm) · Bỏ qua: {{skipped}} · Lỗi: {{errors}}",
+      "previewSummary": "Tạo tài khoản tạm: {{create}} · Ghi danh tài khoản có sẵn: {{enroll}} · Bỏ qua: {{skipped}} · Lỗi: {{errors}}",
+      "temporaryAccountNotice": "Tài khoản tạm có mật khẩu ngẫu nhiên; sinh viên dùng email trong danh sách để đặt lại mật khẩu trước khi đăng nhập.",
+      "fullName": "Họ và tên",
+      "previewStatus": "Dự kiến",
+      "previewStatuses": {
+        "create": "Tạo tài khoản tạm và ghi danh",
+        "enroll": "Ghi danh",
+        "skip": "Bỏ qua",
+        "error": "Lỗi"
+      }
     }
   },
   "coursePage": {
@@ -604,6 +647,7 @@
     "status": {
       "start": "Bắt đầu làm",
       "resume": "Tiếp tục làm",
+      "retake": "Làm lượt thi lại",
       "submitted": "Đã nộp",
       "waitingForScore": "Đang chờ điểm",
       "inProgress": "Đang làm",
@@ -653,7 +697,9 @@
       "warningTitle": "Cảnh báo vi phạm!",
       "kickedTitle": "Đình chỉ thi!",
       "warningMessage": "Bạn vừa rời khỏi màn hình thi. Số lần vi phạm: {{count}}/{{maxCount}}",
+      "monitoringWarningMessage": "Hệ thống đã ghi nhận lần rời màn hình thi. Vui lòng quay lại bài thi để tiếp tục.",
       "limitMessage": "Bạn đã đạt giới hạn {{maxCount}} lần vi phạm. Nhấn “Xem kết quả” để nộp bài.",
+      "recordError": "Không thể ghi nhận lần chuyển tab. Vui lòng kiểm tra kết nối và tiếp tục làm bài.",
       "understood": "Tôi đã hiểu",
       "viewResult": "Xem kết quả"
     }
@@ -1045,12 +1091,13 @@
   "authorization": {
     "permissionLoading": "Đang kiểm tra quyền truy cập...",
     "permissionLoadError": "Không thể tải quyền truy cập. Vui lòng thử lại.",
+    "accessDeniedTitle": "Không có quyền truy cập",
     "routeDenied": "Bạn không có quyền truy cập chức năng này.",
     "retry": "Thử lại"
   },
   "permissionGroupPage": {
     "pageTitle": "Quản lý nhóm quyền",
-    "pageDescription": "Quản lý nhóm quyền, quyền theo chức năng và tài khoản đang sử dụng. Ma trận quyền hỗ trợ cấu hình tập trung và quyền ngoại lệ theo tài khoản.",
+    "pageDescription": "Tạo nhóm quyền, xem người dùng được gán và thiết lập quyền cho từng nhóm.",
     "tableTitle": "Danh sách nhóm quyền",
     "tableDescription": "Xem thông tin và quản lý các nhóm quyền được gán cho tài khoản.",
     "searchPlaceholder": "Tìm theo tiêu chí đã chọn",
@@ -1658,6 +1705,14 @@
   },
   "profile": {
     "avatarAlt": "Ảnh đại diện",
+    "avatar": {
+      "label": "Ảnh đại diện",
+      "choose": "Chọn ảnh",
+      "removeSelection": "Bỏ ảnh đã chọn",
+      "help": "JPG, PNG hoặc WebP · tối đa 5 MB",
+      "invalidType": "Ảnh đại diện chỉ hỗ trợ định dạng JPG, PNG hoặc WebP.",
+      "tooLarge": "Ảnh đại diện không được vượt quá 5 MB."
+    },
     "edit": "Chỉnh sửa hồ sơ",
     "save": "Lưu thay đổi",
     "saving": "Đang lưu...",
@@ -1696,7 +1751,15 @@
       "update": "Cập nhật mật khẩu",
       "updating": "Đang cập nhật...",
       "updateSuccess": "Đổi mật khẩu thành công. Vui lòng đăng nhập lại.",
-      "resetByEmail": "Không nhớ mật khẩu hiện tại? Xác minh email để đặt lại.",
+      "resetByEmail": "Xác minh email để đặt lại mật khẩu",
+      "forgotHint": "Không nhớ mật khẩu hiện tại? Bạn có thể xác minh email ngay tại đây.",
+      "resetTitle": "Đặt lại mật khẩu bằng email",
+      "resetDescription": "Xác minh email của tài khoản, sau đó tạo mật khẩu mới mà không rời trang Hồ sơ.",
+      "accountEmail": "Email tài khoản",
+      "invalidAccountEmail": "Tài khoản này chưa có email hợp lệ. Cần bổ sung email trong mục Quản lý người dùng trước khi dùng cách này.",
+      "backToChange": "← Quay lại đổi mật khẩu",
+      "resetSuccess": "Đã đặt lại mật khẩu thành công.",
+      "sessionKept": "Bạn vẫn đang đăng nhập trên thiết bị này. Các phiên khác đã được đăng xuất.",
       "cancel": "Hủy bỏ"
     },
     "validation": {
@@ -2040,7 +2103,7 @@
       "allowBack": "Cho phép quay lại câu trước",
       "showScore": "Hiển thị điểm số",
       "showDetail": "Xem chi tiết kết quả",
-      "enableResume": "Cho phép làm lại"
+      "enableResume": "Cho phép tiếp tục bài chưa nộp"
     },
     "labels": {
       "maxSwitches": "Số lần tối đa",
@@ -2160,6 +2223,7 @@
         "all": "Tất cả trạng thái",
         "submitted": "Đã nộp bài",
         "inProgress": "Đang làm bài",
+        "cancelled": "Đã hủy",
         "notJoined": "Chưa tham gia"
       }
     },
@@ -2178,7 +2242,11 @@
       "backToExams": "Quay lại quản lý đề thi",
       "exportScores": "Xuất bảng điểm",
       "exportError": "Không thể xuất bảng điểm.",
-      "result": "Kết quả"
+      "result": "Kết quả",
+      "attemptHistory": "Lịch sử lượt thi",
+      "allowRetake": "Cho phép thi lại",
+      "retakeGrantSuccess": "Đã cấp thêm một lượt thi cho sinh viên.",
+      "retakeGrantError": "Không thể cấp lượt thi lại. Vui lòng thử lại."
     },
     "viewModes": {
       "label": "Chế độ xem kết quả",
@@ -2194,13 +2262,37 @@
     },
     "status": {
       "inProgress": "Đang làm...",
-      "notJoined": "Chưa tham gia"
+      "notJoined": "Chưa tham gia",
+      "retakeGranted": "Đã cấp lượt thi lại"
+    },
+    "history": {
+      "title": "Lịch sử lượt thi",
+      "attempt": "Lượt thi {{number}}",
+      "latest": "Mới nhất",
+      "score": "Điểm: {{score}}/10",
+      "violations": "Nhật ký vi phạm",
+      "violationCount": "{{count}} lần",
+      "noEvents": "Chưa có nhật ký vi phạm chi tiết cho lượt thi này.",
+      "outsideDuration": "Thời gian ngoài màn thi: {{duration}}",
+      "status": {
+        "submitted": "Đã nộp",
+        "in_progress": "Đang làm",
+        "saved": "Đã lưu",
+        "cancelled": "Đã hủy"
+      },
+      "event": {
+        "tab_blur": "Rời màn hình thi",
+        "focus": "Quay lại màn hình thi",
+        "tab_switch": "Chuyển tab (bản ghi cũ)",
+        "fullscreen_exit": "Thoát chế độ toàn màn hình"
+      }
     },
     "columns": {
       "studentId": "MSSV",
       "fullName": "Họ tên",
       "percent": "Phần trăm",
       "score": "Điểm",
+      "previousScore": "lượt đã nộp",
       "startTime": "Thời gian vào",
       "switchCount": "Số lần thoát",
       "stt": "STT",
@@ -2215,6 +2307,8 @@
     "description": "Tài liệu và tệp được chia sẻ với thành viên lớp học.",
     "add": "Thêm tài liệu",
     "edit": "Chỉnh sửa tài liệu",
+    "createdSuccessfully": "Tạo tài liệu thành công.",
+    "updatedSuccessfully": "Cập nhật tài liệu thành công.",
     "empty": "Lớp học chưa có tài liệu nào.",
     "loadError": "Không thể tải tài liệu lớp học.",
     "download": "Tải xuống",
@@ -2234,7 +2328,21 @@
       "description": "Mô tả",
       "file": "Tệp đính kèm",
       "currentFile": "Tệp hiện tại: {{fileName}}",
-      "chooseFile": "Chọn tệp"
+      "chooseFile": "Chọn tệp",
+      "kicker": "Tài nguyên lớp học",
+      "classShared": "Chia sẻ với lớp",
+      "createDescription": "Thêm tài liệu để các thành viên trong lớp có thể xem và tải xuống.",
+      "editDescription": "Cập nhật thông tin hoặc thay tệp tài liệu đang chia sẻ.",
+      "cloudStorageHint": "Tệp được lưu trữ an toàn và chỉ thành viên có quyền trong lớp mới tải xuống được.",
+      "titlePlaceholder": "Ví dụ: Giáo trình, bài đọc tuần 1...",
+      "descriptionPlaceholder": "Thêm ghi chú hoặc hướng dẫn cho tài liệu (không bắt buộc)",
+      "currentFileLabel": "Đang chia sẻ:",
+      "dropPrompt": "Kéo tệp vào đây hoặc chọn từ thiết bị",
+      "dropHint": "PDF, Office, CSV, TXT, ZIP hoặc hình ảnh · tối đa 25 MB",
+      "readyToUpload": "Sẵn sàng tải lên",
+      "removeFile": "Bỏ tệp đã chọn",
+      "saveChanges": "Lưu thay đổi",
+      "createAction": "Tạo tài liệu"
     }
   },
   "courseElement": {
@@ -2255,15 +2363,16 @@
       "description": "Xem danh sách bài kiểm tra và mở bảng điểm của lớp.",
       "viewResults": "Xem điểm",
       "empty": "Lớp học chưa có bài kiểm tra để xem điểm.",
-      "eyebrow": "Tổng quan lớp học",
-      "tests": "Bài kiểm tra được giao",
-      "students": "Sinh viên trong lớp",
-      "closedTests": "Bài kiểm tra đã đóng",
       "noStudentsTitle": "Lớp chưa có sinh viên",
       "noStudentsDescription": "Chia sẻ mã lớp để sinh viên tham gia và làm các bài kiểm tra được giao.",
       "assignedTests": "Bài kiểm tra và kết quả",
       "assignedTestsHint": "Mở từng bài kiểm tra để xem điểm và tiến độ của cả lớp.",
-      "testCount": "{{count}} bài"
+      "testCount": "{{count}} bài",
+      "studentTitle": "Điểm của tôi",
+      "studentDescription": "Theo dõi điểm và trạng thái bài kiểm tra của bạn trong lớp.",
+      "studentTests": "Bài kiểm tra của tôi",
+      "studentTestsHint": "Điểm và trạng thái chỉ hiển thị bài làm của bạn.",
+      "studentEmpty": "Bạn chưa có bài kiểm tra nào trong lớp này."
     },
     "common": {
       "minuteUnit": "phút"
@@ -2288,6 +2397,7 @@
         "start": "Bắt đầu làm",
         "expired": "Quá hạn",
         "resume": "Tiếp tục làm",
+        "retake": "Làm lượt thi lại",
         "notStarted": "Chưa làm",
         "inProgress": "Đang làm",
         "submitted": "Đã nộp · Chờ điểm",

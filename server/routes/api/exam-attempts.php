@@ -11,6 +11,7 @@ Route::put('/exam-attempts/{examAttempt}', [ExamAttemptController::class, 'updat
 Route::delete('/exam-attempts/{examAttempt}', [ExamAttemptController::class, 'destroy'])->middleware('permission:delete_de_thi');
 
 Route::post('/exam-attempts/start-test', [ExamAttemptController::class, 'startTest']);
+Route::post('/exam-attempts/retake-grants', [ExamAttemptController::class, 'grantRetake']);
 Route::put(
     '/exam-attempts/update-student-test/{examAttempt}',
     [ExamAttemptController::class, 'updateStudentTest']

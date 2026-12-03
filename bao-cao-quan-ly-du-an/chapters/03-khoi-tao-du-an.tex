@@ -1,0 +1,135 @@
+\chapter{Tài liệu khởi tạo dự án}
+\label{chap:khoi-tao}
+
+\section{Bản điều lệ dự án}
+Nội dung dưới đây là bản điều lệ khởi tạo cho dự án \project{} trong phạm vi học phần. Các mục về ngày tháng, ngân sách và tiêu chí định lượng được để mở nếu nhóm chưa có số liệu đã thống nhất; không sử dụng số liệu trong tài liệu dự án tham khảo làm số liệu của VinaClass.
+
+\begin{ReportLongTable}{Bản điều lệ dự án VinaClass}{tab:project-charter}{|L{16.2cm}|}
+\hline
+\textbf{MỤC ĐÍCH DỰ ÁN}\newline
+Xây dựng hệ thống web hỗ trợ quản lý lớp học phần và tổ chức thi trắc nghiệm trực tuyến. Dự án hướng đến việc tập trung các hoạt động quản trị đào tạo, quản lý lớp, chuẩn bị học liệu và đề thi, làm bài, chấm điểm và tra cứu kết quả trong một hệ thống có phân quyền theo vai trò.\\
+\hline
+\textbf{MÔ TẢ DỰ ÁN Ở CẤP CAO}\newline
+\project{} gồm giao diện web, API phía máy chủ và cơ sở dữ liệu. Hệ thống phục vụ ba nhóm người dùng chính: quản trị viên, giảng viên và sinh viên. Quản trị viên quản lý tài khoản, quyền và danh mục đào tạo; giảng viên quản lý lớp, học liệu, câu hỏi, đề thi và kết quả; sinh viên tham gia lớp, làm bài và xem kết quả theo quyền được cấp. Phiên bản trong báo cáo tập trung vào ứng dụng web hiện có.\\
+\hline
+\textbf{PHẠM VI DỰ ÁN}\newline
+\textbf{Bao gồm:} xác thực và hồ sơ người dùng; quản lý tài khoản, nhóm quyền và ma trận RBAC; danh mục đào tạo và phân công giảng viên; lớp học phần, roster, mã mời, học liệu và thông báo; ngân hàng câu hỏi, độ khó, soạn và cấu hình đề; lượt thi trực tuyến, lưu bài, thời gian, ghi nhận sự kiện đổi tab, chấm điểm, sổ điểm, báo cáo và thống kê.\\
+\hline
+\textbf{PHẠM VI DỰ ÁN (tiếp)}\newline
+\textbf{Không bao gồm trong phiên bản báo cáo:} ứng dụng di động riêng; tích hợp đồng bộ với một hệ thống quản lý đào tạo bên ngoài; giám sát thi bằng thiết bị chuyên dụng; cam kết ngăn chặn mọi hình thức gian lận ngoài các sự kiện mà ứng dụng web có thể ghi nhận. Việc dùng email OTP và Google OAuth phụ thuộc cấu hình dịch vụ tương ứng.\\
+\hline
+\textbf{KẾT QUẢ ĐẦU RA CHÍNH}\newline
+\textbullet\ Mã nguồn giao diện web, API và cấu hình cơ sở dữ liệu của \project{}.\newline
+\textbullet\ Các tài liệu nghiệp vụ, yêu cầu, use case, sơ đồ và hướng dẫn sử dụng theo vai trò.\newline
+\textbullet\ Hồ sơ quản lý dự án gồm phạm vi, PBS/TBS/WBS, OPPM, PERT, Gantt, kế hoạch chi phí và quản lý rủi ro.\newline
+\textbullet\ Kết quả kiểm thử các luồng chính và bản trình diễn sản phẩm.\\
+\hline
+\textbf{MỤC TIÊU DỰ ÁN VÀ TIÊU CHÍ THÀNH CÔNG}\newline
+\textbullet\ Hoàn thiện các chức năng nằm trong phạm vi đã thống nhất và trình diễn được các luồng chính của quản trị viên, giảng viên, sinh viên.\newline
+\textbullet\ Dữ liệu được lưu và truy vấn nhất quán; người dùng chỉ truy cập chức năng phù hợp với quyền của mình.\newline
+\textbullet\ Luồng lớp học, tạo đề, làm bài, nộp bài và tra cứu kết quả được kiểm thử; lỗi nghiêm trọng được xử lý hoặc ghi rõ trong hồ sơ bàn giao.\newline
+\textbullet\ Báo cáo và tài liệu quản lý dự án hoàn thành theo yêu cầu học phần. Thời hạn cụ thể: \candien{}.\\
+\hline
+\textbf{YÊU CẦU Ở CẤP CAO}\newline
+\textbf{Yêu cầu chức năng:} hỗ trợ các nghiệp vụ xác thực và tài khoản; quản trị người dùng, quyền và đào tạo; quản lý lớp, roster và học liệu; quản lý câu hỏi, đề thi; tổ chức thi trực tuyến; quản lý kết quả và thống kê.\\
+\hline
+\textbf{YÊU CẦU Ở CẤP CAO (tiếp)}\newline
+\textbf{Yêu cầu phi chức năng:} giao diện dễ sử dụng theo từng vai trò; kiểm soát truy cập ở giao diện và API; bảo đảm tính toàn vẹn của lượt thi và kết quả; thông báo rõ trạng thái lưu, nộp bài và lỗi tích hợp. Các chỉ tiêu hiệu năng, tải đồng thời và mức sẵn sàng cần được xác định trước khi kiểm thử, hiện chưa có ngưỡng được nhóm xác nhận.\\
+\hline
+\textbf{RỦI RO DỰ ÁN VÀ BIỆN PHÁP GIẢM THIỂU BAN ĐẦU}\newline
+\textbullet\ Thay đổi yêu cầu hoặc phạm vi: xác nhận yêu cầu theo use case, ghi nhận thay đổi và đánh giá ảnh hưởng trước khi thực hiện.\newline
+\textbullet\ Giao diện và API không khớp hoặc tích hợp chậm: thống nhất hợp đồng API, tích hợp từng phần sớm và kiểm tra liên tục.\newline
+\textbullet\ Cấu hình OTP email hoặc Google OAuth chưa sẵn sàng: kiểm tra cấu hình theo môi trường, ghi nhận điều kiện cần có và chuẩn bị kịch bản trình diễn phù hợp.\newline
+\textbullet\ Sai quyền truy cập hoặc lộ dữ liệu: kiểm thử theo từng vai trò, rà soát quyền ở API và chỉ dùng dữ liệu thử nghiệm khi trình diễn.\newline
+\textbullet\ Mất hoặc sai trạng thái bài làm: kiểm thử lưu bài, khôi phục phiên, thời hạn và nộp bài với các tình huống mạng gián đoạn. Đây là các rủi ro khởi tạo; đánh giá xác suất, tác động và người phụ trách được lập chi tiết ở Chương~\ref{chap:ke-hoach}.\\
+\hline
+\textbf{CÁC MỐC QUAN TRỌNG VÀ LỘ TRÌNH}\newline
+\textbullet\ Thống nhất phạm vi, yêu cầu và tiêu chí nghiệm thu — ngày dự kiến: \candien{}.\newline
+\textbullet\ Hoàn thành phân rã sản phẩm/công việc và thiết kế — ngày dự kiến: \candien{}.\newline
+\textbullet\ Hoàn thành các phân hệ và tích hợp — ngày dự kiến: \candien{}.\newline
+\textbullet\ Kiểm thử, sửa lỗi và hoàn thiện tài liệu — ngày dự kiến: \candien{}.\newline
+\textbullet\ Trình diễn, bàn giao và nộp báo cáo — ngày dự kiến: \candien{}. Lịch cơ sở cần được đối chiếu với PERT/Gantt tại Chương~\ref{chap:ke-hoach}.\\
+\hline
+\textbf{NGÂN SÁCH VÀ NGUỒN LỰC}\newline
+Nhóm thực hiện gồm năm thành viên đã nêu tại Mục~\ref{tab:thanh-vien}; nhiệm vụ chuyên môn được trình bày tại Mục~\ref{tab:phan-cong}. Giảng viên phụ trách là Thầy Nguyễn Minh Cảnh. Nhóm sử dụng mã nguồn và môi trường phát triển của dự án; các dịch vụ email, OAuth và hạ tầng triển khai cần được xác nhận theo môi trường trình diễn. Ngân sách tiền mặt và đơn giá nhân công chưa được cung cấp, vì vậy không ấn định tổng tiền tại đây. Nhóm sẽ lập dự toán theo gói WBS, tách công sức thành viên khỏi chi phí thực chi ở Chương~\ref{chap:ke-hoach}.\\
+\hline
+\textbf{QUYỀN HẠN QUẢN LÝ DỰ ÁN}\newline
+\textbullet\ Trưởng nhóm Trần Thanh Quy điều phối công việc, theo dõi tiến độ, tổng hợp báo cáo và xử lý các quyết định thường nhật trong phạm vi kế hoạch đã thống nhất.\newline
+\textbullet\ Thành viên phụ trách phân hệ chịu trách nhiệm triển khai, kiểm tra và báo cáo tình trạng phần việc được giao.\newline
+\textbullet\ Thay đổi lớn về phạm vi, mốc bàn giao hoặc cách đánh giá cần được cả nhóm trao đổi và xin ý kiến giảng viên phụ trách trước khi cập nhật kế hoạch.\\
+\hline
+\textbf{GIẢ ĐỊNH VÀ RÀNG BUỘC}\newline
+\textbf{Giả định:} người dùng có thể truy cập bằng trình duyệt web và kết nối mạng phù hợp; nhóm có thể cấu hình các dịch vụ bên ngoài cần thiết cho luồng OTP/Google OAuth; dữ liệu trình diễn được kiểm soát và không mặc định là dữ liệu thật của sinh viên.\newline
+\textbf{Ràng buộc:} quy mô nhóm là năm thành viên; dự án thực hiện trong khuôn khổ học phần; phạm vi báo cáo tập trung vào ứng dụng web và công nghệ đang có trong mã nguồn. Lịch thực hiện, ngân sách và ngưỡng nghiệm thu định lượng phải được nhóm xác nhận, không lấy từ dự án mẫu.\\
+\hline
+\textbf{TIÊU CHÍ KẾT THÚC DỰ ÁN}\newline
+Dự án được xem xét hoàn tất khi các chức năng thuộc phạm vi đã được trình diễn hoặc có kết quả kiểm thử; các luồng chính của ba vai trò hoạt động theo yêu cầu; lỗi còn tồn tại và giới hạn sản phẩm được ghi nhận; mã nguồn, báo cáo và tài liệu hướng dẫn được bàn giao, nộp theo yêu cầu học phần.\\
+\hline
+\textbf{PHÊ DUYỆT}\newline
+Bản điều lệ này là cơ sở khởi tạo để nhóm lập kế hoạch chi tiết. Trạng thái phê duyệt chính thức và ngày ký được cập nhật sau khi các bên xem xét.\\
+\hline
+\end{ReportLongTable}
+
+\begin{ReportTable}{Thông tin xem xét bản điều lệ dự án}{tab:charter-approval}{|L{4.4cm}|L{4.2cm}|L{4.0cm}|L{3.1cm}|}
+\hline
+\textbf{Vai trò} & \textbf{Người xem xét} & \textbf{Phạm vi xác nhận} & \textbf{Ngày/ký}\\
+\hline
+Giảng viên phụ trách & Nguyễn Minh Cảnh & Nội dung và yêu cầu học phần & \candien\\
+\hline
+Trưởng nhóm & Trần Thanh Quy & Kế hoạch và phối hợp nội bộ & \candien\\
+\hline
+\end{ReportTable}
+
+\section{Phân tích các bên liên quan}
+Các bên dưới đây được xác định theo phạm vi VinaClass hiện tại. Mức độ ảnh hưởng và cách phối hợp được mô tả theo vai trò trong đồ án; đây không phải cam kết từ một đơn vị tài trợ hay đối tác thương mại.
+
+\begin{ReportLongTable}{Phân tích các bên liên quan của VinaClass}{tab:stakeholders}{|L{2.5cm}|L{3.2cm}|L{5.0cm}|L{4.7cm}|}
+\hline
+\textbf{Bên liên quan} & \textbf{Vị trí/Vai trò} & \textbf{Nhu cầu và kỳ vọng} & \textbf{Cách phối hợp}\\
+\hline
+\endfirsthead
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+Giảng viên phụ trách & Hướng dẫn và đánh giá học phần & Báo cáo đúng cấu trúc; phạm vi, kế hoạch và sản phẩm phù hợp yêu cầu môn học; có căn cứ để đánh giá kết quả. & Nhóm trình bày các nội dung cần xác nhận theo mốc học phần, ghi nhận góp ý và cập nhật báo cáo.\\
+\hline
+Nhóm thực hiện & Phân tích, lập kế hoạch, phát triển và kiểm thử & Yêu cầu rõ; công việc có người phụ trách; các phần giao diện, API và tài liệu có thể tích hợp; tiến độ và khối lượng phù hợp nguồn lực năm thành viên. & Theo dõi WBS/Gantt, cập nhật trạng thái, quản lý mã nguồn trên Git/GitHub và trao đổi trực tiếp hoặc qua nhóm chat Zalo.\\
+\hline
+Quản trị viên & Quản lý người dùng và hoạt động hệ thống & Thao tác được với tài khoản, nhóm quyền, ma trận quyền, danh mục đào tạo, phân công, thông báo và báo cáo theo quyền hạn. & Đối chiếu yêu cầu theo từng nhóm chức năng; kiểm tra kịch bản truy cập bằng tài khoản quản trị.\\
+\hline
+Giảng viên sử dụng hệ thống & Quản lý lớp học và hoạt động kiểm tra & Tạo lớp, quản lý roster và học liệu; xây dựng câu hỏi/đề thi; theo dõi lượt thi, kết quả và sổ điểm. & Rà soát use case và luồng giao diện; kiểm thử các tình huống tạo lớp, giao đề và xem kết quả.\\
+\hline
+Sinh viên sử dụng hệ thống & Người tham gia lớp và làm bài & Đăng ký/đăng nhập; tham gia lớp; xem thông báo, học liệu; làm bài, nộp bài và tra cứu kết quả thuận tiện. & Kiểm tra các luồng phía sinh viên, đặc biệt trạng thái lưu bài, thời gian, nộp bài và phản hồi lỗi.\\
+\hline
+Dịch vụ email và Google OAuth & Dịch vụ bên ngoài phục vụ xác thực & Cấu hình tích hợp hợp lệ; gửi OTP và xử lý đăng nhập OAuth trong môi trường được phép sử dụng. & Kiểm tra cấu hình và thông tin xác thực theo môi trường; ghi rõ trường hợp chưa thể kiểm thử khi thiếu quyền hoặc thông tin cấu hình.\\
+\end{ReportLongTable}
+
+\section{Nhật ký giả định}
+Nhật ký này ghi các điều kiện nhóm đang dựa vào khi lập kế hoạch. Mức xác suất dưới đây chỉ là nhận định sơ bộ để rà soát, cần được cập nhật sau khi nhóm kiểm chứng; các thông tin lịch và chi phí chưa được xác nhận được giữ ở trạng thái cần bổ sung.
+
+\begin{ReportLongTable}{Nhật ký giả định và nội dung cần kiểm chứng}{tab:assumptions}{|L{1.5cm}|L{3.0cm}|L{3.0cm}|C{1.5cm}|L{4.0cm}|L{2.0cm}|}
+\hline
+\textbf{Loại} & \textbf{Giả định/Nội dung} & \textbf{Tác động nếu sai} & \textbf{Xác suất sơ bộ} & \textbf{Cách kiểm chứng/Ứng phó} & \textbf{Phụ trách}\\
+\hline
+\endfirsthead
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+Người dùng & Người dùng có thiết bị, trình duyệt web và kết nối mạng phù hợp. & Khó truy cập hoặc gián đoạn khi học và làm bài. & Thấp & Kiểm tra trên các trình duyệt/thiết bị nhóm có thể sử dụng; ghi rõ giới hạn môi trường. & Nhóm phát triển\\
+\hline
+Tích hợp & Email OTP và Google OAuth có thông tin cấu hình hợp lệ cho môi trường trình diễn. & Không kiểm thử hoặc trình diễn được luồng xác thực tương ứng. & Trung bình & Xác nhận cấu hình sớm; kiểm thử riêng dịch vụ ngoài và mô tả phụ thuộc trong hướng dẫn cài đặt. & Trưởng nhóm và người phụ trách xác thực\\
+\hline
+Dữ liệu & Dữ liệu dùng trong phát triển, kiểm thử và trình diễn là dữ liệu thử nghiệm. & Có thể phát sinh vấn đề quyền riêng tư nếu dùng dữ liệu thật khi chưa được phép. & Thấp & Rà soát dữ liệu seed và tài khoản demo; không đưa dữ liệu cá nhân thật vào báo cáo khi chưa có chấp thuận. & Nhóm thực hiện\\
+\hline
+Phạm vi & Danh sách chức năng tại Chương~\ref{chap:tong-quan} là cơ sở để nhóm lập kế hoạch phiên bản báo cáo. & Thay đổi phạm vi làm phát sinh việc, ảnh hưởng tiến độ và phân công. & Trung bình & Đối chiếu yêu cầu, use case và WBS; ghi nhận, đánh giá tác động của mọi thay đổi. & Trưởng nhóm\\
+\hline
+Nguồn lực & Năm thành viên có thể tham gia các công việc chung và phần việc đã phân công trong thời gian học phần. & Chậm tiến độ hoặc dồn việc tích hợp vào cuối kỳ. & Trung bình & Theo dõi khối lượng theo WBS; báo sớm khi thành viên gặp vướng mắc và điều phối hỗ trợ. & Trưởng nhóm và các thành viên\\
+\hline
+Kế hoạch & Lịch thực hiện, ngân sách và ngưỡng nghiệm thu sẽ được xác nhận từ kế hoạch học phần/WBS của nhóm; hiện chưa dùng số liệu trong tài liệu tham khảo. & Các ước lượng PERT, Gantt và chi phí phải điều chỉnh khi có dữ liệu chính thức. & Chưa đánh giá & Xác nhận với giảng viên và nhóm; cập nhật mốc, đơn giá và tiêu chí trong Chương~\ref{chap:ke-hoach}. & Trưởng nhóm\\
+\end{ReportLongTable}

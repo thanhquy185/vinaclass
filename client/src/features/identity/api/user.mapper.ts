@@ -29,8 +29,8 @@ type RawPersonalProfile = {
   phone?: string | null;
   date_of_birth?: string | null;
   dateOfBirth?: string | null;
-  is_female?: boolean | number | string;
-  isFemale?: boolean | number | string;
+  is_female?: boolean | number | string | null;
+  isFemale?: boolean | number | string | null;
   avatar_url?: string | null;
   avatarUrl?: string | null;
 };
@@ -44,6 +44,10 @@ const toBoolean = (
 
   return ["1", "true", "yes", "on"].includes(value.trim().toLowerCase());
 };
+
+const toNullableBoolean = (
+  value: boolean | number | string | null | undefined
+): boolean | null => (value == null ? null : toBoolean(value));
 
 export type RawUser = {
   [key: string]: unknown;
@@ -60,8 +64,8 @@ export type RawUser = {
   phone?: string | null;
   date_of_birth?: string | null;
   dateOfBirth?: string | null;
-  is_female?: boolean | number | string;
-  isFemale?: boolean | number | string;
+  is_female?: boolean | number | string | null;
+  isFemale?: boolean | number | string | null;
   ggid?: string | null;
   avatar_url?: string | null;
   avatarUrl?: string | null;
@@ -164,7 +168,7 @@ export const mapUser = (value: RawUser): User => {
             personalProfile.dateOfBirth ??
             null)
           : (value.date_of_birth ?? value.dateOfBirth ?? null),
-      isFemale: toBoolean(
+      isFemale: toNullableBoolean(
         hasProfileField("is_female") || hasProfileField("isFemale")
           ? (personalProfile.is_female ?? personalProfile.isFemale)
           : (value.is_female ?? value.isFemale)
@@ -233,7 +237,7 @@ export const mapUserUpdatePayload = (data: UserUpdate) => {
     ...(data.dateOfBirth !== undefined && {
       date_of_birth: data.dateOfBirth,
     }),
-    ...(data.isFemale !== undefined && { is_female: data.isFemale }),
+    ...(data.isFemale != null && { is_female: data.isFemale }),
     ...(data.avatarUrl !== undefined && { avatar_url: data.avatarUrl }),
   };
 
@@ -256,6 +260,7 @@ export const mapOwnProfilePayload = (data: OwnProfileUpdate) => ({
     phone: data.phone,
     date_of_birth: data.dateOfBirth,
     is_female: data.isFemale,
+    ...(data.avatarUrl !== undefined && { avatar_url: data.avatarUrl }),
   },
 });
 

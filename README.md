@@ -341,6 +341,17 @@ php artisan serve
 # Máy chủ Backend chạy tại: http://localhost:8000
 ```
 
+### Worker cho tác vụ nền
+
+Tự động nộp bài khi hết giờ dùng delayed job trên database queue. Hãy mở **một Terminal riêng** trong thư mục `server` và giữ worker chạy trong lúc hệ thống hoạt động:
+
+```bash
+cd server
+php artisan queue:work database --queue=default --sleep=1 --tries=3 --backoff=10 --timeout=30
+```
+
+Nếu chỉ chạy `php artisan serve` mà không chạy worker, bài thi vẫn được lưu trong bảng `jobs` nhưng sẽ không được tự nộp đúng giờ. Trong production, dùng Supervisor hoặc process manager tương đương để tự khởi động lại worker khi tiến trình dừng; xem cấu hình tham khảo trong [server/README.md](server/README.md).
+
 ## 4. Cài đặt & Khởi chạy Frontend (React + Vite)
 
 Mở một cửa sổ Terminal mới:

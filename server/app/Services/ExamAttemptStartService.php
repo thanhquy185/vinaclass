@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\CourseGroup;
 use App\Models\Exam;
 use App\Models\ExamAttempt;
+use App\Models\ExamAttemptRetakeGrant;
 use App\Models\ExamQuestion;
 use App\Models\Question;
 use App\Models\User;
@@ -20,7 +21,8 @@ class ExamAttemptStartService
         private ExamAttemptAnswerService $examAttemptAnswerService,
         private ExamAttemptPolicy $examAttemptPolicy,
         private ExamAttemptTimingService $examAttemptTimingService,
-        private ExamQueryService $examQueryService
+        private ExamQueryService $examQueryService,
+        private ExamAttemptSubmissionService $examAttemptSubmissionService
     ) {
     }
 
@@ -34,13 +36,7 @@ class ExamAttemptStartService
             throw new HttpException(403, 'Tài khoản không đủ điều kiện dự thi');
         }
 
-        $exam = $this->examQueryService->getById($examId);
-        $now = Date::now();
-        if ($exam->is_deleted || $now->lt($exam->start_time) || $now->gte($exam->end_time)) {
-            throw new HttpException(422, 'Đề thi chưa mở hoặc đã kết thúc');
-        }
-
-        [$examAttempt, $duration, $exam] = DB::transaction(function () use ($studentId, $examId, $actor) {
+        [$examAttempt, $exam] = DB::transaction(function () use ($studentId, $examId, $actor) {
             // Lock both identities in a stable order before checking the current role and account state.
             $lockedUsers = $this->lockUsers((int) $actor->id, (int) $studentId);
             $currentActor = $lockedUsers[(int) $actor->id];
@@ -55,7 +51,20 @@ class ExamAttemptStartService
                 ->with(['examConfiguration', 'courseGroups'])
                 ->lockForUpdate()
                 ->findOrFail($examId);
+            $existingAttempt = ExamAttempt::query()
+                ->where('student_id', $studentId)
+                ->where('exam_id', $examId)
+                ->lockForUpdate()
+                ->latest('id')
+                ->first();
             $now = Date::now();
+
+            if ($existingAttempt
+                && in_array($existingAttempt->status, ['IN_PROGRESS', 'SAVED'], true)
+                && $this->examAttemptTimingService->remainingSeconds($existingAttempt, $exam) <= 0) {
+                return [$existingAttempt, $exam];
+            }
+
             if ($exam->is_deleted || $now->lt($exam->start_time) || $now->gte($exam->end_time)) {
                 throw new HttpException(422, 'Đề thi chưa mở hoặc đã kết thúc');
             }
@@ -74,18 +83,27 @@ class ExamAttemptStartService
                 throw new HttpException(403, 'Sinh viên chưa được phân công đề thi này');
             }
 
-            $existingAttempt = ExamAttempt::query()
-                ->where('student_id', $studentId)
-                ->where('exam_id', $examId)
-                ->lockForUpdate()
-                ->latest('id')
-                ->first();
+            $retakeGrant = null;
             if ($existingAttempt) {
-                if ($existingAttempt->status !== 'SUBMITTED' && $exam->examConfiguration?->is_enable_resume) {
-                    return [$existingAttempt, null, $exam];
+                if (in_array($existingAttempt->status, ['IN_PROGRESS', 'SAVED'], true)) {
+                    if ($exam->examConfiguration?->is_enable_resume) {
+                        return [$existingAttempt, $exam];
+                    }
+
+                    throw new HttpException(409, 'Sinh viên đang có bài thi chưa nộp');
                 }
 
-                throw new HttpException(409, 'Sinh viên đã sử dụng lượt thi của đề này');
+                $retakeGrant = ExamAttemptRetakeGrant::query()
+                    ->where('student_id', $studentId)
+                    ->where('exam_id', $examId)
+                    ->whereNull('consumed_attempt_id')
+                    ->orderBy('id')
+                    ->lockForUpdate()
+                    ->first();
+
+                if (!$retakeGrant) {
+                    throw new HttpException(409, 'Sinh viên đã sử dụng lượt thi của đề này');
+                }
             }
 
             $questionIds = ExamQuestion::query()
@@ -109,8 +127,6 @@ class ExamAttemptStartService
                 throw new HttpException(422, 'Đề thi đã kết thúc theo lịch của lớp học');
             }
 
-            $duration = $deadlineTimestamp - $now->timestamp;
-
             // Prevent question edits from racing with the initial attempt snapshot.
             Question::query()
                 ->whereIn('id', $questionIds)
@@ -124,7 +140,14 @@ class ExamAttemptStartService
                 'exam_id' => $examId,
                 'start_time' => $now,
                 'deadline_at' => $now->copy()->setTimestamp($deadlineTimestamp),
+                'status' => 'IN_PROGRESS',
             ]);
+            if ($retakeGrant) {
+                $retakeGrant->update([
+                    'consumed_attempt_id' => $examAttempt->id,
+                    'consumed_at' => $now,
+                ]);
+            }
             $this->examAttemptLogService->add([
                 'exam_attempt_id' => $examAttempt->id,
                 'tab_switch_count' => 0,
@@ -136,17 +159,34 @@ class ExamAttemptStartService
             ]);
             $this->examAttemptAnswerService->addManyNonTrans($answerRows);
 
-            return [$examAttempt, $duration, $exam];
+            return [$examAttempt, $exam];
         });
 
-        $remainingSeconds = $duration ?? $this->examAttemptTimingService->remainingSeconds($examAttempt, $exam);
-        if ($duration !== null) {
-            $this->examAttemptTimingService->scheduleAutomaticSubmission($examAttempt->id, $duration);
+        $remainingSeconds = $this->examAttemptTimingService->remainingSeconds($examAttempt, $exam);
+        if ($remainingSeconds <= 0) {
+            try {
+                $this->examAttemptSubmissionService->submitExpiredTest($examAttempt->id);
+            } catch (HttpException $exception) {
+                // The timeout job or another start request may have submitted it first.
+                if ($exception->getStatusCode() !== 409 || $examAttempt->fresh()?->status !== 'SUBMITTED') {
+                    throw $exception;
+                }
+            }
+
+            throw new HttpException(409, 'Đã hết thời gian làm bài');
         }
+
+        // Re-schedule on resume as a recovery path; unique jobs keep the queue idempotent.
+        $this->examAttemptTimingService->scheduleAutomaticSubmission($examAttempt->id, $remainingSeconds);
 
         $examAttempt->setAttribute('remaining_seconds', $remainingSeconds);
 
-        return $examAttempt->load(['examAttemptAnswers', 'examAttemptLog']);
+        $examAttempt->load(['examAttemptAnswers', 'examAttemptLog']);
+        $examAttempt->examAttemptAnswers->each(
+            fn ($answer) => $answer->setVisible(['question_id', 'answer_option_id'])
+        );
+
+        return $examAttempt;
     }
 
     /**

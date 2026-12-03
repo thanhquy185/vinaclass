@@ -15,9 +15,11 @@ export function mapUserToStudentRecord(
     fullName: user.profile.fullName,
     email: user.email,
     studentCode: user.studentProfile?.studentCode ?? user.code ?? user.username,
-    gender: user.profile.isFemale
-      ? translate("courseGroupStudent.gender.female")
-      : translate("courseGroupStudent.gender.male"),
+    gender: user.profile.isFemale == null
+      ? "—"
+      : user.profile.isFemale
+        ? translate("courseGroupStudent.gender.female")
+        : translate("courseGroupStudent.gender.male"),
     dateOfBirth: user.profile.dateOfBirth ?? "",
     avatarUrl: user.profile.avatarUrl ?? "",
   };

@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\CourseGroup;
 use App\Models\Exam;
 use App\Models\ExamAttempt;
+use App\Models\ExamAttemptRetakeGrant;
 use App\Models\User;
 use App\Policies\ExamAttemptPolicy;
 
@@ -45,7 +46,26 @@ class ExamAttemptQueryService
             ->whereHas('exam', fn ($exam) => $exam->where('is_deleted', false))
             ->with('exam.examConfiguration')
             ->orderByDesc('created_at')
+            ->orderByDesc('id')
             ->get();
+
+        $pendingRetakeExamIds = ExamAttemptRetakeGrant::query()
+            ->where('student_id', $user->id)
+            ->whereNull('consumed_attempt_id')
+            ->pluck('exam_id')
+            ->map(fn ($id) => (int) $id)
+            ->all();
+        $pendingRetakeExamIdSet = array_fill_keys($pendingRetakeExamIds, true);
+        $examAttempts->each(function ($attempt) use ($pendingRetakeExamIdSet) {
+            $attempt->setAttribute(
+                'has_retake_grant',
+                isset($pendingRetakeExamIdSet[(int) $attempt->exam_id])
+            );
+            $attempt->setAttribute(
+                'can_resume',
+                $this->examQueryService->canResumeAttempt($attempt->exam, $attempt)
+            );
+        });
 
         if ($actor->hasRoleCode('STUDENT') && (int) $actor->id === (int) $user->id) {
             $examAttempts->each(function ($attempt) {
@@ -67,17 +87,30 @@ class ExamAttemptQueryService
                 $examQuery->where('exams.is_deleted', false)->with([
                     'examConfiguration',
                     'attempts' => function ($query) use ($user) {
-                        $query->where('student_id', $user->id)->orderByDesc('created_at');
+                        $query->where('student_id', $user->id)
+                            ->orderByDesc('created_at')
+                            ->orderByDesc('id');
                     },
                 ]);
             },
         ]);
 
-        $courseGroup->exams->each(function ($exam) use ($actor) {
+        $pendingRetakeExamIds = ExamAttemptRetakeGrant::query()
+            ->where('student_id', $user->id)
+            ->whereNull('consumed_attempt_id')
+            ->whereIn('exam_id', $courseGroup->exams->modelKeys())
+            ->pluck('exam_id')
+            ->map(fn ($id) => (int) $id)
+            ->all();
+        $pendingRetakeExamIdSet = array_fill_keys($pendingRetakeExamIds, true);
+
+        $courseGroup->exams->each(function ($exam) use ($actor, $pendingRetakeExamIdSet) {
             $exam->attempt = $exam->attempts->first() ?? null;
-            $exam->can_resume = $exam->attempt !== null
-                && $exam->attempt->status !== 'SUBMITTED'
-                && (bool) $exam->examConfiguration?->is_enable_resume;
+            $exam->can_resume = $this->examQueryService->canResumeAttempt($exam, $exam->attempt);
+            $exam->has_retake_grant = isset($pendingRetakeExamIdSet[(int) $exam->id]);
+            if ($exam->attempt) {
+                $exam->attempt->setAttribute('has_retake_grant', $exam->has_retake_grant);
+            }
 
             if (
                 $actor->hasRoleCode('STUDENT')
@@ -106,8 +139,24 @@ class ExamAttemptQueryService
             ->whereHas('user.courseGroups', function ($query) use ($courseGroup) {
                 $query->where('course_groups.id', $courseGroup->id);
             })
-            ->with('examAttemptLogs')
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
+            ->with([
+                'examAttemptLog',
+                'tabSwitchEvents',
+            ])
             ->get();
+
+        $pendingRetakeKeys = ExamAttemptRetakeGrant::query()
+            ->where('exam_id', $exam->id)
+            ->whereNull('consumed_attempt_id')
+            ->whereIn('student_id', $examAttempts->pluck('student_id')->unique())
+            ->get(['student_id'])
+            ->mapWithKeys(fn ($grant) => [(int) $grant->student_id => true]);
+        $examAttempts->each(fn ($attempt) => $attempt->setAttribute(
+            'has_retake_grant',
+            isset($pendingRetakeKeys[(int) $attempt->student_id])
+        ));
 
         $submittedAttempts = $examAttempts->where('status', 'SUBMITTED');
         $submittedAttempts->load('examAttemptAnswers');
@@ -124,6 +173,8 @@ class ExamAttemptQueryService
                     $questionClone = clone $question;
                     $answer = $answerMap->get($questionClone->id);
                     $questionClone->selected_answer = $answer?->answer_option_id;
+                    $questionClone->earned_score = $answer?->score ?? 0;
+                    $questionClone->is_selected_correct = (bool) $answer?->is_selected_correct;
 
                     return $questionClone;
                 });

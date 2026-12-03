@@ -19,8 +19,8 @@ export const courseGroupQueryKeys = {
     ["course-groups", "students", courseGroupId] as const,
   studentDetail: (courseGroupId: number, viewerId?: number) =>
     ["course-groups", "student-detail", courseGroupId, viewerId] as const,
-  notifications: (courseGroupId?: number) =>
-    ["course-groups", "notifications", courseGroupId] as const,
+  studentDetailPrefix: (courseGroupId: number) =>
+    ["course-groups", "student-detail", courseGroupId] as const,
   materials: (courseGroupId: number, userId: number | null) =>
     ["course-groups", "materials", courseGroupId, userId] as const,
   materialsForGroup: (courseGroupId: number) =>

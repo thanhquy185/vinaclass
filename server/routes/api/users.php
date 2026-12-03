@@ -3,7 +3,10 @@
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
+Route::post('/users/me/profile/avatar', [UserController::class, 'uploadOwnProfileAvatar']);
 Route::put('/users/me/profile', [UserController::class, 'updateOwnProfile']);
+Route::post('/users/me/profile/reset-password', [UserController::class, 'resetOwnPasswordWithOtp'])
+    ->middleware('throttle:auth-password-reset');
 
 Route::middleware('permission:view_nguoi_dung')->group(function () {
     Route::get('/users', [UserController::class, 'index']);

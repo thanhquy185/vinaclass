@@ -9,6 +9,7 @@ use App\Policies\CourseGroupMaterialPolicy;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Throwable;
 
@@ -26,7 +27,7 @@ class CourseGroupMaterialService
         $courseGroupId = (int) $courseGroup->id;
         /** @var UploadedFile $file */
         $file = $data['file'];
-        $path = $this->fileService->storePrivate(
+        $path = $this->fileService->storeOnCloudinary(
             $file,
             'course-materials/' . $courseGroupId,
             'Unable to store the uploaded course material.'
@@ -45,7 +46,7 @@ class CourseGroupMaterialService
                     'creator_id' => $lockedCreator->id,
                     'title' => trim($data['title']),
                     'description' => $this->normalizeDescription($data['description'] ?? null),
-                    'storage_disk' => 'private',
+                    'storage_disk' => 'cloudinary',
                     'storage_path' => $path,
                     'original_file_name' => $this->safeOriginalName($file),
                     'mime_type' => $file->getMimeType() ?: 'application/octet-stream',
@@ -53,7 +54,7 @@ class CourseGroupMaterialService
                 ]);
             });
         } catch (Throwable $exception) {
-            $this->fileService->delete('private', $path);
+            $this->deleteUploadedFile('cloudinary', $path);
             throw $exception;
         }
 
@@ -69,7 +70,7 @@ class CourseGroupMaterialService
         $courseGroupId = (int) $material->course_group_id;
         $file = $data['file'] ?? null;
         $newPath = $file instanceof UploadedFile
-            ? $this->fileService->storePrivate(
+            ? $this->fileService->storeOnCloudinary(
                 $file,
                 'course-materials/' . $courseGroupId,
                 'Unable to store the replacement course material.'
@@ -104,7 +105,7 @@ class CourseGroupMaterialService
 
                 if ($file instanceof UploadedFile && $newPath !== null) {
                     $previousFile = [$lockedMaterial->storage_disk, $lockedMaterial->storage_path];
-                    $lockedMaterial->storage_disk = 'private';
+                    $lockedMaterial->storage_disk = 'cloudinary';
                     $lockedMaterial->storage_path = $newPath;
                     $lockedMaterial->original_file_name = $this->safeOriginalName($file);
                     $lockedMaterial->mime_type = $file->getMimeType() ?: 'application/octet-stream';
@@ -117,13 +118,13 @@ class CourseGroupMaterialService
             });
         } catch (Throwable $exception) {
             if ($newPath !== null) {
-                $this->fileService->delete('private', $newPath);
+                $this->deleteUploadedFile('cloudinary', $newPath);
             }
             throw $exception;
         }
 
         if ($previousFile !== null) {
-            $this->fileService->delete($previousFile[0], $previousFile[1]);
+            $this->deleteUploadedFile($previousFile[0], $previousFile[1]);
         }
 
         $material->refresh()->load('creator');
@@ -160,7 +161,7 @@ class CourseGroupMaterialService
             return [$lockedMaterial->storage_disk, $lockedMaterial->storage_path];
         });
 
-        $this->fileService->delete($disk, $path);
+        $this->deleteUploadedFile($disk, $path);
     }
 
     private function normalizeDescription(?string $description): ?string
@@ -193,5 +194,18 @@ class CourseGroupMaterialService
         $name = preg_replace('/[\x00-\x1F\x7F]/u', '', $name) ?: 'material';
 
         return Str::limit($name, 255, '');
+    }
+
+    private function deleteUploadedFile(string $disk, string $path): void
+    {
+        try {
+            $this->fileService->delete($disk, $path);
+        } catch (Throwable $cleanupException) {
+            Log::warning('Unable to clean up a course material file.', [
+                'disk' => $disk,
+                'path' => $path,
+                'exception' => $cleanupException,
+            ]);
+        }
     }
 }

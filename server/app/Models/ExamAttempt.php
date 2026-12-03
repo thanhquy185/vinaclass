@@ -49,6 +49,13 @@ class ExamAttempt extends Model
         return $this->hasOne(ExamAttemptLog::class, 'exam_attempt_id');
     }
 
+    public function tabSwitchEvents()
+    {
+        return $this->hasMany(ExamAttemptTabSwitchEvent::class, 'exam_attempt_id')
+            ->orderBy('created_at')
+            ->orderBy('id');
+    }
+
     public function user()
     {
         return $this->belongsTo(User::class, 'student_id');

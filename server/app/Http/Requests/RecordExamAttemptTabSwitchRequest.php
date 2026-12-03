@@ -7,13 +7,8 @@ use App\Models\User;
 use App\Policies\ExamAttemptPolicy;
 use Illuminate\Foundation\Http\FormRequest;
 
-class UpdateExamAttemptLogRequest extends FormRequest
+class RecordExamAttemptTabSwitchRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     *
-     * @return bool
-     */
     public function authorize(ExamAttemptPolicy $policy): bool
     {
         $actor = $this->user();
@@ -25,18 +20,13 @@ class UpdateExamAttemptLogRequest extends FormRequest
     }
 
     /**
-     * Get the validation rules that apply to the request.
-     *
      * @return array<string, mixed>
      */
-    public function rules()
+    public function rules(): array
     {
         return [
-            "tab_switch_count" => [
-                "sometimes",
-                "integer",
-                "min:0"
-            ],
+            'event_id' => ['required', 'uuid'],
+            'event_type' => ['required', 'in:TAB_BLUR,FOCUS,FULLSCREEN_EXIT'],
         ];
     }
 }

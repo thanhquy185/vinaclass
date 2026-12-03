@@ -229,10 +229,16 @@ function StudentTaskRow({
   const testStatus = getTestsStatus(task.startsAt, task.dueAt, now).status;
   const canResume = Boolean(
     task.attempt &&
-    task.attempt.status !== "SUBMITTED" &&
-    task.attempt.exam?.examConfiguration?.isEnableResume
+    (task.attempt.status === "IN_PROGRESS" || task.attempt.status === "SAVED") &&
+    task.attempt.canResume
   );
-  const canStart = testStatus === "OPENING" && (!task.attempt || canResume);
+  const canRetake = Boolean(
+    (task.attempt?.status === "SUBMITTED" ||
+      task.attempt?.status === "CANCELLED") &&
+      task.attempt.hasRetakeGrant
+  );
+  const canStart =
+    testStatus === "OPENING" && (!task.attempt || canResume || canRetake);
   const hasScore =
     task.attempt?.totalScore !== null && task.attempt?.totalScore !== undefined;
   const parsedDueDate = task.dueAt ? new Date(task.dueAt) : null;
@@ -289,7 +295,9 @@ function StudentTaskRow({
             onClick={() => onStartExam(task.exam.id)}
             aria-label={`${task.exam.examName} · ${t(
               task.attempt
-                ? "studentTasks.status.resume"
+                ? canRetake
+                  ? "studentTasks.status.retake"
+                  : "studentTasks.status.resume"
                 : "studentTasks.status.start"
             )}`}
             className="block max-w-full truncate text-left text-base font-medium text-[#3c4043] hover:text-[#1a73e8] hover:underline dark:text-text-primary"

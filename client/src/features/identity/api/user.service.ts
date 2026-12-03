@@ -19,6 +19,30 @@ import {
 import type { RawUser } from "./user.mapper";
 
 export const userService = {
+  resetOwnPasswordWithOtp: async (
+    publicId: string,
+    verificationToken: string,
+    newPassword: string,
+    newPasswordConfirmation: string
+  ): Promise<void> => {
+    await axiosClient.post("/users/me/profile/reset-password", {
+      public_id: publicId,
+      verification_token: verificationToken,
+      new_password: newPassword,
+      new_password_confirmation: newPasswordConfirmation,
+    });
+  },
+  uploadOwnProfileAvatar: async (
+    file: File
+  ): Promise<ApiResponse<{ avatarUrl: string }>> => {
+    const formData = new FormData();
+    formData.append("avatar", file);
+
+    return axiosClient.post("/users/me/profile/avatar", formData, {
+      headers: { "Content-Type": "multipart/form-data" },
+    });
+  },
+
   getAllUsers: async (): Promise<ApiResponse<User[]>> => {
     const response = (await axiosClient.get(
       "/users"

@@ -7,6 +7,7 @@ import type {
   CourseGroupJoinRequest,
   CourseGroupStudentsResponse,
   CourseGroupStudentImportResult,
+  CourseGroupStudentImportPreview,
   CourseGroupDetailStudent,
   CourseGroupMaterial,
 } from "@/features/classrooms/types/classrooms";
@@ -117,6 +118,18 @@ export const courseGroupService = {
           "Content-Type": "multipart/form-data",
         },
       }
+    );
+  },
+  previewStudentImport: (
+    courseGroupId: number,
+    file: File
+  ): Promise<ApiResponse<CourseGroupStudentImportPreview>> => {
+    const formData = new FormData();
+    formData.append("file", file);
+    return axiosClient.post(
+      `/course-groups/${courseGroupId}/students/import/preview`,
+      formData,
+      { headers: { "Content-Type": "multipart/form-data" } }
     );
   },
   getCourseGroupStudentDetail: (

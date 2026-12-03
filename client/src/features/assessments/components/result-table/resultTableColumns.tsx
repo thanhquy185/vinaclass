@@ -13,6 +13,7 @@ interface ResultTableLabels {
   fullName: string;
   percent: string;
   score: string;
+  previousScore: string;
   startTime: string;
   switchCount: string;
   avatarAlt: string;
@@ -79,10 +80,14 @@ export const buildResultTableColumns = (
       {
         title: labels.percent,
         key: "correctRate",
-        render: (_value, row) =>
-          renderPercent(
-            ((Number(row.examAttempt?.totalScore) || 0) / 10) * 100
-          ),
+        render: (_value, row) => {
+          const score = row.isAverage
+            ? row.examAttempt?.totalScore
+            : row.latestSubmittedAttempt?.totalScore;
+          if (score == null) return "—";
+
+          return renderPercent(((Number(score) || 0) / 10) * 100);
+        },
       },
       {
         title: labels.score,
@@ -90,8 +95,22 @@ export const buildResultTableColumns = (
         className: "text-center",
         id: "score",
         render: (_value, row) => {
-          const score = row.examAttempt?.totalScore;
-          return score == null ? "—" : `${Number(score).toFixed(2)}/10`;
+          const score = row.isAverage
+            ? row.examAttempt?.totalScore
+            : row.latestSubmittedAttempt?.totalScore;
+          if (score == null) return "—";
+
+          return (
+            <span>
+              {Number(score).toFixed(2)}/10
+              {row.latestSubmittedAttempt &&
+                row.examAttempt?.id !== row.latestSubmittedAttempt.id && (
+                  <span className="ml-1 text-xs text-text-secondary">
+                    ({labels.previousScore})
+                  </span>
+                )}
+            </span>
+          );
         },
       },
       {

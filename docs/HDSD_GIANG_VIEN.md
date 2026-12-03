@@ -249,7 +249,9 @@ Tại tab **Cấu hình đề thi (Settings)**, giảng viên thiết lập các
 ### 5.4. Kích hoạt tính năng Giám sát Chống gian lận (Tab Blur Detection)
 - Để hạn chế việc sinh viên mở Google tra tài liệu hoặc trao đổi bài trên ứng dụng nhắn tin:
   - Bật tùy chọn: **Giám sát vi phạm đổi màn hình (Anti-cheating Monitoring)**.
-  - Khi sinh viên rời khỏi cửa sổ phòng thi (chuyển tab trình duyệt, thu nhỏ cửa sổ, mở phần mềm khác), hệ thống lập tức hiển thị cảnh báo vi phạm trên màn hình sinh viên và ghi lại một bản ghi vi phạm (`TAB_BLUR`) kèm mốc thời gian chính xác vào cơ sở dữ liệu máy chủ.
+  - Tùy chọn này ghi lại thời điểm sinh viên rời màn hình (`TAB_BLUR`), quay lại (`FOCUS`) và thoát toàn màn hình (`FULLSCREEN_EXIT`), kể cả khi **Giới hạn số lần chuyển tab** đang tắt.
+  - Bật riêng **Giới hạn số lần chuyển tab** nếu muốn tự động nộp bài khi số lần rời màn hình đạt ngưỡng đã cấu hình. Chỉ giám sát mà không bật giới hạn sẽ ghi nhật ký và cảnh báo, không tự nộp bài.
+  - Mỗi lần rời/quay lại được lưu trong `exam_attempt_tab_switch_events`; thời điểm do máy chủ ghi nhận và thời lượng ngoài màn thi được tính khi sinh viên quay lại. Tổng số lần rời màn hình được lưu trong `exam_attempt_logs`.
 
 ### 5.5. Giao đề thi cho Lớp học phần
 - Tại mục **Phân phối đề thi (Class Assignment)**:
@@ -277,6 +279,7 @@ Khi kỳ thi đang diễn ra, giảng viên truy cập trang chi tiết kỳ thi
   - **Từ 3 lần trở lên (Đỏ):** Nghi vấn gian lận nghiêm trọng.
 - Nhấn vào biểu tượng **Chi tiết vi phạm** để xem danh sách các mốc thời gian:
   * *14:15:22 - Rời cửa sổ phòng thi (Tab Blur)*
+  * *14:15:27 - Thoát chế độ toàn màn hình (Fullscreen Exit)*
   * *14:15:35 - Quay lại phòng thi (Focus)*
   * *Thời gian ra ngoài: 13 giây.*
 
@@ -304,7 +307,7 @@ Hệ thống tự động vẽ biểu đồ phân phối điểm số của lớ
 | :--- | :--- |
 | **Không tìm thấy môn học khi tạo câu hỏi** | Liên hệ Quản trị viên để kiểm tra lại việc phân công môn học cho tài khoản của bạn tại `/assignments`. |
 | **Sinh viên bị mất điện hoặc tắt máy tính khi đang thi** | Không cần lo lắng. Toàn bộ đáp án sinh viên đã bấm chọn đều được lưu ngầm tự động (Auto-save) trên máy chủ. Sinh viên bật lại máy, đăng nhập và nhấn **Tiếp tục làm bài**, đồng hồ sẽ tiếp tục đếm theo thời gian thực của máy chủ. |
-| **Cần cho sinh viên làm lại bài do sự cố mạng** | Vào chi tiết bài thi của sinh viên đó, nhấn nút **Cho phép thi lại (Allow Retake)** để cấp thêm 1 lượt làm bài mới. |
+| **Cần cho sinh viên thi lại sau khi đã nộp bài** | Khi đề thi vẫn đang mở, vào trang kết quả của lớp và nhấn **Cho phép thi lại (Allow Retake)** ở dòng sinh viên. Mỗi lần cấp cho phép sinh viên bắt đầu đúng 1 lượt mới; nút sẽ báo đã cấp cho đến khi lượt đó được bắt đầu. Tùy chọn **Cho phép tiếp tục bài chưa nộp** chỉ áp dụng để tiếp tục bài đang làm dở, không tự cấp lượt thi mới. |
 | **Muốn giữ bí mật đáp án sau kỳ thi** | Đảm bảo tùy chọn *Cho phép xem lại đáp án và giải thích* đang ở trạng thái **TẮT**. Sau khi toàn bộ các lớp hoàn thành kỳ thi mới bật lại tính năng này. |
 
 ---

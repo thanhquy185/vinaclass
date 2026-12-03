@@ -47,11 +47,11 @@ export function useCourseGroupMaterialsController({
           materialId: editingMaterial.id,
           data: { ...values, file: file ?? undefined },
         });
-        showToast(t("message.success.update"), "success");
+        showToast(t("courseMaterials.updatedSuccessfully"), "success");
       } else {
         if (!file) return;
         await materialsData.createMaterial({ ...values, file });
-        showToast(t("message.success.create"), "success");
+        showToast(t("courseMaterials.createdSuccessfully"), "success");
       }
       closeForm();
     } catch (error: unknown) {

@@ -233,6 +233,17 @@ class CourseGroupController extends Controller
         return $this->success($result);
     }
 
+    public function previewStudentImport(
+        ImportCourseGroupRosterRequest $request,
+        CourseGroup $courseGroup
+    ) {
+        return $this->success($this->courseGroupRosterService->previewStudentsFromFile(
+            $courseGroup,
+            $request->validated('file'),
+            $request->user()
+        ));
+    }
+
     public function removeStudentFromGroup(
         RemoveCourseGroupStudentRequest $request,
         CourseGroup $courseGroup

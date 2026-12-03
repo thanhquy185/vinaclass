@@ -91,7 +91,7 @@ class UpdateExamRequest extends FormRequest
             'configuration.show_score' => ['sometimes', 'boolean'],
             'configuration.show_detail_results' => ['sometimes', 'boolean'],
             'configuration.is_limit_switch_tab' => ['sometimes', 'boolean'],
-            'configuration.tab_switch_limit' => ['sometimes', 'integer', 'min:0'],
+            'configuration.tab_switch_limit' => ['sometimes', 'integer', 'min:1'],
             'configuration.message_on_warning' => ['sometimes', 'nullable', 'string'],
             'configuration.limit_questions_per_page' => ['sometimes', 'integer', 'min:-1', 'not_in:0'],
             'configuration.allow_back_last_question' => ['sometimes', 'boolean'],
@@ -178,7 +178,7 @@ class UpdateExamRequest extends FormRequest
             'configuration.is_limit_switch_tab.boolean' => ':attribute phải là kiểu đúng/sai',
 
             'configuration.tab_switch_limit.integer' => ':attribute phải là số nguyên',
-            'configuration.tab_switch_limit.min' => ':attribute phải lớn hơn hoặc bằng 0',
+            'configuration.tab_switch_limit.min' => ':attribute phải lớn hơn hoặc bằng 1',
             'configuration.message_on_warning.string' => ':attribute phải là chuỗi ký tự',
             'configuration.limit_questions_per_page.integer' => ':attribute phải là số nguyên',
             'configuration.allow_back_last_question.boolean' => ':attribute phải là kiểu đúng/sai',

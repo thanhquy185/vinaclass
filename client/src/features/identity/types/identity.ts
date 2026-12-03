@@ -24,7 +24,7 @@ export interface UserProfileData {
   fullName: string;
   phone: string | null;
   dateOfBirth: string | null;
-  isFemale: boolean;
+  isFemale: boolean | null;
   avatarUrl: string | null;
 }
 
@@ -47,7 +47,7 @@ export interface UserBase {
   phone?: string | null;
   username: string;
   dateOfBirth: string | null;
-  isFemale: boolean;
+  isFemale: boolean | null;
   ggid?: string | null;
   avatarUrl?: string | null;
   isLocked: boolean;
@@ -66,9 +66,10 @@ export interface OwnProfileUpdate {
   phone: string | null;
   dateOfBirth: string | null;
   isFemale: boolean;
+  avatarUrl?: string | null;
 }
 
-export interface UserResponse extends User {}
+export type UserResponse = User;
 
 export interface UserResetPass {
   newPassword: string;

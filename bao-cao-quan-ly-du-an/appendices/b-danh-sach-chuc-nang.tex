@@ -1,0 +1,430 @@
+\chapter{Danh sách chức năng chi tiết của VinaClass}
+\label{app:danh-sach-chuc-nang}
+Cây chức năng dưới đây ghi các nhóm chức năng, chức năng con và thao tác của hệ thống. Mã chức năng được giữ nguyên để đối chiếu với yêu cầu nghiệp vụ \cite{nghiepvu,usecase}.
+\begingroup
+\normalsize
+\setstretch{1.08}
+\setlength{\tabcolsep}{0pt}
+\setlength{\extrarowheight}{1pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{\textwidth}@{}}
+\endfirsthead
+\endhead
+\hangindent=1.03em\hangafter=1\textbf{Hệ thống VinaClass} \\
+\hangindent=4.49em\hangafter=1\texttt{|--}\hspace*{0.5em}\textbf{1}\enspace \textbf{Đăng nhập / Đăng ký} \\
+\hangindent=7.95em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{1.1}\enspace \textbf{Đăng nhập tài khoản} \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{1.1.1}\enspace Xác thực tài khoản đăng nhập \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{1.1.2}\enspace Xem thông tin tài khoản \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{1.1.3}\enspace Cập nhật thông tin cá nhân \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{1.1.3.1}\enspace Nhập thông tin cá nhân cần chỉnh sửa \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{1.1.3.2}\enspace Xác nhận cập nhật thông tin cá nhân \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{1.1.3.3}\enspace Huỷ cập nhật thông tin cá nhân \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{1.1.4}\enspace Thay đổi mật khẩu \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{1.1.4.1}\enspace Nhập mật khẩu cần chỉnh sửa \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{1.1.4.2}\enspace Xác nhận thay đổi mật khẩu \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{1.1.4.3}\enspace Huỷ thay đổi mật khẩu \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{1.1.5}\enspace Đăng xuất tài khoản \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{3.5em}\texttt{|--}\hspace*{0.5em}\textbf{1.1.5.1}\enspace Xác nhận đăng xuất \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{3.5em}\texttt{`--}\hspace*{0.5em}\textbf{1.1.5.2}\enspace Huỷ đăng xuất \\
+\hangindent=7.95em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{1.2}\enspace \textbf{Đăng ký tài khoản} \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{1.2.1}\enspace Nhập thông tin đăng ký \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{1.2.2}\enspace Xác thực OTP \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{1.2.3}\enspace Tạo tài khoản \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{1.2.4}\enspace Huỷ đăng ký \\
+\hangindent=7.95em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{1.3}\enspace \textbf{Quên mật khẩu} \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{3.5em}\texttt{|--}\hspace*{0.5em}\textbf{1.3.1}\enspace Nhập thông tin xác thực \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{3.5em}\texttt{|--}\hspace*{0.5em}\textbf{1.3.2}\enspace Xác thực OTP \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{3.5em}\texttt{|--}\hspace*{0.5em}\textbf{1.3.3}\enspace Thay đổi mật khẩu mới \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{3.5em}\texttt{`--}\hspace*{0.5em}\textbf{1.3.4}\enspace Huỷ quên mật khẩu \\
+\hangindent=4.49em\hangafter=1\texttt{|--}\hspace*{0.5em}\textbf{2}\enspace \textbf{Quản trị hệ thống} \\
+\hangindent=7.95em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.1}\enspace \textbf{Quản lý người dùng} \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.1.1}\enspace Tra cứu người dùng \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.1.1.1}\enspace Xem danh sách người dùng \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.1.1.2}\enspace Xem chi tiết người dùng \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.1.1.3}\enspace Tìm kiếm và lọc người dùng \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.1.2}\enspace Thêm người dùng \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.1.2.1}\enspace Nhập thông tin người dùng \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.1.2.2}\enspace Phân loại và phân quyền người dùng \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.1.2.3}\enspace Xác nhận thêm người dùng \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.1.2.4}\enspace Huỷ thêm người dùng \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.1.3}\enspace Cập nhật thông tin người dùng \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.1.3.1}\enspace Nhập thông tin người dùng cần chỉnh sửa \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.1.3.2}\enspace Xác nhận cập nhật thông tin người dùng \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.1.3.3}\enspace Huỷ cập nhật thông tin người dùng \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.1.4}\enspace Thay đổi mật khẩu người dùng \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.1.4.1}\enspace Nhập mật khẩu cần chỉnh sửa \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.1.4.2}\enspace Xác nhận thay đổi mật khẩu người dùng \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.1.4.3}\enspace Huỷ thay đổi mật khẩu người dùng \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.1.5}\enspace Cập nhật trạng thái người dùng \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.1.5.1}\enspace Xác nhận cập nhật trạng thái người dùng \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.1.5.2}\enspace Huỷ cập nhật trạng thái người dùng \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.1.6}\enspace Xoá người dùng \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{3.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.1.6.1}\enspace Xác nhận xoá người dùng \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{3.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.1.6.2}\enspace Huỷ xoá người dùng \\
+\hangindent=7.95em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.2}\enspace \textbf{Quản lý nhóm quyền} \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.2.1}\enspace Tra cứu nhóm quyền \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.2.1.1}\enspace Xem danh sách nhóm quyền \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.2.1.2}\enspace Xem chi tiết nhóm quyền \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.2.1.3}\enspace Tìm kiếm và lọc nhóm quyền \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.2.2}\enspace Thêm nhóm quyền \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.2.2.1}\enspace Nhập thông tin nhóm quyền \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.2.2.2}\enspace Xác nhận thêm nhóm quyền \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.2.2.3}\enspace Huỷ thêm nhóm quyền \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.2.3}\enspace Cập nhật thông tin nhóm quyền \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.2.3.1}\enspace Nhập thông tin nhóm quyền cần chỉnh sửa \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.2.3.2}\enspace Xác nhận cập nhật thông tin nhóm quyền \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.2.3.3}\enspace Huỷ cập nhật thông tin nhóm quyền \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.2.4}\enspace Xoá nhóm quyền \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{3.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.2.4.1}\enspace Xác nhận xoá nhóm quyền \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{3.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.2.4.2}\enspace Huỷ xoá nhóm quyền \\
+\hangindent=7.95em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.3}\enspace \textbf{Quản lý độ khó} \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.3.1}\enspace Tra cứu độ khó \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.3.1.1}\enspace Xem danh sách độ khó \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.3.1.2}\enspace Xem chi tiết độ khó \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.3.1.3}\enspace Tìm kiếm và lọc độ khó \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.3.2}\enspace Thêm độ khó \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.3.2.1}\enspace Nhập thông tin độ khó \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.3.2.2}\enspace Xác nhận thêm độ khó \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.3.2.3}\enspace Huỷ thêm độ khó \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.3.3}\enspace Cập nhật thông tin độ khó \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.3.3.1}\enspace Nhập thông tin độ khó cần chỉnh sửa \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.3.3.2}\enspace Xác nhận cập nhật thông tin độ khó \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.3.3.3}\enspace Huỷ cập nhật thông tin độ khó \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.3.4}\enspace Xoá độ khó \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{3.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.3.4.1}\enspace Xác nhận xoá độ khó \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{3.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.3.4.2}\enspace Huỷ xoá độ khó \\
+\hangindent=7.95em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.4}\enspace \textbf{Quản lý câu hỏi} \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.4.1}\enspace Tra cứu câu hỏi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.4.1.1}\enspace Xem danh sách câu hỏi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.4.1.2}\enspace Xem chi tiết câu hỏi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.4.1.3}\enspace Tìm kiếm và lọc câu hỏi \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.4.2}\enspace Thêm câu hỏi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.4.2.1}\enspace Nhập thông tin câu hỏi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.4.2.2}\enspace Xác nhận thêm câu hỏi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.4.2.3}\enspace Huỷ thêm câu hỏi \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.4.3}\enspace Cập nhật thông tin câu hỏi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.4.3.1}\enspace Nhập thông tin câu hỏi cần chỉnh sửa \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.4.3.2}\enspace Xác nhận cập nhật thông tin câu hỏi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.4.3.3}\enspace Huỷ cập nhật thông tin câu hỏi \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.4.4}\enspace Cập nhật vị trí câu hỏi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.4.4.1}\enspace Công khai câu hỏi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.4.4.2}\enspace Chuyển về cá nhân \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.4.4.3}\enspace Lưu trữ câu hỏi \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.4.5}\enspace Xoá câu hỏi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{3.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.4.5.1}\enspace Xác nhận xoá câu hỏi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{3.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.4.5.2}\enspace Huỷ xoá câu hỏi \\
+\hangindent=7.95em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.5}\enspace \textbf{Quản lý đề thi} \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.5.1}\enspace Tra cứu đề thi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.5.1.1}\enspace Xem danh sách đề thi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.5.1.2}\enspace Xem chi tiết đề thi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.5.1.3}\enspace Xem kết quả đề thi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.5.1.4}\enspace Tìm kiếm và lọc đề thi \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.5.2}\enspace Thêm đề thi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.5.2.1}\enspace Nhập thông tin đề thi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.5.2.2}\enspace Cấu hình đề thi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.5.2.3}\enspace Thêm các câu hỏi đề thi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.5.2.4}\enspace Thử đề thi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.5.2.5}\enspace Xác nhận thêm đề thi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.5.2.6}\enspace Huỷ thêm đề thi \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.5.3}\enspace Cập nhật thông tin đề thi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.5.3.1}\enspace Nhập thông tin đề thi cần chỉnh sửa \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.5.3.2}\enspace Chỉnh sửa cấu hình đề thi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.5.3.3}\enspace Chỉnh sửa các câu hỏi đề thi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.5.3.4}\enspace Thử đề thi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.5.3.5}\enspace Xác nhận cập nhật thông tin đề thi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.5.3.6}\enspace Huỷ cập nhật thông tin đề thi \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.5.4}\enspace Xoá đề thi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{3.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.5.4.1}\enspace Xác nhận xoá đề thi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{3.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.5.4.2}\enspace Huỷ xoá đề thi \\
+\hangindent=7.95em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.6}\enspace \textbf{Quản lý môn học} \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.6.1}\enspace Tra cứu môn học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.6.1.1}\enspace Xem danh sách môn học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.6.1.2}\enspace Xem chi tiết môn học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.6.1.3}\enspace Tìm kiếm và lọc môn học \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.6.2}\enspace Thêm môn học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.6.2.1}\enspace Nhập thông tin môn học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.6.2.2}\enspace Nhập thông tin chương môn học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.6.2.3}\enspace Xác nhận thêm môn học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.6.2.4}\enspace Huỷ thêm môn học \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.6.3}\enspace Cập nhật thông tin môn học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.6.3.1}\enspace Nhập thông tin môn học cần chỉnh sửa \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.6.3.2}\enspace Nhập thông tin chương môn học cần chỉnh sửa \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.6.3.3}\enspace Xác nhận cập nhật thông tin môn học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.6.3.4}\enspace Huỷ cập nhật thông tin môn học \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.6.4}\enspace Xoá môn học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{3.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.6.4.1}\enspace Xác nhận xoá môn học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{3.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.6.4.2}\enspace Huỷ xoá môn học \\
+\hangindent=7.95em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.7}\enspace \textbf{Quản lý phân công} \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.7.1}\enspace Tra cứu phân công \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.7.1.1}\enspace Xem danh sách phân công \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.7.1.2}\enspace Xem chi tiết phân công \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.7.1.3}\enspace Tìm kiếm và lọc phân công \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.7.2}\enspace Thêm phân công \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.7.2.1}\enspace Chọn giảng viên phân công \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.7.2.2}\enspace Chọn môn học phân công \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.7.2.3}\enspace Xác nhận thêm phân công \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.7.2.4}\enspace Huỷ thêm phân công \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.7.3}\enspace Xoá phân công \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{3.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.7.3.1}\enspace Xác nhận xoá phân công \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{3.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.7.3.2}\enspace Huỷ xoá phân công \\
+\hangindent=7.95em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.8}\enspace \textbf{Quản lý lớp học} \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.8.1}\enspace Tra cứu lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.8.1.1}\enspace Xem danh sách lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.8.1.2}\enspace Xem chi tiết lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.8.1.3}\enspace Tìm kiếm và lọc lớp học \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.8.2}\enspace Thêm lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.8.2.1}\enspace Nhập thông tin lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.8.2.2}\enspace Chọn giảng viên lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.8.2.3}\enspace Chọn môn học lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.8.2.4}\enspace Xác nhận thêm lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.8.2.5}\enspace Huỷ thêm lớp học \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.8.3}\enspace Cập nhật thông tin lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.8.3.1}\enspace Nhập thông tin lớp học cần chỉnh sửa \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.8.3.2}\enspace Chọn giảng viên lớp học cần chỉnh sửa \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.8.3.3}\enspace Chọn môn học lớp học cần chỉnh sửa \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.8.3.4}\enspace Xác nhận cập nhật thông tin lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.8.3.5}\enspace Huỷ cập nhật thông tin lớp học \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.8.4}\enspace Quản lý thành viên lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.8.4.1}\enspace Xem thông tin thành viên \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.8.4.2}\enspace Tìm kiếm và lọc thành viên \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.8.4.3}\enspace Quản lý mã lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.8.4.4}\enspace Xuất danh sách thành viên \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.8.4.5}\enspace Thêm thành viên \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.8.4.6}\enspace Xoá thành viên \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.8.5}\enspace Ẩn lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.8.5.1}\enspace Xác nhận ẩn lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.8.5.2}\enspace Huỷ ẩn lớp học \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.8.6}\enspace Xoá lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{3.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.8.6.1}\enspace Xác nhận xoá lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{3.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.8.6.2}\enspace Huỷ xoá lớp học \\
+\hangindent=7.95em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.9}\enspace \textbf{Thống kê Ngân hàng và câu hỏi} \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.9.1}\enspace Chọn thời gian thống kê \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.9.1.1}\enspace Chọn Mốc thời gian \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.9.1.2}\enspace Chọn Thời gian cụ thể \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.9.2}\enspace In phiếu thống kê \\
+\hangindent=7.95em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.10}\enspace \textbf{Thống kê Lớp học và sĩ số} \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.10.1}\enspace Chọn thời gian thống kê \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.10.1.1}\enspace Chọn Mốc thời gian \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.10.1.2}\enspace Chọn Thời gian cụ thể \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.10.2}\enspace In phiếu thống kê \\
+\hangindent=7.95em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.11}\enspace \textbf{Thống kê Hoạt động đề thi} \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.11.1}\enspace Chọn thời gian thống kê \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.11.1.1}\enspace Chọn Mốc thời gian \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.11.1.2}\enspace Chọn Thời gian cụ thể \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.11.2}\enspace In phiếu thống kê \\
+\hangindent=7.95em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.12}\enspace \textbf{Thống kê Kết quả học tập} \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.12.1}\enspace Chọn thời gian thống kê \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.12.2}\enspace In phiếu thống kê \\
+\hangindent=7.95em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.13}\enspace \textbf{Tổng quan hệ thống} \\
+\hangindent=4.49em\hangafter=1\texttt{|--}\hspace*{0.5em}\textbf{3}\enspace \textbf{Giáo viên / Giảng viên} \\
+\hangindent=7.95em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.1}\enspace \textbf{Quản lý lớp học giảng dạy} \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.1.1}\enspace Tra cứu lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.1.1.1}\enspace Xem danh sách lớp học được phân công \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.1.1.2}\enspace Xem chi tiết thông tin lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.1.1.3}\enspace Tìm kiếm và lọc lớp học theo môn học, năm học, học kỳ \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{3.1.1.4}\enspace Xem danh sách lớp học đã ẩn \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.1.2}\enspace Thêm lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.1.2.1}\enspace Nhập thông tin lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.1.2.2}\enspace Xác nhận thêm lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{3.1.2.3}\enspace Huỷ thêm lớp học \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.1.3}\enspace Cập nhật thông tin lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.1.3.1}\enspace Nhập thông tin lớp học cần chỉnh sửa \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.1.3.2}\enspace Xác nhận cập nhật thông tin lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{3.1.3.3}\enspace Huỷ cập nhật thông tin lớp học \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.1.4}\enspace Quản lý mã tham gia lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.1.4.1}\enspace Xem mã mời tham gia lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.1.4.2}\enspace Sao chép mã lớp học gửi sinh viên \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{3.1.4.3}\enspace Đặt lại mã tham gia lớp học \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.1.5}\enspace Quản lý thành viên lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.1.5.1}\enspace Xem danh sách sinh viên trong lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.1.5.2}\enspace Tìm kiếm và lọc sinh viên trong lớp \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.1.5.3}\enspace Thêm sinh viên vào lớp thủ công \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.1.5.4}\enspace Nhập danh sách sinh viên từ tệp Excel \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.1.5.5}\enspace Tải tệp Excel mẫu danh sách sinh viên \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.1.5.6}\enspace Xóa sinh viên khỏi lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{3.1.5.7}\enspace Xuất danh sách sinh viên lớp học ra tệp Excel \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.1.6}\enspace Quản lý tài liệu lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.1.6.1}\enspace Xem danh sách tài liệu lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.1.6.2}\enspace Thêm tài liệu học tập mới \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.1.6.3}\enspace Cập nhật thông tin tài liệu lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.1.6.4}\enspace Xóa tài liệu lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{3.1.6.5}\enspace Tải tài liệu lớp học về máy \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.1.7}\enspace Quản lý bảng tin lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.1.7.1}\enspace Xem bảng tin thông báo lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.1.7.2}\enspace Đăng thông báo mới lên bảng tin lớp \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{3.1.7.3}\enspace Xóa thông báo trên bảng tin lớp \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.1.8}\enspace Ẩn lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.1.8.1}\enspace Xác nhận ẩn lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{3.1.8.2}\enspace Huỷ ẩn lớp học \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{3.1.9}\enspace Xoá lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{3.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.1.9.1}\enspace Xác nhận xoá lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{3.5em}\texttt{`--}\hspace*{0.5em}\textbf{3.1.9.2}\enspace Huỷ xoá lớp học \\
+\hangindent=7.95em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.2}\enspace \textbf{Quản lý ngân hàng câu hỏi} \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.2.1}\enspace Tra cứu câu hỏi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.2.1.1}\enspace Xem danh sách câu hỏi trong ngân hàng \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.2.1.2}\enspace Xem chi tiết nội dung, công thức và đáp án câu hỏi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.2.1.3}\enspace Lọc câu hỏi theo môn học phụ trách, chương học, độ khó \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.2.1.4}\enspace Lọc câu hỏi theo phạm vi công khai hoặc cá nhân \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{3.2.1.5}\enspace Tìm kiếm câu hỏi theo nội dung hoặc đáp án \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.2.2}\enspace Thêm câu hỏi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.2.2.1}\enspace Chọn môn học, chương và độ khó câu hỏi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.2.2.2}\enspace Soạn thảo nội dung câu hỏi rich text, công thức và hình ảnh \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.2.2.3}\enspace Thiết lập các phương án đáp án lựa chọn \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.2.2.4}\enspace Chọn đáp án đúng cho câu hỏi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.2.2.5}\enspace Thiết lập trạng thái câu hỏi cá nhân hoặc công khai \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.2.2.6}\enspace Xác nhận thêm câu hỏi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{3.2.2.7}\enspace Huỷ thêm câu hỏi \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.2.3}\enspace Cập nhật câu hỏi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.2.3.1}\enspace Nhập nội dung câu hỏi và đáp án cần chỉnh sửa \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.2.3.2}\enspace Chỉnh sửa chương và độ khó của câu hỏi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.2.3.3}\enspace Xác nhận cập nhật câu hỏi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{3.2.3.4}\enspace Huỷ cập nhật câu hỏi \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.2.4}\enspace Sao chép câu hỏi từ ngân hàng công khai \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.2.4.1}\enspace Xem danh sách câu hỏi công khai trên hệ thống \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.2.4.2}\enspace Xác nhận sao chép câu hỏi về kho cá nhân \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{3.2.4.3}\enspace Huỷ sao chép câu hỏi \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.2.5}\enspace Cập nhật trạng thái câu hỏi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.2.5.1}\enspace Công khai câu hỏi lên ngân hàng chung \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.2.5.2}\enspace Chuyển câu hỏi về chế độ cá nhân \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{3.2.5.3}\enspace Đưa câu hỏi vào lưu trữ \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{3.2.6}\enspace Xoá câu hỏi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{3.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.2.6.1}\enspace Xác nhận xoá câu hỏi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{3.5em}\texttt{`--}\hspace*{0.5em}\textbf{3.2.6.2}\enspace Huỷ xoá câu hỏi \\
+\hangindent=7.95em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.3}\enspace \textbf{Quản lý đề thi} \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.3.1}\enspace Tra cứu đề thi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.3.1.1}\enspace Xem danh sách đề thi theo trạng thái \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.3.1.2}\enspace Xem chi tiết đề thi và thông số cấu hình \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{3.3.1.3}\enspace Tìm kiếm và lọc đề thi theo môn học, trạng thái \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.3.2}\enspace Thêm đề thi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.3.2.1}\enspace Nhập thông tin chung đề thi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.3.2.2}\enspace Phân công đề thi cho lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.3.2.3}\enspace Cấu hình xáo trộn đề thi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.3.2.4}\enspace Cấu hình giám sát chống gian lận và giới hạn chuyển tab \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.3.2.5}\enspace Cấu hình kết quả và làm bài \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.3.2.6}\enspace Thêm câu hỏi thủ công từ ngân hàng câu hỏi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.3.2.7}\enspace Tạo câu hỏi tự động theo bộ lọc ma trận đề \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.3.2.8}\enspace Sắp xếp lại thứ tự câu hỏi trong đề thi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.3.2.9}\enspace Thử làm đề thi chế độ xem trước \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.3.2.10}\enspace Xác nhận thêm đề thi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{3.3.2.11}\enspace Huỷ thêm đề thi \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.3.3}\enspace Cập nhật đề thi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.3.3.1}\enspace Nhập thông tin đề thi cần chỉnh sửa \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.3.3.2}\enspace Chỉnh sửa danh sách lớp học được phân công đề thi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.3.3.3}\enspace Chỉnh sửa cấu hình bảo mật và làm bài của đề thi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.3.3.4}\enspace Thay đổi câu hỏi trong đề thi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.3.3.5}\enspace Thử làm đề thi sau chỉnh sửa \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.3.3.6}\enspace Xác nhận cập nhật thông tin đề thi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{3.3.3.7}\enspace Huỷ cập nhật thông tin đề thi \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{3.3.4}\enspace Xoá đề thi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{3.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.3.4.1}\enspace Xác nhận xoá đề thi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{3.5em}\texttt{`--}\hspace*{0.5em}\textbf{3.3.4.2}\enspace Huỷ xoá đề thi \\
+\hangindent=7.95em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.4}\enspace \textbf{Quản lý kết quả thi và sổ điểm} \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.4.1}\enspace Tra cứu kết quả thi theo lớp \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.4.1.1}\enspace Xem sổ điểm tổng hợp các bài thi trong lớp học \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.4.1.2}\enspace Xem danh sách kết quả bài làm của từng sinh viên \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.4.1.3}\enspace Tìm kiếm sinh viên theo tên hoặc mã số sinh viên \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.4.1.4}\enspace Lọc kết quả thi theo trạng thái bài làm \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{3.4.1.5}\enspace Sắp xếp bảng điểm theo điểm số, thời gian nộp, họ tên \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.4.2}\enspace Xem chi tiết bài làm của sinh viên \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.4.2.1}\enspace Xem chi tiết câu trả lời của sinh viên \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{3.4.2.2}\enspace Xem nhật ký thi và số lần vi phạm chuyển tab của sinh viên \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.4.3}\enspace Thống kê kết quả thi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.4.3.1}\enspace Xem biểu đồ phổ điểm phân phối bài thi \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{3.4.3.2}\enspace Xem các chỉ số thống kê điểm trung bình, cao nhất, thấp nhất \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{3.4.4}\enspace Xuất dữ liệu bảng điểm \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{3.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.4.4.1}\enspace Xác nhận xuất bảng điểm lớp học ra tệp Excel \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{3.5em}\texttt{`--}\hspace*{0.5em}\textbf{3.4.4.2}\enspace Tải tệp bảng điểm về máy \\
+\hangindent=7.95em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.5}\enspace \textbf{Quản lý thông báo} \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.5.1}\enspace Tra cứu thông báo \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.5.1.1}\enspace Xem danh sách thông báo đã tạo \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.5.1.2}\enspace Xem chi tiết nội dung thông báo \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{3.5.1.3}\enspace Lọc thông báo theo lớp học \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.5.2}\enspace Thêm thông báo \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.5.2.1}\enspace Nhập tiêu đề và nội dung thông báo \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.5.2.2}\enspace Chọn lớp học nhận thông báo \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.5.2.3}\enspace Xác nhận thêm thông báo \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{3.5.2.4}\enspace Huỷ thêm thông báo \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.5.3}\enspace Cập nhật thông báo \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.5.3.1}\enspace Nhập thông tin thông báo cần chỉnh sửa \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.5.3.2}\enspace Chỉnh sửa danh sách lớp học nhận thông báo \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.5.3.3}\enspace Xác nhận cập nhật thông báo \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{3.5.3.4}\enspace Huỷ cập nhật thông báo \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{3.5.4}\enspace Xoá thông báo \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{3.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.5.4.1}\enspace Xoá thông báo khỏi lớp học cụ thể \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{3.5em}\texttt{`--}\hspace*{0.5em}\textbf{3.5.4.2}\enspace Xoá hoàn toàn thông báo khỏi hệ thống \\
+\hangindent=7.95em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{3.6}\enspace \textbf{Theo dõi phân công giảng dạy} \\
+\hangindent=11.41em\hangafter=1\texttt{|}\hspace*{3.5em}\texttt{`--}\hspace*{0.5em}\textbf{3.6.1}\enspace Tra cứu môn học phân công \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{5.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.6.1.1}\enspace Xem danh sách môn học được phân công giảng dạy \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{5.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.6.1.2}\enspace Xem chi tiết thông tin môn học phân công \\
+\hangindent=14.87em\hangafter=1\texttt{|}\hspace*{5.5em}\texttt{`--}\hspace*{0.5em}\textbf{3.6.1.3}\enspace Tìm kiếm môn học được phân công \\
+\hangindent=4.49em\hangafter=1\texttt{`--}\hspace*{0.5em}\textbf{4}\enspace \textbf{Học sinh / Sinh viên} \\
+\hangindent=7.95em\hangafter=1\hspace*{2em}\texttt{|--}\hspace*{0.5em}\textbf{4.1}\enspace \textbf{Quản lý lớp học tham gia} \\
+\hangindent=11.41em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.1.1}\enspace Tra cứu lớp học \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.1.1.1}\enspace Xem danh sách các lớp học đã tham gia \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.1.1.2}\enspace Xem chi tiết thông tin lớp học \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.1.1.3}\enspace Tìm kiếm và lọc lớp học theo từ khóa, môn học, học kỳ \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.1.1.4}\enspace Xem danh sách bài kiểm tra sắp đến hạn \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{4.1.1.5}\enspace Xem danh sách lớp học đã ẩn \\
+\hangindent=11.41em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.1.2}\enspace Tham gia lớp học \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.1.2.1}\enspace Nhập mã tham gia lớp học \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.1.2.2}\enspace Xác nhận tham gia lớp học \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{4.1.2.3}\enspace Huỷ tham gia lớp học \\
+\hangindent=11.41em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.1.3}\enspace Tương tác trong lớp học \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.1.3.1}\enspace Xem bảng tin thông báo và trao đổi của lớp học \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.1.3.2}\enspace Xem danh sách bài tập và đề thi được giao trong lớp \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.1.3.3}\enspace Xem danh sách giảng viên và bạn học trong lớp \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.1.3.4}\enspace Xem danh sách tài liệu học tập của lớp học \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{4.1.3.5}\enspace Tải tệp tài liệu học tập về máy \\
+\hangindent=11.41em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.1.4}\enspace Ẩn lớp học \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.1.4.1}\enspace Xác nhận ẩn lớp học \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{4.1.4.2}\enspace Huỷ ẩn lớp học \\
+\hangindent=11.41em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{4.1.5}\enspace Rời khỏi lớp học \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{3.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.1.5.1}\enspace Xác nhận rời khỏi lớp học \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{3.5em}\texttt{`--}\hspace*{0.5em}\textbf{4.1.5.2}\enspace Huỷ rời khỏi lớp học \\
+\hangindent=7.95em\hangafter=1\hspace*{2em}\texttt{|--}\hspace*{0.5em}\textbf{4.2}\enspace \textbf{Quản lý nhiệm vụ bài thi} \\
+\hangindent=11.41em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.2.1}\enspace Tra cứu bài thi \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.2.1.1}\enspace Xem danh sách bài thi theo trạng thái được giao, quá hạn, hoàn thành \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.2.1.2}\enspace Xem chi tiết thông tin bài thi \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{4.2.1.3}\enspace Lọc bài thi theo lớp học hoặc môn học \\
+\hangindent=11.41em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{4.2.2}\enspace Chuẩn bị làm bài thi \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{3.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.2.2.1}\enspace Đọc hướng dẫn và quy định làm bài thi \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{3.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.2.2.2}\enspace Xem thông tin quy định chống gian lận và số lần cho phép chuyển tab \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{3.5em}\texttt{`--}\hspace*{0.5em}\textbf{4.2.2.3}\enspace Bắt đầu làm bài thi \\
+\hangindent=7.95em\hangafter=1\hspace*{2em}\texttt{|--}\hspace*{0.5em}\textbf{4.3}\enspace \textbf{Thực hiện làm bài thi trắc nghiệm} \\
+\hangindent=11.41em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.3.1}\enspace Làm bài thi trực tuyến \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.3.1.1}\enspace Xem nội dung câu hỏi rich text, công thức toán học và hình ảnh \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.3.1.2}\enspace Chọn hoặc thay đổi phương án trả lời cho từng câu hỏi \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{4.3.1.3}\enspace Tự động lưu đáp án đã chọn theo thời gian thực \\
+\hangindent=11.41em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.3.2}\enspace Điều hướng bài thi \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.3.2.1}\enspace Theo dõi đồng hồ đếm ngược thời gian làm bài \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.3.2.2}\enspace Bật hoặc tắt chế độ toàn màn hình khi làm bài \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.3.2.3}\enspace Sử dụng bảng điều hướng danh sách câu hỏi \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{4.3.2.4}\enspace Chuyển trang câu hỏi theo cấu hình đề thi \\
+\hangindent=11.41em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.3.3}\enspace Giám sát và chấp hành quy chế thi \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.3.3.1}\enspace Nhận cảnh báo vi phạm khi rời màn hình hoặc chuyển tab \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.3.3.2}\enspace Xác nhận cảnh báo vi phạm quy chế thi \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{4.3.3.3}\enspace Bị khóa và nộp bài cưỡng chế khi vượt quá số lần chuyển tab cho phép \\
+\hangindent=11.41em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.3.4}\enspace Khôi phục bài thi \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{4.3.4.1}\enspace Tự động khôi phục phiên thi và đáp án đã lưu khi gặp sự cố mạng \\
+\hangindent=11.41em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{4.3.5}\enspace Nộp bài thi \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{3.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.3.5.1}\enspace Kiểm tra trạng thái các câu hỏi chưa trả lời trước khi nộp \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{3.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.3.5.2}\enspace Xác nhận nộp bài thi \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{3.5em}\texttt{`--}\hspace*{0.5em}\textbf{4.3.5.3}\enspace Tự động nộp bài khi hết thời gian làm bài quy định \\
+\hangindent=7.95em\hangafter=1\hspace*{2em}\texttt{|--}\hspace*{0.5em}\textbf{4.4}\enspace \textbf{Xem kết quả và lịch sử thi} \\
+\hangindent=11.41em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.4.1}\enspace Xem kết quả bài thi \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.4.1.1}\enspace Xem điểm số đạt được ngay sau khi nộp bài \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.4.1.2}\enspace Xem số câu đúng, số câu sai và tỷ lệ hoàn thành \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{4.4.1.3}\enspace Xem tổng thời gian đã làm bài \\
+\hangindent=11.41em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.4.2}\enspace Xem lại chi tiết bài thi \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.4.2.1}\enspace Xem lại từng câu hỏi và phương án mình đã chọn \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{4.4.2.2}\enspace Xem đáp án đúng và lời giải chi tiết của từng câu hỏi \\
+\hangindent=11.41em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{4.4.3}\enspace Xem lịch sử làm bài \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{3.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.4.3.1}\enspace Xem danh sách các bài thi đã hoàn thành trong từng lớp học \\
+\hangindent=14.87em\hangafter=1\hspace*{2em}\texttt{|}\hspace*{3.5em}\texttt{`--}\hspace*{0.5em}\textbf{4.4.3.2}\enspace Xem lại kết quả và điểm số các bài thi cũ \\
+\hangindent=7.95em\hangafter=1\hspace*{2em}\texttt{`--}\hspace*{0.5em}\textbf{4.5}\enspace \textbf{Nhận và theo dõi thông báo} \\\nopagebreak[4]
+\hangindent=11.41em\hangafter=1\hspace*{4em}\texttt{`--}\hspace*{0.5em}\textbf{4.5.1}\enspace Tra cứu thông báo \\\nopagebreak[4]
+\hangindent=14.87em\hangafter=1\hspace*{6em}\texttt{|--}\hspace*{0.5em}\textbf{4.5.1.1}\enspace Xem danh sách thông báo từ hệ thống và giảng viên \\\nopagebreak[4]
+\hangindent=14.87em\hangafter=1\hspace*{6em}\texttt{|--}\hspace*{0.5em}\textbf{4.5.1.2}\enspace Xem chi tiết nội dung thông báo \\\nopagebreak[4]
+\hangindent=14.87em\hangafter=1\hspace*{6em}\texttt{`--}\hspace*{0.5em}\textbf{4.5.1.3}\enspace Lọc thông báo theo lớp học \\
+\end{longtable}
+\endgroup

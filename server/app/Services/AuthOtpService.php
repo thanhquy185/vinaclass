@@ -149,10 +149,12 @@ class AuthOtpService
     public function resetPassword(
         string $publicId,
         string $verificationToken,
-        string $newPassword
+        string $newPassword,
+        ?User $currentUser = null,
+        ?string $currentSessionId = null
     ): User
     {
-        return DB::transaction(function () use ($publicId, $verificationToken, $newPassword): User {
+        return DB::transaction(function () use ($publicId, $verificationToken, $newPassword, $currentUser, $currentSessionId): User {
             $otp = AuthOtp::query()->where('public_id', $publicId)->lockForUpdate()->first();
             $this->assertVerifiedPurpose($otp, self::PURPOSE_RESET_PASSWORD, $verificationToken);
 
@@ -163,6 +165,11 @@ class AuthOtpService
             }
 
             $user = User::query()->lockForUpdate()->findOrFail($otp->user_id);
+            if ($currentUser && ((int) $currentUser->id !== (int) $user->id || !$currentSessionId)) {
+                throw ValidationException::withMessages([
+                    'email' => ['Mã xác minh không thuộc tài khoản đang đăng nhập.'],
+                ]);
+            }
             if ($user->is_locked || $user->is_deleted) {
                 throw ValidationException::withMessages([
                     'email' => ['Tài khoản đã bị khóa hoặc ngừng hoạt động.'],
@@ -172,7 +179,11 @@ class AuthOtpService
             $user->password = $newPassword;
             $user->save();
 
-            $this->authSessionService->revokeAllForUser((int) $user->id);
+            if ($currentUser && $currentSessionId) {
+                $this->authSessionService->revokeOtherSessionsForUser((int) $user->id, $currentSessionId);
+            } else {
+                $this->authSessionService->revokeAllForUser((int) $user->id);
+            }
 
             $otp->consumed_at = now();
             $otp->verification_token_hash = null;

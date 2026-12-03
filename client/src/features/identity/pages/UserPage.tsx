@@ -1,4 +1,4 @@
-import { PermissionDeniedAlert, QueryErrorAlert } from "@/shared/components/ui";
+import { PermissionDeniedState, QueryErrorAlert } from "@/shared/components/ui";
 import { AdminHeaderPanel } from "@/shared/components/admin";
 import MainContentLayout from "@/shared/layout/MainContentLayout";
 import { UserDialog } from "@/features/identity/components/UserDialog";
@@ -97,7 +97,7 @@ export function UserPage() {
   if (!canViewUsers) {
     return (
       <MainContentLayout className="w-full">
-        <PermissionDeniedAlert
+        <PermissionDeniedState
           className="m-6"
           message={t("userPage.noViewPermission")}
         />

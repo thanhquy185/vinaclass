@@ -99,9 +99,11 @@ function UserDetailsDialog({
             />
             <UserInfoItem
               label={t("userForm.gender")}
-              value={t(
-                user.profile.isFemale ? "userForm.female" : "userForm.male"
-              )}
+              value={
+                user.profile.isFemale == null
+                  ? "—"
+                  : t(user.profile.isFemale ? "userForm.female" : "userForm.male")
+              }
             />
             <UserInfoItem
               label={t("userForm.dateOfBirth")}

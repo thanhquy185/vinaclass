@@ -13,7 +13,7 @@ use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
-class SubmitTestJob implements ShouldQueue
+class SubmitTestJob implements ShouldQueue, ShouldBeUnique
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
@@ -29,9 +29,19 @@ class SubmitTestJob implements ShouldQueue
 
 
     protected $baiLamId;
-    public function __construct(int $baiLamId)
+
+    /** Keep duplicate schedules for the same attempt from filling the queue. */
+    public $uniqueFor;
+
+    public function __construct(int $baiLamId, int $uniqueFor = 86400)
     {
         $this->baiLamId = $baiLamId;
+        $this->uniqueFor = max(86400, $uniqueFor);
+    }
+
+    public function uniqueId(): string
+    {
+        return (string) $this->baiLamId;
     }
 
     /**

@@ -1,8 +1,10 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Form, Input } from "antd";
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import AuthTemplate from "@/features/auth/components/AuthTemplate";
+import AuthOtpEntry from "@/features/auth/components/AuthOtpEntry";
+import { useOtpCountdown } from "@/features/auth/hooks/useOtpCountdown";
 import {
   authService,
   type AuthOtpChallenge,
@@ -32,23 +34,7 @@ export default function ForgotPasswordPage() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isResending, setIsResending] = useState(false);
-  const [resendSeconds, setResendSeconds] = useState(0);
-
-  useEffect(() => {
-    if (!challenge?.resendAvailableAt) {
-      setResendSeconds(0);
-      return;
-    }
-
-    const updateCountdown = () => {
-      setResendSeconds(
-        Math.max(0, Math.ceil((Date.parse(challenge.resendAvailableAt) - Date.now()) / 1000))
-      );
-    };
-    updateCountdown();
-    const timer = window.setInterval(updateCountdown, 1000);
-    return () => window.clearInterval(timer);
-  }, [challenge?.resendAvailableAt]);
+  const { resend: resendSeconds, expires: expiresSeconds } = useOtpCountdown(challenge);
 
   const handleSubmit = async (values: ForgotPasswordValues) => {
     setErrorMessage(null);
@@ -65,6 +51,10 @@ export default function ForgotPasswordPage() {
 
       if (step === "otp") {
         if (!challenge) return;
+        if (expiresSeconds === 0) {
+          setErrorMessage(t("authOtp.expired"));
+          return;
+        }
         setVerificationToken(
           await authService.verifyOtp(challenge.publicId, values.code)
         );
@@ -73,6 +63,13 @@ export default function ForgotPasswordPage() {
       }
 
       if (!challenge || !verificationToken) return;
+      if (expiresSeconds === 0) {
+        setVerificationToken(null);
+        setStep("otp");
+        form.setFieldValue("code", "");
+        setErrorMessage(t("authOtp.expired"));
+        return;
+      }
       await authService.resetPasswordWithOtp(
         challenge.publicId,
         verificationToken,
@@ -125,6 +122,14 @@ export default function ForgotPasswordPage() {
           </p>
         </div>
 
+        <div className="auth-step-indicator" aria-label={t("authOtp.progressLabel")}>
+          {["email", "otp", "password"].map((item, index) => (
+            <span key={item} className={step === item ? "is-active" : ""}>
+              {index + 1}. {t(`forgotPasswordPage.step${index + 1}`)}
+            </span>
+          ))}
+        </div>
+
         <Form<ForgotPasswordValues>
           form={form}
           layout="vertical"
@@ -156,43 +161,15 @@ export default function ForgotPasswordPage() {
           )}
 
           {step === "otp" && (
-            <>
-              <p className="auth-register-note" role="status">
-                {t("forgotPasswordPage.otpSent", {
-                  email: challenge?.email ?? "",
-                })}
-              </p>
-              <Form.Item
-                label={t("forgotPasswordPage.otpLabel")}
-                name="code"
-                rules={[
-                  { required: true, message: t("forgotPasswordPage.otpRequired") },
-                  { len: 6, message: t("forgotPasswordPage.otpLength") },
-                  { pattern: /^\d{6}$/, message: t("forgotPasswordPage.otpDigits") },
-                ]}
-              >
-                <Input
-                  id="forgot-password-otp"
-                  size="large"
-                  inputMode="numeric"
-                  autoComplete="one-time-code"
-                  maxLength={6}
-                  placeholder={t("forgotPasswordPage.otpPlaceholder")}
-                />
-              </Form.Item>
-              <button
-                type="button"
-                className="auth-text-button"
-                onClick={() => void resendCode()}
-                disabled={isResending || resendSeconds > 0}
-              >
-                {resendSeconds > 0
-                  ? t("forgotPasswordPage.resendIn", { seconds: resendSeconds })
-                  : isResending
-                    ? t("forgotPasswordPage.resending")
-                    : t("forgotPasswordPage.resend")}
-              </button>
-            </>
+            challenge && <AuthOtpEntry
+              challenge={challenge}
+              resendSeconds={resendSeconds}
+              expiresSeconds={expiresSeconds}
+              isResending={isResending}
+              isBusy={isSubmitting}
+              onResend={() => void resendCode()}
+              id="forgot-password-otp"
+            />
           )}
 
           {step === "password" && (
@@ -202,7 +179,7 @@ export default function ForgotPasswordPage() {
                 name="newPassword"
                 rules={[
                   { required: true, message: t("forgotPasswordPage.passwordRequired") },
-                  { min: 6, message: t("forgotPasswordPage.passwordLength") },
+                  { min: 8, message: t("forgotPasswordPage.passwordLength") },
                   {
                     pattern: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/,
                     message: t("forgotPasswordPage.passwordComplexity"),
@@ -250,7 +227,7 @@ export default function ForgotPasswordPage() {
             </div>
           )}
 
-          <button type="submit" className="auth-submit" disabled={isSubmitting}>
+          <button type="submit" className="auth-submit" disabled={isSubmitting || isResending || (step === "otp" && expiresSeconds === 0)}>
             {isSubmitting
               ? t("forgotPasswordPage.submitting")
               : step === "email"
@@ -261,11 +238,12 @@ export default function ForgotPasswordPage() {
           </button>
         </Form>
 
-        <p className="auth-form__switch">
+        <p className="auth-form__switch auth-form__switch--actions">
           {step !== "email" && (
             <button
               type="button"
               className="auth-text-button"
+              disabled={isSubmitting || isResending}
               onClick={() => {
                 setStep("email");
                 setChallenge(null);
@@ -280,7 +258,7 @@ export default function ForgotPasswordPage() {
             >
               {t("forgotPasswordPage.backToEmail")}
             </button>
-          )}{" "}
+          )}
           <Link to="/login">{t("forgotPasswordPage.backToLogin")}</Link>
         </p>
       </div>

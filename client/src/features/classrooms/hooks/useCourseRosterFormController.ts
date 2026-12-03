@@ -16,8 +16,11 @@ export function useCourseRosterFormController({
     groupId,
     onClose,
   });
-  const rosterImport = useCourseRosterImportController({ groupId, onClose });
-  const isBusy = manualEnrollment.isAdding || rosterImport.isImporting;
+  const rosterImport = useCourseRosterImportController({ groupId });
+  const isBusy =
+    manualEnrollment.isAdding ||
+    rosterImport.isImporting ||
+    rosterImport.isPreviewing;
 
   const handleClose = () => {
     if (isBusy) return;
@@ -33,9 +36,12 @@ export function useCourseRosterFormController({
     selectedTab,
     setSelectedTab,
     selectedFile: rosterImport.selectedFile,
+    preview: rosterImport.preview,
+    result: rosterImport.result,
     isBusy,
     isAdding: manualEnrollment.isAdding,
     isImporting: rosterImport.isImporting,
+    isPreviewing: rosterImport.isPreviewing,
     handleBeforeUpload: rosterImport.handleBeforeUpload,
     handleRemoveFile: rosterImport.handleRemoveFile,
     handleImportStudents: rosterImport.handleImportStudents,

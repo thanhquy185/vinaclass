@@ -21,10 +21,10 @@ class ExamAttemptTimingService
 
     public function scheduleAutomaticSubmission(int $examAttemptId, int $seconds): void
     {
-        $seconds += 10;
+        $delaySeconds = max(0, $seconds) + 10;
 
-        SubmitTestJob::dispatch($examAttemptId)
+        SubmitTestJob::dispatch($examAttemptId, $delaySeconds + 86400)
             ->onConnection('database')
-            ->delay(now()->addSecond($seconds));
+            ->delay(now()->addSeconds($delaySeconds));
     }
 }
