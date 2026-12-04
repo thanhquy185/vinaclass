@@ -35,6 +35,8 @@ interface TestDetailContentProps {
   onEdit: () => void;
   onView: () => void;
   onDelete: () => void;
+  canEdit: boolean;
+  canDelete: boolean;
 }
 
 export default function TestDetailContent({
@@ -50,6 +52,8 @@ export default function TestDetailContent({
   onEdit,
   onView,
   onDelete,
+  canEdit,
+  canDelete,
 }: TestDetailContentProps) {
   const { t } = useTranslation();
   const assignedGroups = courseGroups ?? [];
@@ -59,7 +63,7 @@ export default function TestDetailContent({
       ? "testPage.filter.notOpened"
       : examStatus.status === "OPENING"
         ? "testPage.filter.opening"
-        : "testPage.filter.closed",
+        : "testPage.filter.closed"
   );
   const statusVariant =
     examStatus.status === "UPCOMING"
@@ -89,9 +93,11 @@ export default function TestDetailContent({
               >
                 <Icon name="play" /> {t("testDetailPage.actions.preview")}
               </Button>
-              <Button variant="outline" size="medium" onClick={onEdit}>
-                <Icon name="edit" /> {t("testDetailPage.actions.edit")}
-              </Button>
+              {canEdit && (
+                <Button variant="outline" size="medium" onClick={onEdit}>
+                  <Icon name="edit" /> {t("testDetailPage.actions.edit")}
+                </Button>
+              )}
 
               <Dropdown
                 trigger={
@@ -106,14 +112,18 @@ export default function TestDetailContent({
                 <DropdownItem icon={<Info size={16} />} onClick={onView}>
                   {t("testDetailPage.actions.viewDetail")}
                 </DropdownItem>
-                <div className="my-1 border-t border-other-divider" />
-                <DropdownItem
-                  variant="error"
-                  icon={<Trash size={16} />}
-                  onClick={onDelete}
-                >
-                  {t("testDetailPage.actions.delete")}
-                </DropdownItem>
+                {canDelete && (
+                  <>
+                    <div className="my-1 border-t border-other-divider" />
+                    <DropdownItem
+                      variant="error"
+                      icon={<Trash size={16} />}
+                      onClick={onDelete}
+                    >
+                      {t("testDetailPage.actions.delete")}
+                    </DropdownItem>
+                  </>
+                )}
               </Dropdown>
             </div>
           }

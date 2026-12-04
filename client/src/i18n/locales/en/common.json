@@ -1622,7 +1622,7 @@
       "classEnrollment": "Classes & enrollment",
       "questionBank": "Question bank"
     },
-    "empty": "There is no data for this period yet.",
+    "empty": "There is no matching data to display.",
     "loadError": "Unable to load statistics. Please try again.",
     "period": {
       "granularity": "Time period",
@@ -1636,16 +1636,20 @@
       "invalidRange": "Choose a valid date range of no more than 10 years.",
       "print": "Print statistics",
       "printedPeriod": "Statistics period: {{period}}",
+      "currentSnapshot": "Current class snapshot",
       "printedAt": "Printed at: {{date}}",
       "basis": {
-        "learningOutcomes": "Attempts are filtered by start date; scores and statuses reflect their current state.",
-        "examActivity": "Exams are counted by creation date, class schedules by overlap, and attempts by start date.",
-        "classEnrollment": "Shows current enrollment for classes using the schedules currently saved for this period; enrollment and schedule change history are not stored.",
-        "questionBank": "Questions are counted by creation date and current status; usage uses the link date, falling back to the exam creation date for older records without one."
+        "learningOutcomes": "Charts and tables filter attempts by start date. The exam and class table uses schedules overlapping the selected time and each student's latest submitted score in the period.",
+        "examActivity": "Exams are counted by creation date and class schedules by overlap. Progress counts current class members and attempts started in the period.",
+        "classEnrollment": "Current data for all visible classes. Semester and academic year are class details; enrollment history is not stored.",
+        "questionBank": "Questions are counted by creation date and current status, grouped by subject, chapter, and difficulty. Usage follows the date added to an exam; older records without that date use the exam creation date."
       }
     },
     "subjectUnavailable": "Subject information unavailable",
     "unassignedDifficulty": "Unclassified",
+    "unassignedChapter": "No chapter assigned",
+    "outOfRangeScore": "Out of range",
+    "outOfRangeNotice": "{{count}} submitted attempts have scores outside 0–10. These scores are excluded from averages.",
     "studentCount": "{{count}} students",
     "questionNumber": "Question #{{id}}",
     "usageCount": "Included in {{count}} exams",
@@ -1655,18 +1659,18 @@
       "ongoingExams": "Exams scheduled in period",
       "upcomingExams": "Upcoming exams in period",
       "inProgressAttempts": "Unsubmitted attempts started in period",
-      "activeClasses": "Classes with exams in period",
-      "totalEnrollments": "Students in current class rosters",
+      "activeClasses": "Current classes",
+      "totalEnrollments": "Current class enrollments",
       "averageClassSize": "Current average class size",
-      "subjects": "Subjects with exams in period",
+      "subjects": "Subjects with current classes",
       "totalQuestions": "Questions created in period",
       "publishedQuestions": "Published among new questions",
       "privateQuestions": "Private among new questions",
       "archivedQuestions": "Archived among new questions",
-      "questionUsage": "Questions added to exams in period",
+      "questionUsage": "Recorded question uses in period",
       "submittedAttempts": "Submitted attempts",
-      "completionRate": "Exam completion rate",
-      "averageScore": "Average score"
+      "completionRate": "Submitted attempt rate",
+      "averageScore": "Average submitted attempt score"
     },
     "charts": {
       "attemptTrend": "Attempts started in period",
@@ -1676,30 +1680,49 @@
       "averageScore": "Average score",
       "mostAttemptedExams": "Exams with the most starts in period",
       "submittedOfAttempts": "Submitted {{submitted}} / {{attempts}} attempts",
-      "studentsBySubject": "Current students by subject with exams in period",
-      "largestClasses": "Classes with the largest current rosters",
+      "studentsBySubject": "Current students by subject",
+      "largestClasses": "Classes with the largest rosters",
       "questionsByDifficulty": "Questions created in period by difficulty",
       "questionsBySubject": "Questions created in period by subject",
-      "mostUsedQuestions": "Questions added to the most exams in period",
+      "questionsByChapter": "Chapters with the most questions created in period",
+      "mostUsedQuestions": "Questions with the most recorded uses in period",
       "students": "Students",
       "questions": "Questions"
+    },
+    "assignments": {
+      "activityTitle": "Progress by exam and class",
+      "resultsTitle": "Results by exam and class",
+      "currentRosterHint": "Counts use active students on current class rosters, once per exam, and attempts started in the selected period within the currently saved schedule. Changes to schedules or class rosters may make this table differ from total attempts. Retaking students may have a submission while working on a new attempt; scores use their latest submitted attempt in the period.",
+      "examAndClass": "Exam · Class",
+      "phase": "Schedule",
+      "eligible": "Active students",
+      "notStarted": "Not started",
+      "inProgress": "In progress",
+      "submitted": "Has submitted",
+      "participationRate": "Submission rate",
+      "averageScore": "Avg. score",
+      "phases": {
+        "upcoming": "Upcoming",
+        "open": "Open",
+        "closed": "Closed"
+      }
     },
     "reports": {
       "learningOutcomes": {
         "title": "Learning outcomes",
-        "description": "Track scores and exam completion across subjects."
+        "description": "Track scores by subject, exam, and class."
       },
       "examActivity": {
         "title": "Exam activity",
-        "description": "Track exam schedules, attempts, and student participation."
+        "description": "Track schedules and attempt progress for each class."
       },
       "classEnrollment": {
         "title": "Classes & enrollment",
-        "description": "Track class sizes and student enrollment by subject."
+        "description": "View current class sizes and enrollment by subject."
       },
       "questionBank": {
         "title": "Question bank",
-        "description": "Track question composition, publication status, and usage."
+        "description": "View questions by subject, chapter, difficulty, status, and usage."
       }
     }
   },

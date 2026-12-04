@@ -63,7 +63,11 @@ class ExamUpdateValidator
             );
         }
 
-        $questionIds = array_key_exists('questions', $data)
+        if (array_key_exists('questions', $data) && $hasAttempts) {
+            $this->assertQuestionsUnchanged($exam, $data['questions']);
+        }
+
+        $questionIds = array_key_exists('questions', $data) && !$hasAttempts
             ? collect($data['questions'])->pluck('id')->map(fn ($id) => (int) $id)->unique()
             : ($subjectId !== (int) $exam->subject_id
                 ? $exam->questions()->pluck('questions.id')->map(fn ($id) => (int) $id)->unique()
@@ -75,10 +79,6 @@ class ExamUpdateValidator
                 $actor,
                 $isAdmin
             );
-        }
-
-        if (array_key_exists('questions', $data) && $hasAttempts) {
-            $this->assertQuestionsUnchanged($exam, $data['questions']);
         }
 
         return new ExamUpdatePlan($courseGroupAssignmentsChanged, $scheduleChanged);

@@ -98,20 +98,6 @@ const formatBucket = (
   }).format(date);
 };
 
-const formatDailyBucket = (
-  bucket: string,
-  locale: string,
-  includeYear: boolean
-): string => {
-  const date = new Date(`${bucket}T00:00:00Z`);
-  return new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-US", {
-    day: "numeric",
-    month: "short",
-    ...(includeYear ? { year: "numeric" as const } : {}),
-    timeZone: "UTC",
-  }).format(date);
-};
-
 function HorizontalBarChart({
   data,
   nameKey,
@@ -217,6 +203,143 @@ function RankedList<T extends { id: number }>({
   );
 }
 
+function AssignmentStatsPanel({
+  statistics,
+  mode,
+  locale,
+}: {
+  statistics: AdminStatistics;
+  mode: "activity" | "results";
+  locale: string;
+}) {
+  const { t } = useTranslation("common");
+  const rows = statistics.assignmentStats;
+  const isActivity = mode === "activity";
+
+  return (
+    <div className="statistics-assignment-panel xl:col-span-2">
+      <ChartPanel
+        title={t(
+          isActivity
+            ? "statistics.assignments.activityTitle"
+            : "statistics.assignments.resultsTitle"
+        )}
+      >
+        <p className="text-caption mb-4 text-text-secondary">
+          {t("statistics.assignments.currentRosterHint")}
+        </p>
+        {rows.length === 0 ? (
+          <Empty description={t("statistics.empty")} />
+        ) : (
+          <div className="statistics-assignment-table max-h-[560px] overflow-auto rounded-xl border border-other-outlined-border">
+            <table className="text-body-2 w-full min-w-[760px] border-collapse text-left">
+              <thead className="sticky top-0 z-10 bg-background-body-background text-text-secondary">
+                <tr>
+                  <th scope="col" className="px-4 py-3 font-medium">
+                    {t("statistics.assignments.examAndClass")}
+                  </th>
+                  <th scope="col" className="px-3 py-3 font-medium">
+                    {t("statistics.assignments.phase")}
+                  </th>
+                  <th scope="col" className="px-3 py-3 text-right font-medium">
+                    {t("statistics.assignments.eligible")}
+                  </th>
+                  {isActivity && (
+                    <>
+                      <th
+                        scope="col"
+                        className="px-3 py-3 text-right font-medium"
+                      >
+                        {t("statistics.assignments.notStarted")}
+                      </th>
+                      <th
+                        scope="col"
+                        className="px-3 py-3 text-right font-medium"
+                      >
+                        {t("statistics.assignments.inProgress")}
+                      </th>
+                    </>
+                  )}
+                  <th scope="col" className="px-3 py-3 text-right font-medium">
+                    {t("statistics.assignments.submitted")}
+                  </th>
+                  {!isActivity && (
+                    <>
+                      <th
+                        scope="col"
+                        className="px-3 py-3 text-right font-medium"
+                      >
+                        {t("statistics.assignments.participationRate")}
+                      </th>
+                      <th
+                        scope="col"
+                        className="px-4 py-3 text-right font-medium"
+                      >
+                        {t("statistics.assignments.averageScore")}
+                      </th>
+                    </>
+                  )}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-other-divider">
+                {rows.map((row) => (
+                  <tr
+                    key={`${row.examId}:${row.courseGroupId}`}
+                    className="bg-background-paper text-text-primary"
+                  >
+                    <th scope="row" className="px-4 py-3 font-medium">
+                      <span className="block max-w-[260px] truncate">
+                        {row.examName}
+                      </span>
+                      <span className="text-caption block max-w-[260px] truncate font-normal text-text-secondary">
+                        {row.className}
+                      </span>
+                    </th>
+                    <td className="px-3 py-3 text-text-secondary">
+                      {t(`statistics.assignments.phases.${row.phase}`)}
+                    </td>
+                    <td className="px-3 py-3 text-right">
+                      {row.eligibleStudents.toLocaleString(locale)}
+                    </td>
+                    {isActivity && (
+                      <>
+                        <td className="px-3 py-3 text-right">
+                          {row.notStartedStudents.toLocaleString(locale)}
+                        </td>
+                        <td className="px-3 py-3 text-right">
+                          {row.inProgressStudents.toLocaleString(locale)}
+                        </td>
+                      </>
+                    )}
+                    <td className="px-3 py-3 text-right font-semibold">
+                      {row.submittedStudents.toLocaleString(locale)}
+                    </td>
+                    {!isActivity && (
+                      <>
+                        <td className="px-3 py-3 text-right">
+                          {row.phase === "upcoming" ||
+                          row.eligibleStudents === 0
+                            ? "—"
+                            : `${((row.submittedStudents / row.eligibleStudents) * 100).toLocaleString(locale, { maximumFractionDigits: 1 })}%`}
+                        </td>
+                        <td className="px-4 py-3 text-right">
+                          {row.averageScore === null
+                            ? "—"
+                            : `${row.averageScore.toLocaleString(locale, { maximumFractionDigits: 2 })} / 10`}
+                        </td>
+                      </>
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </ChartPanel>
+    </div>
+  );
+}
+
 function LearningOutcomeCharts({
   statistics,
   locale,
@@ -237,7 +360,13 @@ function LearningOutcomeCharts({
         ) : (
           <ResponsiveContainer width="100%" height={260}>
             <BarChart
-              data={statistics.scoreDistribution}
+              data={statistics.scoreDistribution.map((item) => ({
+                ...item,
+                range:
+                  item.range === "out-of-range"
+                    ? t("statistics.outOfRangeScore")
+                    : item.range,
+              }))}
               margin={{ top: 8, right: 12, left: -18, bottom: 0 }}
             >
               <CartesianGrid
@@ -288,6 +417,11 @@ function LearningOutcomeCharts({
           domain={[0, 10]}
         />
       </ChartPanel>
+      <AssignmentStatsPanel
+        statistics={statistics}
+        mode="results"
+        locale={locale}
+      />
     </div>
   );
 }
@@ -330,7 +464,10 @@ function ExamActivityCharts({
                   if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
                     return statistics.period.type === "month"
                       ? String(Number(value.slice(-2)))
-                      : formatDailyBucket(value, locale, spansCalendarYears);
+                      : `${Number(value.slice(-2))}/${Number(value.slice(5, 7))}${spansCalendarYears ? `/${value.slice(2, 4)}` : ""}`;
+                  }
+                  if (locale === "vi") {
+                    return `T${Number(value.slice(5, 7))}${spansCalendarYears ? `/${value.slice(2, 4)}` : ""}`;
                   }
                   return formatMonth(value, locale, spansCalendarYears);
                 }}
@@ -421,6 +558,11 @@ function ExamActivityCharts({
           }}
         </RankedList>
       </ChartPanel>
+      <AssignmentStatsPanel
+        statistics={statistics}
+        mode="activity"
+        locale={locale}
+      />
     </div>
   );
 }
@@ -518,6 +660,32 @@ function QuestionBankCharts({
           valueLabel={t("statistics.charts.questions")}
         />
       </ChartPanel>
+
+      <div className="xl:col-span-2">
+        <ChartPanel title={t("statistics.charts.questionsByChapter")}>
+          <RankedList
+            rows={statistics.chapterQuestionBank}
+            emptyLabel={t("statistics.empty")}
+            columns
+          >
+            {(chapter) => (
+              <div className="flex items-center justify-between gap-4">
+                <div className="min-w-0">
+                  <p className="text-body-2 truncate font-medium text-text-primary">
+                    {chapter.chapterName ?? t("statistics.unassignedChapter")}
+                  </p>
+                  <p className="text-caption mt-1 truncate text-text-secondary">
+                    {chapter.subjectName}
+                  </p>
+                </div>
+                <span className="text-body-2 shrink-0 font-semibold text-text-primary">
+                  {chapter.questionCount.toLocaleString(locale)}
+                </span>
+              </div>
+            )}
+          </RankedList>
+        </ChartPanel>
+      </div>
 
       <div className="xl:col-span-2">
         <ChartPanel title={t("statistics.charts.mostUsedQuestions")}>

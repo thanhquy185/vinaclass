@@ -6,7 +6,7 @@ import {
   ClipboardList,
   Timer,
 } from "lucide-react";
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import Logo from "@/shared/components/ui/Logo/Logo";
 import { Button } from "@/shared/components/ui";
@@ -22,6 +22,7 @@ import { useTranslation } from "react-i18next";
 import { formatFullDateTimeVN } from "@/shared/utils/date-time";
 import { useExamPreviewController } from "@/features/assessments/hooks/useExamPreviewController";
 import { useToastStore } from "@/shared/stores/useToastStore";
+import { getApiErrorMessage } from "@/shared/utils/apiError";
 
 export const ExamInstruction = () => {
   const { t } = useTranslation();
@@ -34,8 +35,10 @@ export const ExamInstruction = () => {
   const { user } = useAuthStore();
   const showToast = useToastStore((state) => state.showToast);
   const { startLoading, stopLoading } = useLoadingStore();
+  const isStarting = useRef(false);
 
   const handleStart = async () => {
+    if (isStarting.current) return;
     // Initialize a local attempt for teacher and admin previews.
     if (mode === "PREVIEW") {
       if (!testData?.questions?.length) {
@@ -59,21 +62,30 @@ export const ExamInstruction = () => {
       return;
     }
 
+    if (!user?.id || !testData?.id) {
+      showToast(t("examPage.loadExamError"), "error");
+      return;
+    }
+    isStarting.current = true;
     startLoading();
 
     // Start a persisted attempt for the student.
     try {
       await startExam({
-        studentId: user?.id || 0,
-        examId: testData?.id || 0,
+        studentId: user.id,
+        examId: testData.id,
       });
 
       // The mutation synchronizes the attempt store before navigation.
       navigate("doing");
     } catch (error) {
-      console.error("Failed to start exam:", error);
+      showToast(
+        getApiErrorMessage(error) ?? t("examPage.loadExamError"),
+        "error"
+      );
     } finally {
       stopLoading();
+      isStarting.current = false;
     }
   };
 
@@ -101,7 +113,7 @@ export const ExamInstruction = () => {
       <main className="mx-auto flex w-full max-w-[1120px] flex-1 flex-col px-4 pb-28 sm:px-6 lg:px-8">
         <AdminPanel className="min-w-0 overflow-hidden">
           <header className="flex items-start gap-3 border-b border-other-divider px-4 py-5 sm:px-6">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-custom-background-primary-background text-primary-main">
+            <span className="bg-custom-background-primary-background flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-primary-main">
               <ClipboardCheck size={21} aria-hidden="true" />
             </span>
             <div className="min-w-0 flex-1">
@@ -110,15 +122,15 @@ export const ExamInstruction = () => {
                   {t("examInstruction.title")}
                 </span>
                 {mode === "PREVIEW" && (
-                  <span className="rounded-full bg-custom-background-primary-background px-2.5 py-1 text-xs font-semibold text-primary-main">
+                  <span className="bg-custom-background-primary-background rounded-full px-2.5 py-1 text-xs font-semibold text-primary-main">
                     {t("assessmentPreview.badge")}
                   </span>
                 )}
               </div>
-              <h1 className="text-h5 mt-1 break-words font-semibold text-text-primary sm:text-h4">
+              <h1 className="text-h5 sm:text-h4 mt-1 break-words font-semibold text-text-primary">
                 {testData?.examName}
               </h1>
-              <p className="text-body-2 mt-1 max-w-3xl text-text-secondary sm:text-body-1">
+              <p className="text-body-2 sm:text-body-1 mt-1 max-w-3xl text-text-secondary">
                 {t("examInstruction.welcome", { testName: testData?.examName })}
               </p>
             </div>
@@ -224,7 +236,7 @@ export const ExamInstruction = () => {
               </ul>
               {mode === "PREVIEW" && (
                 <div className="mt-auto pt-6">
-                  <div className="rounded-lg border border-primary-main/20 bg-background-paper p-3 text-sm text-text-secondary">
+                  <div className="border-primary-main/20 rounded-lg border bg-background-paper p-3 text-sm text-text-secondary">
                     {t("assessmentPreview.description")}
                   </div>
                 </div>
@@ -234,7 +246,7 @@ export const ExamInstruction = () => {
         </AdminPanel>
       </main>
 
-      <footer className="fixed inset-x-0 bottom-0 z-20 border-t border-other-outlined-border bg-background-paper/95 px-4 py-3 backdrop-blur sm:px-6">
+      <footer className="bg-background-paper/95 fixed inset-x-0 bottom-0 z-20 border-t border-other-outlined-border px-4 py-3 backdrop-blur sm:px-6">
         <div className="mx-auto flex max-w-[1120px] items-center justify-between gap-3">
           <span className="text-caption hidden text-text-disabled sm:inline">
             {t("examInstruction.footerHint")}

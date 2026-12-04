@@ -6,7 +6,10 @@ import {
   useCreateExam,
   useUpdateExam,
 } from "@/features/assessments/hooks/useExamMutations";
-import { mapExamToCreatePayload } from "@/features/assessments/utils/exam";
+import {
+  mapExamToCreatePayload,
+  mapExamToUpdatePayload,
+} from "@/features/assessments/utils/exam";
 import { TestFormValidate } from "@/features/assessments/utils/test-form.validate";
 import { useLoadingStore } from "@/shared/stores/useLoadingStore";
 import { useToastStore } from "@/shared/stores/useToastStore";
@@ -18,6 +21,7 @@ interface UseExamDraftActionsOptions {
   userId?: number;
   examId?: string;
   isAddMode: boolean;
+  originalExam?: Exam;
   navigate: NavigateFunction;
 }
 
@@ -27,6 +31,7 @@ export function useExamDraftActions({
   userId,
   examId,
   isAddMode,
+  originalExam,
   navigate,
 }: UseExamDraftActionsOptions) {
   const { t } = useTranslation();
@@ -44,37 +49,41 @@ export function useExamDraftActions({
       return;
     }
 
-    if (examQuestions.length === 0) {
+    if (isAddMode && examQuestions.length === 0) {
       setFormError("addQuestionTestPage.validation.questionsRequired");
       return;
     }
 
-    const validationErrors = TestFormValidate.create({
-      examName: testData.examName ?? "",
-      startTime: testData.startTime ?? "",
-      endTime: testData.endTime ?? "",
-      durationMinutes: testData.durationMinutes ?? 0,
-      subjectId: testData.subject?.id ?? testData.subjectId ?? 0,
-      courseGroupIds: testData.courseGroups?.map((group) => group.id) ?? [],
-      creatorId: testData.creatorId ?? userId ?? 0,
-    });
+    const validationErrors = isAddMode
+      ? TestFormValidate.create({
+          examName: testData.examName ?? "",
+          startTime: testData.startTime ?? "",
+          endTime: testData.endTime ?? "",
+          durationMinutes: testData.durationMinutes ?? 0,
+          subjectId: testData.subject?.id ?? testData.subjectId ?? 0,
+          courseGroupIds: testData.courseGroups?.map((group) => group.id) ?? [],
+          creatorId: testData.creatorId ?? userId ?? 0,
+        })
+      : {};
     const firstValidationError = Object.values(validationErrors)[0];
     if (firstValidationError) {
       setFormError(firstValidationError);
       return;
     }
 
-    const payload = mapExamToCreatePayload(testData);
+    const payload = isAddMode
+      ? mapExamToCreatePayload(testData)
+      : originalExam && mapExamToUpdatePayload(testData, originalExam);
     if (!payload) {
       setFormError("addQuestionTestPage.validation.payloadInvalid");
       return;
     }
 
-    const totalScore = payload.questions.reduce(
+    const totalScore = (payload.questions ?? []).reduce(
       (sum, question) => sum + question.score,
       0
     );
-    if (Math.abs(totalScore - 10) > 0.001) {
+    if (payload.questions && Math.abs(totalScore - 10) > 0.001) {
       setFormError("addQuestionTestPage.validation.totalScoreInvalid");
       return;
     }
@@ -96,18 +105,21 @@ export function useExamDraftActions({
     );
 
     if (isAddMode) {
-      createExam(payload, {
-        onSuccess: (response) => {
-          navigate(`/tests/${response.data.id}`);
-        },
-        onError: (error) =>
-          showToast(
-            getApiErrorMessage(error) ??
-              t("addQuestionTestPage.toast.saveError"),
-            "error"
-          ),
-        onSettled: () => stopLoading(),
-      });
+      createExam(
+        payload as NonNullable<ReturnType<typeof mapExamToCreatePayload>>,
+        {
+          onSuccess: (response) => {
+            navigate(`/tests/${response.data.id}`);
+          },
+          onError: (error) =>
+            showToast(
+              getApiErrorMessage(error) ??
+                t("addQuestionTestPage.toast.saveError"),
+              "error"
+            ),
+          onSettled: () => stopLoading(),
+        }
+      );
       return;
     }
 
@@ -131,7 +143,7 @@ export function useExamDraftActions({
 
   return {
     formError,
-    isSaving: isCreatingExam || isUpdatingExam,
+    isSaving: isCreatingExam || isUpdatingExam || (!isAddMode && !originalExam),
     clearFormError,
     handleSave,
   };

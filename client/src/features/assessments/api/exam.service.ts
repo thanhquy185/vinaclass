@@ -28,7 +28,7 @@ export const examService = {
 
   updateExam: (
     examId: number,
-    payload: CreateExamPayload
+    payload: Partial<CreateExamPayload>
   ): Promise<ApiResponse<Exam>> => axiosClient.put(`/exams/${examId}`, payload),
 
   deleteExam: (examId: number): Promise<ApiResponse<boolean>> =>

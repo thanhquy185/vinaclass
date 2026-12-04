@@ -95,6 +95,7 @@ export function useTestFormController({
   const validateTestField = useTestFormValidation({
     form: draft.form,
     userId: user?.id,
+    isEditMode,
   });
   const { creatorError, handleContinue } = useTestFormActions({
     form: draft.form,

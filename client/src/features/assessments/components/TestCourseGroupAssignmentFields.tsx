@@ -96,7 +96,7 @@ export function TestCourseGroupAssignmentFields({
 
             <AdminFormField
               label={t("testFormPage.fields.courseGroups.label")}
-              required
+              required={!isEditMode}
               className="mb-0"
             >
               {isPermissionNavigationEnabled &&
@@ -179,7 +179,7 @@ export function TestCourseGroupAssignmentFields({
                     {groupOptions.map((group) => (
                       <div
                         key={group.value}
-                        className="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-other-outlined-border bg-background-paper px-3 py-2.5 transition-colors hover:border-primary-main/50 hover:bg-custom-background-primary-background has-[:checked]:border-primary-main has-[:checked]:bg-custom-background-primary-background"
+                        className="hover:border-primary-main/50 hover:bg-custom-background-primary-background has-[:checked]:bg-custom-background-primary-background flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-other-outlined-border bg-background-paper px-3 py-2.5 transition-colors has-[:checked]:border-primary-main"
                       >
                         <Checkbox value={group.value} className="w-full">
                           <span className="min-w-0 truncate text-sm font-medium text-text-primary">

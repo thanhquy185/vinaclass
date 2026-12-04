@@ -42,6 +42,7 @@ export interface AdminStatistics {
     inProgressAttempts: number;
     completionRate: number;
     averageScore: number | null;
+    outOfRangeScores: number;
   };
   classStats: {
     activeClasses: number;
@@ -106,6 +107,27 @@ export interface AdminStatistics {
     subjectName: string | null;
     difficultyName: string | null;
     usageCount: number;
+  }>;
+  chapterQuestionBank: Array<{
+    id: number;
+    chapterName: string | null;
+    subjectName: string;
+    questionCount: number;
+  }>;
+  assignmentStats: Array<{
+    examId: number;
+    examName: string;
+    courseGroupId: number;
+    className: string;
+    startsAt: string;
+    endsAt: string;
+    phase: "upcoming" | "open" | "closed";
+    eligibleStudents: number;
+    startedStudents: number;
+    submittedStudents: number;
+    inProgressStudents: number;
+    notStartedStudents: number;
+    averageScore: number | null;
   }>;
 }
 

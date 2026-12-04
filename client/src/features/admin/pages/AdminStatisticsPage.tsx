@@ -19,7 +19,7 @@ import MainContentLayout from "@/shared/layout/MainContentLayout";
 import { useAuthStore } from "@/shared/stores/useAuthStore";
 import { getAuthenticatedRoleKind } from "@/shared/utils/role";
 import { Spin } from "antd";
-import { Printer } from "lucide-react";
+import { Printer, TriangleAlert } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Navigate, useParams } from "react-router-dom";
@@ -226,11 +226,7 @@ export default function AdminStatisticsPage() {
 
   return (
     <PermissionRoute functionName={config.functionName}>
-      <AdminStatisticsReport
-        key={report}
-        kind={config.kind}
-        report={report!}
-      />
+      <AdminStatisticsReport key={report} kind={config.kind} report={report!} />
     </PermissionRoute>
   );
 }
@@ -281,6 +277,7 @@ function AdminStatisticsReport({
     dateStyle: "medium",
     timeStyle: "short",
   }).format(new Date());
+  const isCurrentSnapshot = kind === "classEnrollment";
   const printStatistics = () => {
     document.body.classList.add("printing-statistics");
 
@@ -318,7 +315,7 @@ function AdminStatisticsReport({
               color="primary"
               size="medium"
               className="statistics-print-hide !h-11 !rounded-xl !px-4 !font-medium !shadow-sm"
-              disabled={isLoading || !isPeriodValid}
+              disabled={isLoading || isError || !isPeriodValid}
               icon={<Printer size={16} />}
               onClick={printStatistics}
             >
@@ -329,36 +326,46 @@ function AdminStatisticsReport({
 
         <div className="statistics-print-only text-body-2 text-text-secondary">
           <p>
-            {t("statistics.period.printedPeriod", { period: selectedPeriod })}
+            {isCurrentSnapshot
+              ? t("statistics.period.currentSnapshot")
+              : t("statistics.period.printedPeriod", {
+                  period: selectedPeriod,
+                })}
           </p>
           <p>{t("statistics.period.printedAt", { date: printedAt })}</p>
         </div>
 
-        <div className="statistics-print-hide">
-          <AdminStatisticsPeriodFilter
-            report={kind}
-            periodType={periodType}
-            periodValue={periodValue}
-            periodStartDate={customDateRange.startDate}
-            periodEndDate={customDateRange.endDate}
-            isRangeInvalid={!isPeriodValid}
-            periodTypeOptions={periodTypeOptions}
-            periodValueOptions={periodValueOptions}
-            onPeriodTypeChange={(nextType) => {
-              setPeriodType(nextType);
-              setPeriodValue(
-                nextType === "custom" ? "" : currentStatisticsPeriod(nextType)
-              );
-            }}
-            onPeriodValueChange={setPeriodValue}
-            onPeriodStartDateChange={(startDate) =>
-              setCustomDateRange((range) => ({ ...range, startDate }))
-            }
-            onPeriodEndDateChange={(endDate) =>
-              setCustomDateRange((range) => ({ ...range, endDate }))
-            }
-          />
-        </div>
+        {isCurrentSnapshot ? (
+          <AdminPanel className="text-body-2 px-4 py-3 text-text-secondary sm:px-5">
+            {t("statistics.period.basis.classEnrollment")}
+          </AdminPanel>
+        ) : (
+          <div className="statistics-print-hide">
+            <AdminStatisticsPeriodFilter
+              report={kind}
+              periodType={periodType}
+              periodValue={periodValue}
+              periodStartDate={customDateRange.startDate}
+              periodEndDate={customDateRange.endDate}
+              isRangeInvalid={!isPeriodValid}
+              periodTypeOptions={periodTypeOptions}
+              periodValueOptions={periodValueOptions}
+              onPeriodTypeChange={(nextType) => {
+                setPeriodType(nextType);
+                setPeriodValue(
+                  nextType === "custom" ? "" : currentStatisticsPeriod(nextType)
+                );
+              }}
+              onPeriodValueChange={setPeriodValue}
+              onPeriodStartDateChange={(startDate) =>
+                setCustomDateRange((range) => ({ ...range, startDate }))
+              }
+              onPeriodEndDateChange={(endDate) =>
+                setCustomDateRange((range) => ({ ...range, endDate }))
+              }
+            />
+          </div>
+        )}
 
         {isError && (
           <div className="statistics-print-hide">
@@ -385,6 +392,27 @@ function AdminStatisticsReport({
             ))}
           </div>
         )}
+
+        {isPeriodValid &&
+          !isError &&
+          statistics &&
+          (kind === "learningOutcomes" || kind === "examActivity") &&
+          statistics.summary.outOfRangeScores > 0 && (
+            <div
+              role="note"
+              className="bg-custom-background-warning-background text-body-2 flex items-start gap-3 rounded-xl border border-alert-warning-content px-4 py-3 text-text-primary"
+            >
+              <TriangleAlert
+                size={18}
+                className="mt-0.5 shrink-0 text-warning-main"
+              />
+              <p>
+                {t("statistics.outOfRangeNotice", {
+                  count: statistics.summary.outOfRangeScores,
+                })}
+              </p>
+            </div>
+          )}
 
         {isPeriodValid && statistics && (
           <AdminStatisticsCharts

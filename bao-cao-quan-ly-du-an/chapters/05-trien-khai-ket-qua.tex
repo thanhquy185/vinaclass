@@ -25,22 +25,187 @@ Khi rà soát tiến độ, nhóm đối chiếu nội dung BáoCaoTienDo với 
 
 \section{Kết quả sản phẩm dự án}
 \subsection{Giao diện người dùng}
-Giao diện web được tổ chức cho ba vai trò: quản trị viên, giảng viên và sinh viên. Mã nguồn Frontend có trang xác thực, quản trị tài khoản và quyền, lớp học, ngân hàng câu hỏi, đề thi, làm bài và kết quả. Bảng~\ref{tab:man-hinh-dai-dien} tổng hợp các luồng giao diện tiêu biểu của sản phẩm \cite{readme,workbook18}.
+\subsubsection{Giao diện đăng ký và đăng nhập}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/dang-nhap.png}
+\caption{Giao diện đăng nhập}
+\label{fig:dang-nhap}
+\end{figure}
 
-\begin{table}[htbp]
-\centering\ReportTableSetup
-\begin{tabularx}{\textwidth}{|L{2.4cm}|Y|Y|}
-\hline
-\textbf{Vai trò} & \textbf{Luồng đại diện} & \textbf{Nội dung minh họa} \\ \hline
-Quản trị viên & Quản lý người dùng và phân quyền. & Trang người dùng hoặc ma trận quyền. \\ \hline
-Giảng viên & Quản lý câu hỏi, tạo và giao đề. & Trang ngân hàng câu hỏi hoặc cấu hình đề. \\ \hline
-Sinh viên & Làm bài, nộp bài và xem điểm. & Phòng thi và kết quả lượt thi mẫu. \\ \hline
-\end{tabularx}
-\caption{Các màn hình đại diện cho kết quả giao diện}
-\label{tab:man-hinh-dai-dien}
-\end{table}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/dang-ky.png}
+\caption{Giao diện đăng ký tài khoản sinh viên}
+\label{fig:dang-ky}
+\end{figure}
 
-Ảnh giao diện được trình bày theo luồng sử dụng và vai trò đăng nhập. Chú thích từng ảnh nêu màn hình, thao tác và kết quả tương ứng để người đọc đối chiếu với chức năng đã mô tả.
+\subsubsection{Giao diện quản trị viên}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/admin-tong-quan.png}
+\caption{Trang tổng quan của quản trị viên}
+\label{fig:admin-tong-quan}
+\end{figure}
+
+\noindent\textbf{Báo cáo \& Thống kê}\par
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/admin-ket-qua-hoc-tap.png}
+\caption{Kết quả học tập}
+\label{fig:admin-ket-qua-hoc-tap}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/admin-hoat-dong-de-thi.png}
+\caption{Hoạt động đề thi}
+\label{fig:admin-hoat-dong-de-thi}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/admin-lop-hoc-si-so.png}
+\caption{Lớp học và sĩ số}
+\label{fig:admin-lop-hoc-si-so}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/admin-thong-ke-cau-hoi.png}
+\caption{Ngân hàng câu hỏi}
+\label{fig:admin-thong-ke-cau-hoi}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/admin-lop-hoc.png}
+\caption{Trang quản lý lớp học}
+\label{fig:admin-lop-hoc}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/admin-mon-hoc.png}
+\caption{Trang quản lý môn học}
+\label{fig:admin-mon-hoc}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/admin-phan-cong.png}
+\caption{Trang phân công môn học cho giảng viên}
+\label{fig:admin-phan-cong}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/admin-ngan-hang-cau-hoi.png}
+\caption{Trang ngân hàng câu hỏi và bộ lọc}
+\label{fig:admin-ngan-hang-cau-hoi}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/admin-do-kho.png}
+\caption{Giao diện quản lý độ khó}
+\label{fig:admin-do-kho}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/admin-de-thi.png}
+\caption{Trang quản lý đề thi}
+\label{fig:admin-de-thi}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/admin-nguoi-dung.png}
+\caption{Trang quản lý người dùng và vai trò}
+\label{fig:admin-nguoi-dung}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/admin-nhom-quyen.png}
+\caption{Trang quản lý nhóm quyền}
+\label{fig:admin-nhom-quyen}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/admin-thong-bao.png}
+\caption{Trang quản lý thông báo}
+\label{fig:admin-thong-bao}
+\end{figure}
+
+\subsubsection{Giao diện giảng viên}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/giang-vien-lop-hoc.png}
+\caption{Giao diện lớp học của giảng viên}
+\label{fig:giang-vien-lop-hoc}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/giang-vien-cau-hoi.png}
+\caption{Giao diện câu hỏi của giảng viên}
+\label{fig:giang-vien-cau-hoi}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/giang-vien-de-thi.png}
+\caption{Giao diện đề thi của giảng viên}
+\label{fig:giang-vien-de-thi}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/giang-vien-trang-lop.png}
+\caption{Giao diện trang lớp của giảng viên}
+\label{fig:giang-vien-trang-lop}
+\end{figure}
+
+\subsubsection{Giao diện sinh viên}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/sinh-vien-lop-hoc.png}
+\caption{Giao diện lớp học của sinh viên}
+\label{fig:sinh-vien-lop-hoc}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/sinh-vien-trang-lop.png}
+\caption{Giao diện trang lớp của sinh viên}
+\label{fig:sinh-vien-trang-lop}
+\end{figure}
+
+\subsubsection{Giao diện làm bài tập}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/lam-bai-huong-dan.png}
+\caption{Hướng dẫn trước khi làm bài}
+\label{fig:lam-bai-huong-dan}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/lam-bai-cau-hoi.png}
+\caption{Giao diện làm bài}
+\label{fig:lam-bai-cau-hoi}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/lam-bai-ket-qua.png}
+\caption{Kết quả bài làm}
+\label{fig:lam-bai-ket-qua}
+\end{figure}
 
 \subsection{Cơ sở dữ liệu}
 Cơ sở dữ liệu MySQL của VinaClass được mô tả từ các migration trong thư mục \texttt{server/database/migrations}. Mã nguồn khai báo 36 bảng, gồm dữ liệu tài khoản và phân quyền, đào tạo, khảo thí và các bảng hỗ trợ hệ thống. Bảng~\ref{tab:mo-ta-csdl} ghi mục đích chính của từng bảng; các khóa ngoại trong migration liên kết dữ liệu giữa những nhóm này.
@@ -50,9 +215,6 @@ Cơ sở dữ liệu MySQL của VinaClass được mô tả từ các migration
 \textbf{Tên bảng} & \textbf{Dữ liệu và chức năng chính}\\
 \hline
 \endfirsthead
-\hline
-\textbf{Tên bảng} & \textbf{Dữ liệu và chức năng chính}\\
-\hline
 \endhead
 \hline
 \endfoot

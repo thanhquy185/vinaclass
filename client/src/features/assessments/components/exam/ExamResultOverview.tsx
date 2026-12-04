@@ -62,6 +62,7 @@ export default function ExamResultOverview({
 
   const roleKind = getAuthenticatedRoleKind(user, role);
   const canShowDetails =
+    isPreview ||
     configuration?.showDetailResults ||
     (!configuration?.showDetailResults &&
       !isPreview &&

@@ -230,6 +230,115 @@ export const mapExamToCreatePayload = (
   };
 };
 
+/** Send only edited fields so legacy questions and settings are not revalidated. */
+export const mapExamToUpdatePayload = (
+  draft: Partial<Exam>,
+  original: Exam
+): Partial<CreateExamPayload> | null => {
+  if (draft.id !== original.id) return null;
+
+  const payload: Partial<CreateExamPayload> = {};
+  const subjectId = draft.subject?.id ?? draft.subjectId;
+  if (subjectId && subjectId !== original.subjectId)
+    payload.subjectId = subjectId;
+  if (
+    draft.examName !== undefined &&
+    draft.examName.trim() !== original.examName
+  ) {
+    payload.examName = draft.examName.trim();
+  }
+  for (const field of ["startTime", "endTime"] as const) {
+    const value = draft[field];
+    if (
+      value &&
+      new Date(value).getTime() !== new Date(original[field]).getTime()
+    ) {
+      payload[field] = value;
+    }
+  }
+  if (
+    draft.durationMinutes !== undefined &&
+    draft.durationMinutes !== original.durationMinutes
+  ) {
+    payload.durationMinutes = draft.durationMinutes;
+  }
+
+  const draftGroups = draft.courseGroups?.map((group) => group.id);
+  if (
+    draftGroups &&
+    JSON.stringify([...draftGroups].sort((a, b) => a - b)) !==
+      JSON.stringify(
+        original.courseGroups.map((group) => group.id).sort((a, b) => a - b)
+      )
+  ) {
+    payload.courseGroupIds = draftGroups;
+  }
+
+  const draftQuestions = draft.questions;
+  if (
+    draftQuestions &&
+    JSON.stringify(draftQuestions.map((q) => q.id)) !==
+      JSON.stringify(original.questions.map((q) => q.id))
+  ) {
+    const existingScores = draftQuestions.map((question) =>
+      Number(
+        (question as typeof question & { pivot?: { score?: number | string } })
+          .pivot?.score
+      )
+    );
+    const scores =
+      existingScores.every((score) => Number.isFinite(score) && score >= 0) &&
+      Math.abs(existingScores.reduce((sum, score) => sum + score, 0) - 10) <
+        0.001
+        ? existingScores
+        : getEqualExamQuestionScores(draftQuestions.length);
+    if (scores.length !== draftQuestions.length) return null;
+    payload.questions = draftQuestions.map((q, index) => ({
+      id: q.id,
+      order: index + 1,
+      score: scores[index],
+    }));
+  }
+
+  if (draft.examConfiguration && original.examConfiguration) {
+    const changed = Object.fromEntries(
+      Object.entries(draft.examConfiguration).filter(
+        ([key, value]) =>
+          key in original.examConfiguration &&
+          value !==
+            original.examConfiguration[
+              key as keyof typeof original.examConfiguration
+            ] &&
+          !["examConfigurationId", "examId", "createdAt", "updatedAt"].includes(
+            key
+          )
+      )
+    );
+    if (Object.keys(changed).length > 0) {
+      payload.configuration = changed as CreateExamPayload["configuration"];
+    }
+  } else if (draft.examConfiguration && !original.examConfiguration) {
+    const configuration = draft.examConfiguration;
+    payload.configuration = {
+      hasMonitoring: configuration.hasMonitoring ?? false,
+      allowCopy: configuration.allowCopy ?? true,
+      allowPrint: configuration.allowPrint ?? true,
+      isEnableResume: configuration.isEnableResume ?? false,
+      shuffleQuestions: configuration.shuffleQuestions ?? true,
+      shuffleAnswers: configuration.shuffleAnswers ?? true,
+      showScore: configuration.showScore ?? true,
+      showDetailResults: configuration.showDetailResults ?? false,
+      isLimitSwitchTab: configuration.isLimitSwitchTab ?? false,
+      tabSwitchLimit: configuration.tabSwitchLimit ?? 3,
+      messageOnWarning: configuration.messageOnWarning ?? null,
+      limitQuestionsPerPage: configuration.limitQuestionsPerPage ?? -1,
+      allowBackLastQuestion: configuration.allowBackLastQuestion ?? 1,
+    };
+  }
+
+  return payload;
+};
+
 export const getEqualExamQuestionScores = (questionCount: number): number[] => {
   if (!Number.isInteger(questionCount) || questionCount <= 0) return [];
 

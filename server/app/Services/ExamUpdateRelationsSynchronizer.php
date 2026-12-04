@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Exam;
+use App\Models\ExamAttempt;
 use App\Models\ExamAssignment;
 use App\Models\User;
 
@@ -61,7 +62,9 @@ class ExamUpdateRelationsSynchronizer
 
     private function syncExamQuestions(array $data, Exam $exam): void
     {
-        if (!isset($data['questions'])) {
+        // The validator already confirmed that an exam with attempts has the
+        // same questions. Keep its historical pivot rows untouched.
+        if (!isset($data['questions']) || ExamAttempt::query()->where('exam_id', $exam->id)->exists()) {
             return;
         }
 

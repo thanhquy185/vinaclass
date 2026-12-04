@@ -10,6 +10,8 @@ export default function TestDetailPage() {
   const {
     examQuery: { isLoading, isFetching, isError, refetch },
     displayData,
+    canEdit,
+    canDelete,
     actions: {
       handlePreview,
       handleEdit,
@@ -80,6 +82,8 @@ export default function TestDetailPage() {
           onEdit={handleEdit}
           onView={handleView}
           onDelete={handleDelete}
+          canEdit={canEdit}
+          canDelete={canDelete}
         />
       </div>
     </MainContentLayout>

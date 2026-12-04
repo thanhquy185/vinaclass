@@ -14,7 +14,7 @@ export const useCreateExam = () =>
 /** Updates an exam and refreshes its list and detail queries. */
 export const useUpdateExam = () =>
   useInvalidatingMutation(
-    ({ id, payload }: { id: number; payload: CreateExamPayload }) =>
+    ({ id, payload }: { id: number; payload: Partial<CreateExamPayload> }) =>
       examService.updateExam(id, payload),
     (_, variables) => [
       assessmentQueryKeys.exams.all,

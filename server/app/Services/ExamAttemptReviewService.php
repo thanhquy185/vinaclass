@@ -105,11 +105,7 @@ class ExamAttemptReviewService
         $detailMap = $examAttemptAnswers->keyBy('question_id');
         $questions->transform(function ($question) use ($detailMap) {
             $detail = $detailMap->get($question->id);
-            if (!$detail) {
-                throw new HttpException(500, 'Question data is invalid or student has not attempted this question');
-            }
-
-            $question->selected_answer = $detail->answer_option_id;
+            $question->selected_answer = $detail?->answer_option_id;
 
             return $question;
         });

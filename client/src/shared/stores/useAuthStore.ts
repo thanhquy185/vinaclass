@@ -1,6 +1,8 @@
 import type { RoleResponse, User, UserProfileData } from "@/shared/types";
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
+import { useExamDraftStore } from "@/features/assessments/stores/useExamDraftStore";
+import { useExamSessionStore } from "@/features/assessments/stores/useExamSessionStore";
 
 type AuthState = {
   token: string | null;
@@ -53,9 +55,10 @@ const migratePersistedAuthState = (persistedState: unknown): AuthState => {
         fullName: profile?.fullName ?? fullName ?? "",
         phone: profile?.phone ?? phone ?? null,
         dateOfBirth: profile?.dateOfBirth ?? dateOfBirth ?? null,
-        isFemale: profile?.isFemale !== undefined
-          ? profile.isFemale
-          : isFemale ?? null,
+        isFemale:
+          profile?.isFemale !== undefined
+            ? profile.isFemale
+            : (isFemale ?? null),
         avatarUrl: profile?.avatarUrl ?? avatarUrl ?? null,
       },
     } as User,
@@ -64,19 +67,24 @@ const migratePersistedAuthState = (persistedState: unknown): AuthState => {
 
 export const useAuthStore = create<AuthState>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       token: null,
       user: null,
       isAuthenticated: false,
       role: null,
 
-      setAuth: (user, role, token) =>
+      setAuth: (user, role, token) => {
+        if (get().user?.id !== user.id) {
+          useExamDraftStore.getState().resetStore();
+          useExamSessionStore.getState().resetExam();
+        }
         set({
           token,
           user,
           role,
           isAuthenticated: true,
-        }),
+        });
+      },
 
       setToken: (token) => set({ token }),
 
@@ -86,6 +94,8 @@ export const useAuthStore = create<AuthState>()(
         })),
 
       logout: () => {
+        useExamDraftStore.getState().resetStore();
+        useExamSessionStore.getState().resetExam();
         set({
           token: null,
           user: null,

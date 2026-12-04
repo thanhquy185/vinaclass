@@ -19,6 +19,9 @@ use App\Policies\ExamAttemptPolicy;
 use App\Services\ExamAttemptAnswerService;
 use App\Services\ExamAttemptLogService;
 use App\Services\ExamAttemptQueryService;
+use App\Services\ExamAttemptReviewService;
+use App\Services\ExamUpdateService;
+use App\Services\ExamCreationService;
 use App\Services\ExamAttemptRetakeGrantService;
 use App\Services\ExamAttemptService;
 use App\Services\ExamAttemptStartService;
@@ -385,6 +388,109 @@ class ExamAttemptRetakeFlowTest extends TestCase
         $this->assertSame('7.00', $questionResult['earned_score']);
         $this->assertTrue($questionResult['is_selected_correct']);
         $this->assertSame($answer->id, $questionResult['selected_answer']);
+    }
+
+    public function test_review_of_legacy_attempt_with_missing_answer_returns_unanswered_question(): void
+    {
+        [, $student, , $exam, $question] = $this->createFixture();
+        ExamConfiguration::query()->create([
+            'exam_id' => $exam->id,
+            'show_score' => true,
+            'show_detail_results' => true,
+        ]);
+        $attempt = ExamAttempt::query()->create([
+            'student_id' => $student->id,
+            'exam_id' => $exam->id,
+            'start_time' => now()->subMinutes(20),
+            'submission_time' => now(),
+            'status' => 'SUBMITTED',
+            'total_score' => 0,
+            'correct_answer_count' => 0,
+        ]);
+
+        $result = app(ExamAttemptReviewService::class)->reviewResult($attempt, $student);
+
+        $this->assertSame($question->id, $result['questions']->first()->id);
+        $this->assertNull($result['questions']->first()->selected_answer);
+    }
+
+    public function test_updating_legacy_exam_with_attempt_keeps_archived_question_link(): void
+    {
+        [, $student, , $exam, $question] = $this->createFixture();
+        $adminRole = Role::query()->firstOrCreate(
+            ['code' => 'ADMIN'],
+            ['role_name' => 'admin']
+        );
+        $admin = User::query()->create([
+            'username' => 'legacy-exam-admin',
+            'email' => 'legacy-exam-admin@example.edu',
+            'password' => 'AdminPass123',
+            'role_id' => $adminRole->id,
+        ]);
+        $question->update(['status' => 'archive']);
+        ExamAttempt::query()->create([
+            'student_id' => $student->id,
+            'exam_id' => $exam->id,
+            'start_time' => now()->subMinutes(20),
+            'submission_time' => now(),
+            'status' => 'SUBMITTED',
+        ]);
+        $link = ExamQuestion::query()->where('exam_id', $exam->id)->firstOrFail();
+
+        app(ExamUpdateService::class)->update([
+            'exam_name' => 'Updated legacy exam',
+            'questions' => [[
+                'id' => $question->id,
+                'order' => 1,
+                'score' => 10,
+            ]],
+        ], $exam, $admin);
+
+        $this->assertSame('Updated legacy exam', $exam->fresh()->exam_name);
+        $this->assertSame($link->id, ExamQuestion::query()->where('exam_id', $exam->id)->firstOrFail()->id);
+    }
+
+    public function test_admin_create_student_start_answer_and_submit_exam(): void
+    {
+        [, $student, $courseGroup, $existingExam, $question] = $this->createFixture();
+        $adminRole = Role::query()->firstOrCreate(
+            ['code' => 'ADMIN'],
+            ['role_name' => 'admin']
+        );
+        $admin = User::query()->create([
+            'username' => 'lifecycle-admin',
+            'email' => 'lifecycle-admin@example.edu',
+            'password' => 'AdminPass123',
+            'role_id' => $adminRole->id,
+        ]);
+        $answer = AnswerOption::query()->create([
+            'question_id' => $question->id,
+            'option_content' => 'Correct',
+            'is_correct_answer' => true,
+        ]);
+
+        $exam = app(ExamCreationService::class)->add([
+            'subject_id' => $existingExam->subject_id,
+            'exam_name' => 'Lifecycle exam',
+            'start_time' => now()->subMinute()->toDateTimeString(),
+            'end_time' => now()->addHour()->toDateTimeString(),
+            'duration_minutes' => 30,
+            'course_group_ids' => [$courseGroup->id],
+            'questions' => [['id' => $question->id, 'order' => 1, 'score' => 10]],
+            'configuration' => ['show_score' => true, 'show_detail_results' => true],
+        ], $admin);
+
+        $attempt = app(ExamAttemptService::class)->startTest([
+            'student_id' => $student->id,
+            'exam_id' => $exam->id,
+        ], $student);
+        $result = app(ExamAttemptService::class)->submitTest([
+            'answers' => [['question_id' => $question->id, 'answer_id' => $answer->id]],
+        ], $attempt->id, $student);
+
+        $this->assertSame('SUBMITTED', $result['examAttempt']->status);
+        $this->assertSame(10, (int) $result['examAttempt']->total_score);
+        $this->assertSame($answer->id, $result['questions']->first()->selected_answer);
     }
 
     public function test_teacher_group_results_include_ordered_focus_transitions_and_duration(): void

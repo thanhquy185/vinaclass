@@ -127,7 +127,7 @@ export const useExamAttemptMutations = () => {
   return {
     startExam: startExamMutation.mutateAsync,
     isStarting: startExamMutation.isPending,
-    updateAnswer: updateAnswerMutation.mutate,
+    updateAnswer: updateAnswerMutation.mutateAsync,
     submitExam: submitExamMutation.mutateAsync,
     isSubmitting: submitExamMutation.isPending,
     updateViolation,

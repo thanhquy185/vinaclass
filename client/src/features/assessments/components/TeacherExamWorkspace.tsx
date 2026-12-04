@@ -17,6 +17,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
 import type { Exam } from "@/shared/types";
+import { useAuthStore } from "@/shared/stores/useAuthStore";
 import { StatusLabel } from "@/shared/components/ui/StatusLabel/StatusLabel";
 import Pagination from "@/shared/components/ui/Pagination/Pagination";
 import { QueryErrorAlert, SelectField } from "@/shared/components/ui";
@@ -309,6 +310,8 @@ export function TeacherExamWorkspace({
 
 function TeacherExamCard({ exam, actions }: { exam: Exam; actions: string[] }) {
   const { t } = useTranslation("common");
+  const userId = useAuthStore((state) => state.user?.id);
+  const isOwner = exam.creatorId === userId;
   const {
     statusLabel,
     statusVariant,
@@ -411,7 +414,7 @@ function TeacherExamCard({ exam, actions }: { exam: Exam; actions: string[] }) {
             {t("testItem.actions.viewDetail")}
           </Button>
         )}
-        {actions.includes("update") && (
+        {isOwner && actions.includes("update") && (
           <Button
             type="text"
             icon={<Pencil size={16} />}
@@ -421,7 +424,7 @@ function TeacherExamCard({ exam, actions }: { exam: Exam; actions: string[] }) {
             {t("testItem.actions.edit")}
           </Button>
         )}
-        {actions.includes("delete") && (
+        {isOwner && actions.includes("delete") && (
           <Button
             type="text"
             danger

@@ -50,7 +50,7 @@ export default function AddQuestionTestPage() {
     .filter((difficulty) => !isNamedExamDifficulty(difficulty))
     .reduce(
       (count, difficulty) => count + (difficultyCounts[difficulty.id] || 0),
-      0,
+      0
     );
 
   if (isPersistedExamMode && !isValidExamId) {
@@ -74,7 +74,7 @@ export default function AddQuestionTestPage() {
     );
   }
 
-  if (isPersistedExamMode && !examData && isLoadingExam) {
+  if (isPersistedExamMode && (isEditMode || !examData) && isLoadingExam) {
     return (
       <div className="flex min-h-dvh items-center justify-center bg-background-body-background">
         <Spin tip={t("tableActions.loading")} />
@@ -82,7 +82,7 @@ export default function AddQuestionTestPage() {
     );
   }
 
-  if (isPersistedExamMode && !examData && isExamError) {
+  if (isPersistedExamMode && (isEditMode || !examData) && isExamError) {
     return (
       <div className="flex min-h-dvh items-center justify-center bg-background-body-background p-5">
         <QueryErrorAlert
@@ -95,7 +95,7 @@ export default function AddQuestionTestPage() {
     );
   }
 
-  if (isPersistedExamMode && !examData && isExamNotFound) {
+  if (isPersistedExamMode && (isEditMode || !examData) && isExamNotFound) {
     return (
       <div className="flex min-h-dvh items-center justify-center bg-background-body-background p-5">
         <Alert

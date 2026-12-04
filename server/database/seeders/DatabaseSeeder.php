@@ -51,6 +51,7 @@ class DatabaseSeeder extends Seeder
             ExamAttemptLogSeeder::class,
             TeacherSubjectSeeder::class,
             ClassExamDemoDataSeeder::class,
+            DemoStatisticsTimelineSeeder::class,
         ]);
     }
 }

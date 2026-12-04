@@ -17,6 +17,7 @@ import { ExamQuestionList } from "@/features/assessments/components/exam/ExamQue
 import { ExamQuestionNavigation } from "@/features/assessments/components/exam/ExamQuestionNavigation";
 import { ExamInfoNavigation } from "@/features/assessments/components/exam/ExamInfoNavigation";
 import { ExamViolationModal } from "./ExamViolationModal";
+import { getApiErrorMessage } from "@/shared/utils/apiError";
 
 export const ExamDoing = () => {
   const navigate = useNavigate();
@@ -90,9 +91,14 @@ export const ExamDoing = () => {
     updateStoreAnswer(questionId, answerId);
 
     if (currentExam?.id && mode === "STUDENT") {
-      syncAnswerToApi({
+      void syncAnswerToApi({
         examAttemptId: currentExam.id,
         answers: [{ questionId, answerId }],
+      }).catch((error: unknown) => {
+        showToast(
+          getApiErrorMessage(error) ?? t("examTaking.submitError"),
+          "error"
+        );
       });
     }
   };

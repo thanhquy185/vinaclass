@@ -7,8 +7,6 @@ export interface StatisticsPeriodSelection {
   endDate?: string;
 }
 
-const MAX_CUSTOM_PERIOD_DAYS = 3660;
-
 const formatLocalDate = (date: Date) =>
   `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 
@@ -38,9 +36,17 @@ export const isValidStatisticsDateRange = (
   const end = parseDate(endDate);
 
   if (!start || !end || end < start) return false;
-  return (
-    (end.getTime() - start.getTime()) / 86_400_000 <= MAX_CUSTOM_PERIOD_DAYS
+  const lastDayOfTargetMonth = new Date(
+    Date.UTC(start.getUTCFullYear() + 10, start.getUTCMonth() + 1, 0)
+  ).getUTCDate();
+  const maxEnd = new Date(
+    Date.UTC(
+      start.getUTCFullYear() + 10,
+      start.getUTCMonth(),
+      Math.min(start.getUTCDate(), lastDayOfTargetMonth)
+    )
   );
+  return end <= maxEnd;
 };
 
 const formatYearMonth = (date: Date) =>

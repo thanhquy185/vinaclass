@@ -144,10 +144,6 @@ class DashboardService
 
         $studentRoleIds = $this->studentRoleIds();
         $hasLegacyStudentFlag = Schema::hasColumn('users', 'is_student');
-        $periodClassIds = $this->scheduledAssignmentsWithinPeriod($periodStart, $periodEnd)
-            ->pluck('course_group_id')
-            ->unique()
-            ->values();
         $activeExam = fn ($query) => $query->where('is_deleted', false);
         $submittedAttempts = ExamAttempt::query()
             ->where('status', 'SUBMITTED')
@@ -168,7 +164,8 @@ class DashboardService
         $trendRows = (clone $allAttempts)
             ->selectRaw(
                 "{$trendBucketExpression} AS bucket, COUNT(*) AS attempts, " .
-                "AVG(CASE WHEN status = 'SUBMITTED' THEN total_score ELSE NULL END) AS average_score"
+                "AVG(CASE WHEN status = 'SUBMITTED' AND total_score BETWEEN 0 AND 10 " .
+                'THEN total_score ELSE NULL END) AS average_score'
             )
             ->groupByRaw($trendBucketExpression)
             ->get()
@@ -205,27 +202,31 @@ class DashboardService
                 SUM(CASE WHEN total_score >= 2 AND total_score < 4 THEN 1 ELSE 0 END) AS score_2_4,
                 SUM(CASE WHEN total_score >= 4 AND total_score < 6 THEN 1 ELSE 0 END) AS score_4_6,
                 SUM(CASE WHEN total_score >= 6 AND total_score < 8 THEN 1 ELSE 0 END) AS score_6_8,
-                SUM(CASE WHEN total_score >= 8 THEN 1 ELSE 0 END) AS score_8_10'
+                SUM(CASE WHEN total_score >= 8 AND total_score <= 10 THEN 1 ELSE 0 END) AS score_8_10,
+                SUM(CASE WHEN total_score < 0 OR total_score > 10 THEN 1 ELSE 0 END) AS score_out_of_range'
             )
             ->first();
 
-        $scoreDistribution = collect([
+        $scoreBuckets = [
             ['range' => '0–2', 'key' => 'score_0_2'],
             ['range' => '2–4', 'key' => 'score_2_4'],
             ['range' => '4–6', 'key' => 'score_4_6'],
             ['range' => '6–8', 'key' => 'score_6_8'],
             ['range' => '8–10', 'key' => 'score_8_10'],
-        ])->map(fn (array $bucket) => [
+        ];
+        if ((int) ($scoreCounts->score_out_of_range ?? 0) > 0) {
+            $scoreBuckets[] = ['range' => 'out-of-range', 'key' => 'score_out_of_range'];
+        }
+        $scoreDistribution = collect($scoreBuckets)->map(fn (array $bucket) => [
             'range' => $bucket['range'],
             'attempt_count' => (int) ($scoreCounts->{$bucket['key']} ?? 0),
         ])->values();
 
         $subjectEnrollment = DB::table('subjects')
-            ->leftJoin('course_groups', function ($join) use ($periodClassIds): void {
+            ->leftJoin('course_groups', function ($join): void {
                 $join->on('course_groups.subject_id', '=', 'subjects.id')
                     ->where('course_groups.is_deleted', false)
-                    ->where('course_groups.is_hidden', false)
-                    ->whereIn('course_groups.id', $periodClassIds);
+                    ->where('course_groups.is_hidden', false);
             })
             ->leftJoin('course_group_students', 'course_group_students.course_group_id', '=', 'course_groups.id')
             ->leftJoin('users', function ($join) use ($studentRoleIds, $hasLegacyStudentFlag): void {
@@ -271,7 +272,6 @@ class DashboardService
             ])
             ->where('is_deleted', false)
             ->where('is_hidden', false)
-            ->whereIn('id', $periodClassIds)
             ->orderByDesc('active_student_count')
             ->orderBy('group_name')
             ->limit(8)
@@ -292,7 +292,7 @@ class DashboardService
             ->join('exam_attempts', function ($join) use ($periodStart, $periodEnd): void {
                 $join->on('exam_attempts.exam_id', '=', 'exams.id')
                     ->where('exam_attempts.status', 'SUBMITTED')
-                    ->whereNotNull('exam_attempts.total_score')
+                    ->whereBetween('exam_attempts.total_score', [0, 10])
                     ->where('exam_attempts.start_time', '>=', $periodStart)
                     ->where('exam_attempts.start_time', '<', $periodEnd);
             })
@@ -327,6 +327,7 @@ class DashboardService
             ->selectRaw("SUM(CASE WHEN exam_attempts.status = 'SUBMITTED' THEN 1 ELSE 0 END) AS submitted_count")
             ->selectRaw(
                 "AVG(CASE WHEN exam_attempts.status = 'SUBMITTED' " .
+                'AND exam_attempts.total_score BETWEEN 0 AND 10 ' .
                 'THEN exam_attempts.total_score ELSE NULL END) AS average_score'
             )
             ->havingRaw('COUNT(exam_attempts.id) > 0')
@@ -347,11 +348,10 @@ class DashboardService
             ->values();
 
         $totalEnrollments = DB::table('course_group_students')
-            ->join('course_groups', function ($join) use ($periodClassIds): void {
+            ->join('course_groups', function ($join): void {
                 $join->on('course_groups.id', '=', 'course_group_students.course_group_id')
                     ->where('course_groups.is_deleted', false)
-                    ->where('course_groups.is_hidden', false)
-                    ->whereIn('course_groups.id', $periodClassIds);
+                    ->where('course_groups.is_hidden', false);
             })
             ->join('users', function ($join) use ($studentRoleIds, $hasLegacyStudentFlag): void {
                 $join->on('users.id', '=', 'course_group_students.student_id')
@@ -400,6 +400,32 @@ class DashboardService
             ->get()
             ->map(fn ($row) => [
                 'difficulty_name' => $row->difficulty_name,
+                'question_count' => (int) $row->question_count,
+            ])
+            ->values();
+
+        $chapterQuestionBank = DB::table('questions')
+            ->leftJoin('chapters', function ($join): void {
+                $join->on('chapters.id', '=', 'questions.chapter_id')
+                    ->where('chapters.is_deleted', false);
+            })
+            ->join('subjects', function ($join): void {
+                $join->on('subjects.id', '=', 'questions.subject_id')
+                    ->where('subjects.is_deleted', false);
+            })
+            ->where('questions.is_deleted', false)
+            ->where('questions.created_at', '>=', $periodStart)
+            ->where('questions.created_at', '<', $periodEnd)
+            ->groupBy('chapters.id', 'chapters.chapter_name', 'subjects.id', 'subjects.subject_name')
+            ->select('chapters.id AS chapter_id', 'chapters.chapter_name', 'subjects.id AS subject_id', 'subjects.subject_name')
+            ->selectRaw('COUNT(questions.id) AS question_count')
+            ->orderByDesc('question_count')
+            ->limit(8)
+            ->get()
+            ->map(fn ($row) => [
+                'id' => $row->chapter_id === null ? -(int) $row->subject_id : (int) $row->chapter_id,
+                'chapter_name' => $row->chapter_name,
+                'subject_name' => $row->subject_name,
                 'question_count' => (int) $row->question_count,
             ])
             ->values();
@@ -469,7 +495,6 @@ class DashboardService
         $activeClasses = CourseGroup::query()
             ->where('is_deleted', false)
             ->where('is_hidden', false)
-            ->whereIn('id', $periodClassIds)
             ->count();
         $activeSubjects = DB::table('course_groups')
             ->join('subjects', function ($join): void {
@@ -478,7 +503,6 @@ class DashboardService
             })
             ->where('course_groups.is_deleted', false)
             ->where('course_groups.is_hidden', false)
-            ->whereIn('course_groups.id', $periodClassIds)
             ->distinct()
             ->count('course_groups.subject_id');
         $scheduledAssignments = $this->scheduledAssignmentsWithinPeriod($periodStart, $periodEnd);
@@ -495,7 +519,14 @@ class DashboardService
             ->distinct()
             ->count('exam_id');
 
-        $averageScore = (clone $submittedAttempts)->whereNotNull('total_score')->avg('total_score');
+        $averageScore = (clone $submittedAttempts)->whereBetween('total_score', [0, 10])->avg('total_score');
+        $outOfRangeScores = (clone $submittedAttempts)
+            ->whereNotNull('total_score')
+            ->where(fn ($query) => $query->where('total_score', '<', 0)->orWhere('total_score', '>', 10))
+            ->count();
+        $assignmentStats = in_array($report, ['learning-outcomes', 'exams'], true)
+            ? $this->assignmentStatistics($periodStart, $periodEnd, $studentRoleIds, $hasLegacyStudentFlag, $now)
+            : collect();
 
         $statistics = [
             'summary' => [
@@ -521,6 +552,7 @@ class DashboardService
                     ? round(($submittedCount / $totalAttempts) * 100, 1)
                     : 0,
                 'average_score' => $averageScore === null ? null : round((float) $averageScore, 2),
+                'out_of_range_scores' => $outOfRangeScores,
             ],
             'class_stats' => [
                 'active_classes' => $activeClasses,
@@ -544,8 +576,10 @@ class DashboardService
             'average_score_by_subject' => $averageScoreBySubject,
             'top_exams' => $topExams,
             'difficulty_distribution' => $difficultyDistribution,
+            'chapter_question_bank' => $chapterQuestionBank,
             'subject_question_bank' => $subjectQuestionBank,
             'most_used_questions' => $mostUsedQuestions,
+            'assignment_stats' => $assignmentStats,
         ];
 
         return array_replace(
@@ -580,7 +614,7 @@ class DashboardService
                 || (int) $start->format('Y') < 1000
                 || (int) $end->format('Y') > 9998
                 || $end->lt($start)
-                || $start->diffInDays($end) > 3660
+                || $end->gt($start->copy()->addYearsNoOverflow(10))
             ) {
                 throw ValidationException::withMessages([
                     'end_date' => ['The selected date range must be valid and no longer than 10 years.'],
@@ -642,6 +676,142 @@ class DashboardService
                 ->where('is_hidden', false));
     }
 
+    private function assignmentStatistics(
+        Carbon $periodStart,
+        Carbon $periodEnd,
+        Collection $studentRoleIds,
+        bool $hasLegacyStudentFlag,
+        Carbon $now
+    ): Collection {
+        $assignments = $this->scheduledAssignmentsWithinPeriod($periodStart, $periodEnd)
+            ->with(['exam:id,exam_name,start_time,end_time', 'courseGroup:id,group_name,subject_id'])
+            ->orderByDesc('exam_assignments.start_time')
+            ->get();
+
+        if ($assignments->isEmpty()) {
+            return collect();
+        }
+
+        $groupIds = $assignments->pluck('course_group_id')->unique()->values();
+        $members = DB::table('course_group_students')
+            ->join('users', function ($join) use ($studentRoleIds, $hasLegacyStudentFlag): void {
+                $join->on('users.id', '=', 'course_group_students.student_id')
+                    ->where('users.is_deleted', false)
+                    ->where('users.is_locked', false);
+                $this->constrainToStudentUsers($join, $studentRoleIds, $hasLegacyStudentFlag);
+            })
+            ->whereIn('course_group_students.course_group_id', $groupIds)
+            ->get(['course_group_students.course_group_id', 'course_group_students.student_id'])
+            ->groupBy('course_group_id');
+        $studentIds = $members->flatten(1)->pluck('student_id')->unique()->values();
+        $examIds = $assignments->pluck('exam_id')->unique()->values();
+
+        $attempts = $studentIds->isEmpty()
+            ? collect()
+            : DB::table('exam_attempts AS attempts')
+                ->join('exam_assignments AS assignments', function ($join): void {
+                    $join->on('assignments.exam_id', '=', 'attempts.exam_id')
+                        ->whereColumn('attempts.start_time', '>=', 'assignments.start_time')
+                        ->whereColumn('attempts.start_time', '<', 'assignments.end_time');
+                })
+                ->join('exams', 'exams.id', '=', 'attempts.exam_id')
+                ->join('course_group_students AS enrollments', function ($join): void {
+                    $join->on('enrollments.course_group_id', '=', 'assignments.course_group_id')
+                        ->on('enrollments.student_id', '=', 'attempts.student_id');
+                })
+                ->whereIn('attempts.exam_id', $examIds)
+                ->whereIn('assignments.course_group_id', $groupIds)
+                ->whereIn('attempts.student_id', $studentIds)
+                ->where('attempts.status', '!=', 'CANCELLED')
+                ->where('attempts.start_time', '>=', $periodStart)
+                ->where('attempts.start_time', '<', $periodEnd)
+                ->whereColumn('attempts.start_time', '>=', 'exams.start_time')
+                ->whereColumn('attempts.start_time', '<', 'exams.end_time')
+                ->groupBy('attempts.exam_id', 'assignments.course_group_id', 'attempts.student_id')
+                ->select('attempts.exam_id', 'assignments.course_group_id', 'attempts.student_id')
+                ->selectRaw('MAX(attempts.id) AS latest_attempt_id')
+                ->selectRaw("MAX(CASE WHEN attempts.status = 'SUBMITTED' THEN attempts.id END) AS submitted_attempt_id")
+                ->get();
+        $attemptIds = $attempts->flatMap(fn ($attempt) => [
+            $attempt->latest_attempt_id,
+            $attempt->submitted_attempt_id,
+        ])->filter()->unique()->values();
+        $attemptDetails = $attemptIds->isEmpty()
+            ? collect()
+            : DB::table('exam_attempts')
+                ->whereIn('id', $attemptIds)
+                ->get(['id', 'status', 'total_score', 'deadline_at'])
+                ->keyBy('id');
+        $attemptsByAssignmentAndStudent = $attempts->keyBy(
+            fn ($attempt) => $attempt->exam_id . ':' . $attempt->course_group_id . ':' . $attempt->student_id
+        );
+
+        return $assignments->map(function (ExamAssignment $assignment) use (
+            $members,
+            $attemptsByAssignmentAndStudent,
+            $attemptDetails,
+            $now
+        ): array {
+            $studentIds = ($members->get($assignment->course_group_id) ?? collect())
+                ->pluck('student_id');
+            $started = 0;
+            $submitted = 0;
+            $inProgress = 0;
+            $scores = [];
+            $startsAt = $assignment->start_time->gt($assignment->exam->start_time)
+                ? $assignment->start_time
+                : $assignment->exam->start_time;
+            $endsAt = $assignment->end_time->lt($assignment->exam->end_time)
+                ? $assignment->end_time
+                : $assignment->exam->end_time;
+
+            foreach ($studentIds as $studentId) {
+                $attempt = $attemptsByAssignmentAndStudent->get(
+                    $assignment->exam_id . ':' . $assignment->course_group_id . ':' . $studentId
+                );
+                if (!$attempt) {
+                    continue;
+                }
+
+                $started++;
+                $latest = $attemptDetails->get($attempt->latest_attempt_id);
+                if ($latest
+                    && in_array($latest->status, ['IN_PROGRESS', 'SAVED'], true)
+                    && $now->lt($endsAt)
+                    && ($latest->deadline_at === null || $now->lt(Carbon::parse($latest->deadline_at)))) {
+                    $inProgress++;
+                }
+
+                if ($attempt->submitted_attempt_id) {
+                    $submitted++;
+                    $scoredAttempt = $attemptDetails->get($attempt->submitted_attempt_id);
+                    if ($scoredAttempt
+                        && $scoredAttempt->total_score !== null
+                        && (float) $scoredAttempt->total_score >= 0
+                        && (float) $scoredAttempt->total_score <= 10) {
+                        $scores[] = (float) $scoredAttempt->total_score;
+                    }
+                }
+            }
+
+            return [
+                'exam_id' => (int) $assignment->exam_id,
+                'exam_name' => $assignment->exam->exam_name,
+                'course_group_id' => (int) $assignment->course_group_id,
+                'class_name' => $assignment->courseGroup->group_name,
+                'starts_at' => $startsAt->toIso8601String(),
+                'ends_at' => $endsAt->toIso8601String(),
+                'phase' => $now->lt($startsAt) ? 'upcoming' : ($now->gte($endsAt) ? 'closed' : 'open'),
+                'eligible_students' => $studentIds->count(),
+                'started_students' => $started,
+                'submitted_students' => $submitted,
+                'in_progress_students' => $inProgress,
+                'not_started_students' => $studentIds->count() - $started,
+                'average_score' => $scores === [] ? null : round(array_sum($scores) / count($scores), 2),
+            ];
+        });
+    }
+
     private function scopeStatisticsToReport(array $statistics, string $report): array
     {
         $emptySummary = array_fill_keys(array_keys($statistics['summary']), 0);
@@ -656,8 +826,10 @@ class DashboardService
             'average_score_by_subject' => [],
             'top_exams' => [],
             'difficulty_distribution' => [],
+            'chapter_question_bank' => [],
             'subject_question_bank' => [],
             'most_used_questions' => [],
+            'assignment_stats' => [],
         ];
         $scoped = array_replace($statistics, [
             'summary' => $emptySummary,
@@ -675,10 +847,12 @@ class DashboardService
                         'students_with_submissions',
                         'completion_rate',
                         'average_score',
+                        'out_of_range_scores',
                     ])
                 )),
                 'score_distribution' => $statistics['score_distribution'],
                 'average_score_by_subject' => $statistics['average_score_by_subject'],
+                'assignment_stats' => $statistics['assignment_stats'],
             ]),
             'exams' => array_replace($scoped, [
                 'summary' => array_replace($emptySummary, array_intersect_key(
@@ -688,10 +862,12 @@ class DashboardService
                         'upcoming_exams',
                         'total_exams',
                         'in_progress_attempts',
+                        'out_of_range_scores',
                     ])
                 )),
                 'attempt_trend' => $statistics['attempt_trend'],
                 'top_exams' => $statistics['top_exams'],
+                'assignment_stats' => $statistics['assignment_stats'],
             ]),
             'classes' => array_replace($scoped, [
                 'class_stats' => $statistics['class_stats'],
@@ -701,6 +877,7 @@ class DashboardService
             'questions' => array_replace($scoped, [
                 'question_stats' => $statistics['question_stats'],
                 'difficulty_distribution' => $statistics['difficulty_distribution'],
+                'chapter_question_bank' => $statistics['chapter_question_bank'],
                 'subject_question_bank' => $statistics['subject_question_bank'],
                 'most_used_questions' => $statistics['most_used_questions'],
             ]),

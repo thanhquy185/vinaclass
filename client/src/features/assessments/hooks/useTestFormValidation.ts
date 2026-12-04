@@ -11,11 +11,13 @@ import { translatedFormValidationRule } from "@/shared/utils/validation";
 interface UseTestFormValidationOptions {
   form: FormInstance<TestFormValues>;
   userId?: number;
+  isEditMode: boolean;
 }
 
 export function useTestFormValidation({
   form,
   userId,
+  isEditMode,
 }: UseTestFormValidationOptions): TestFieldRuleFactory {
   const { t } = useTranslation();
 
@@ -25,9 +27,11 @@ export function useTestFormValidation({
         field,
         () => form.getFieldsValue(),
         (currentField, value, values) =>
-          getTestFormFieldError(currentField, value, values, userId ?? 0),
-        t,
+          currentField === "courseGroupIds" && isEditMode
+            ? undefined
+            : getTestFormFieldError(currentField, value, values, userId ?? 0),
+        t
       ),
-    [form, t, userId],
+    [form, isEditMode, t, userId]
   );
 }

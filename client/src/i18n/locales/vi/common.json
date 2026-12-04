@@ -1622,7 +1622,7 @@
       "classEnrollment": "Lớp học & sĩ số",
       "questionBank": "Ngân hàng câu hỏi"
     },
-    "empty": "Chưa có dữ liệu trong khoảng thời gian này.",
+    "empty": "Chưa có dữ liệu phù hợp để hiển thị.",
     "loadError": "Không thể tải dữ liệu thống kê. Vui lòng thử lại.",
     "period": {
       "granularity": "Mốc thời gian",
@@ -1636,16 +1636,20 @@
       "invalidRange": "Vui lòng chọn khoảng ngày hợp lệ, không quá 10 năm.",
       "print": "In phiếu thống kê",
       "printedPeriod": "Kỳ thống kê: {{period}}",
+      "currentSnapshot": "Số liệu lớp học tại thời điểm hiện tại",
       "printedAt": "Thời điểm in: {{date}}",
       "basis": {
-        "learningOutcomes": "Lượt thi được lọc theo ngày bắt đầu; điểm và trạng thái phản ánh dữ liệu hiện tại của các lượt đó.",
-        "examActivity": "Đề thi tính theo ngày tạo; lịch gán lớp tính khi trùng kỳ; lượt thi tính theo ngày bắt đầu.",
-        "classEnrollment": "Hiển thị sĩ số hiện tại của các lớp theo lịch thi đang lưu trong kỳ; hệ thống chưa lưu lịch sử ghi danh hoặc thay đổi lịch.",
-        "questionBank": "Câu hỏi tính theo ngày tạo và trạng thái hiện tại; lượt sử dụng tính theo ngày thêm vào đề (đề cũ thiếu mốc sẽ dùng ngày tạo đề)."
+        "learningOutcomes": "Biểu đồ và bảng lọc lượt thi theo ngày bắt đầu; bảng theo đề và lớp lấy lịch thi trùng khoảng thời gian, tính mỗi sinh viên một lần với điểm lượt đã nộp gần nhất trong kỳ.",
+        "examActivity": "Đề thi tính theo ngày tạo, lịch gán lớp khi trùng khoảng thời gian; bảng tiến độ đếm sinh viên hiện có trong từng lớp và lượt thi bắt đầu trong kỳ.",
+        "classEnrollment": "Số liệu hiện tại của tất cả lớp đang hiển thị; học kỳ và năm học là thông tin của lớp. Hệ thống chưa lưu lịch sử thay đổi sĩ số.",
+        "questionBank": "Câu hỏi tính theo ngày tạo và trạng thái hiện tại; cơ cấu theo môn, chương, độ khó. Lượt sử dụng tính theo ngày thêm vào đề; dữ liệu cũ thiếu ngày này dùng ngày tạo đề."
       }
     },
     "subjectUnavailable": "Chưa có thông tin môn học",
     "unassignedDifficulty": "Chưa phân loại",
+    "unassignedChapter": "Chưa gán chương",
+    "outOfRangeScore": "Ngoài thang",
+    "outOfRangeNotice": "Có {{count}} bài nộp mang điểm ngoài thang 0–10. Các điểm này không tính vào điểm trung bình.",
     "studentCount": "{{count}} sinh viên",
     "questionNumber": "Câu hỏi #{{id}}",
     "usageCount": "Có trong {{count}} đề thi",
@@ -1655,18 +1659,18 @@
       "ongoingExams": "Đề thi có lịch trong kỳ",
       "upcomingExams": "Đề thi sắp diễn ra trong kỳ",
       "inProgressAttempts": "Lượt thi chưa nộp bắt đầu trong kỳ",
-      "activeClasses": "Lớp có lịch thi trong kỳ",
-      "totalEnrollments": "Sinh viên trong các lớp hiện tại",
+      "activeClasses": "Lớp học hiện có",
+      "totalEnrollments": "Lượt ghi danh vào lớp hiện tại",
       "averageClassSize": "Sĩ số hiện tại trung bình",
-      "subjects": "Môn có lớp thi trong kỳ",
+      "subjects": "Môn có lớp học hiện tại",
       "totalQuestions": "Câu hỏi tạo trong kỳ",
       "publishedQuestions": "Đã phát hành trong số câu hỏi mới",
       "privateQuestions": "Riêng tư trong số câu hỏi mới",
       "archivedQuestions": "Lưu trữ trong số câu hỏi mới",
-      "questionUsage": "Lượt thêm câu hỏi vào đề trong kỳ",
+      "questionUsage": "Lượt sử dụng câu hỏi ghi nhận trong kỳ",
       "submittedAttempts": "Lượt nộp bài",
-      "completionRate": "Tỷ lệ hoàn thành bài thi",
-      "averageScore": "Điểm trung bình"
+      "completionRate": "Tỷ lệ lượt thi đã nộp",
+      "averageScore": "Điểm trung bình các lượt đã nộp"
     },
     "charts": {
       "attemptTrend": "Lượt thi bắt đầu trong kỳ",
@@ -1676,30 +1680,49 @@
       "averageScore": "Điểm trung bình",
       "mostAttemptedExams": "Đề thi có nhiều lượt bắt đầu nhất trong kỳ",
       "submittedOfAttempts": "Đã nộp {{submitted}} / {{attempts}} lượt",
-      "studentsBySubject": "Sinh viên hiện tại theo môn có lớp thi trong kỳ",
-      "largestClasses": "Lớp thi trong kỳ có sĩ số hiện tại cao",
+      "studentsBySubject": "Sinh viên hiện tại theo môn học",
+      "largestClasses": "Lớp học có sĩ số cao",
       "questionsByDifficulty": "Câu hỏi tạo trong kỳ theo độ khó",
       "questionsBySubject": "Câu hỏi tạo trong kỳ theo môn học",
-      "mostUsedQuestions": "Câu hỏi được thêm vào nhiều đề nhất trong kỳ",
+      "questionsByChapter": "Chương có nhiều câu hỏi tạo trong kỳ",
+      "mostUsedQuestions": "Câu hỏi có nhiều lượt sử dụng ghi nhận trong kỳ",
       "students": "Sinh viên",
       "questions": "Câu hỏi"
+    },
+    "assignments": {
+      "activityTitle": "Tiến độ theo đề thi và lớp học",
+      "resultsTitle": "Kết quả theo đề thi và lớp học",
+      "currentRosterHint": "Đếm sinh viên đang hoạt động trong lớp hiện tại, mỗi người một lần cho mỗi đề; chỉ xét lượt thi bắt đầu trong kỳ và nằm trong lịch thi hiện đang lưu. Lịch hoặc danh sách lớp đã thay đổi có thể khiến bảng khác tổng lượt thi. Người thi lại có thể vừa có bài nộp vừa đang làm; điểm lấy từ lượt nộp gần nhất trong kỳ.",
+      "examAndClass": "Đề thi · Lớp",
+      "phase": "Lịch thi",
+      "eligible": "SV hoạt động",
+      "notStarted": "Chưa bắt đầu",
+      "inProgress": "Đang làm",
+      "submitted": "Có bài nộp",
+      "participationRate": "Tỷ lệ nộp",
+      "averageScore": "Điểm TB",
+      "phases": {
+        "upcoming": "Sắp mở",
+        "open": "Đang mở",
+        "closed": "Đã đóng"
+      }
     },
     "reports": {
       "learningOutcomes": {
         "title": "Kết quả học tập",
-        "description": "Theo dõi điểm số và lượt hoàn thành bài thi theo môn học."
+        "description": "Theo dõi điểm số theo môn, đề thi và lớp học."
       },
       "examActivity": {
         "title": "Hoạt động đề thi",
-        "description": "Theo dõi lịch thi, lượt làm bài và mức độ tham gia của sinh viên."
+        "description": "Theo dõi lịch thi và tiến độ làm bài của từng lớp."
       },
       "classEnrollment": {
         "title": "Lớp học & sĩ số",
-        "description": "Theo dõi quy mô lớp và số sinh viên ghi danh theo môn học."
+        "description": "Xem sĩ số hiện tại của tất cả lớp và quy mô theo môn học."
       },
       "questionBank": {
         "title": "Ngân hàng câu hỏi",
-        "description": "Theo dõi cơ cấu câu hỏi, trạng thái phát hành và tần suất sử dụng."
+        "description": "Xem câu hỏi theo môn, chương, độ khó, trạng thái và mức sử dụng."
       }
     }
   },

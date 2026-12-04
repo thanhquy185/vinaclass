@@ -30,8 +30,7 @@ export function useAddQuestionTestPageController() {
   const testData = useExamDraftStore((state) => state.testData);
   const setTestData = useExamDraftStore((state) => state.setTestData);
   const hasMatchingDraft = testData?.id === examId;
-  const shouldLoadExam =
-    isPersistedExamMode && isValidExamId && (isViewMode || !hasMatchingDraft);
+  const shouldLoadExam = isPersistedExamMode && isValidExamId;
   const examQuery = useExamDetail(examId, {
     enabled: shouldLoadExam,
   });
@@ -60,7 +59,7 @@ export function useAddQuestionTestPageController() {
     ? teacherQuestionQuery.refetch
     : publicQuestionQuery.refetch;
   const validQuestions = questions.filter(
-    (question) => question.status !== "archive",
+    (question) => question.status !== "archive"
   );
   const difficultyQuery = useDifficultyQueries();
 
@@ -82,7 +81,7 @@ export function useAddQuestionTestPageController() {
   const moveQuestion = useExamDraftStore((state) => state.moveQuestion);
   const examQuestions = useMemo(
     () => examData?.questions || [],
-    [examData?.questions],
+    [examData?.questions]
   );
 
   const { formError, isSaving, clearFormError, handleSave } =
@@ -92,12 +91,13 @@ export function useAddQuestionTestPageController() {
       userId: user?.id,
       examId: id,
       isAddMode,
+      originalExam: examQuery.exam,
       navigate,
     });
 
   const selectedQuestionIds = useMemo(
     () => new Set(examQuestions.map((question) => question.id)),
-    [examQuestions],
+    [examQuestions]
   );
   const difficultyCounts = useMemo(() => {
     const counts: Record<number, number> = {};
@@ -157,13 +157,16 @@ export function useAddQuestionTestPageController() {
     isPersistedExamMode,
     isValidExamId,
     examData,
-    isLoadingExam: isPersistedExamMode && !examData && examQuery.isLoading,
+    isLoadingExam:
+      isPersistedExamMode && (isEditMode || !examData) && examQuery.isLoading,
     isFetchingExam: examQuery.isFetching,
-    isExamError: isPersistedExamMode && !examData && examQuery.isError,
+    isExamError:
+      isPersistedExamMode && (isEditMode || !examData) && examQuery.isError,
     isExamNotFound:
       isPersistedExamMode &&
       isValidExamId &&
-      !examData &&
+      (isEditMode || !examData) &&
+      !examQuery.exam &&
       !examQuery.isLoading &&
       !examQuery.isError,
     refetchExam: examQuery.refetch,
