@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\ExamAttempt;
 use App\Models\User;
 use App\Policies\ExamAttemptPolicy;
+use App\Support\LocalDateTime;
 use DateTime;
 use Illuminate\Support\Facades\DB;
 
@@ -21,6 +22,7 @@ class ExamAttemptService
 
     public function add(array $data, User $actor)
     {
+        $data = LocalDateTime::normalizeFields($data, ['start_time', 'submission_time']);
         $actorId = (int) $actor->id;
 
         return DB::transaction(function () use ($data, $actorId) {
@@ -33,6 +35,7 @@ class ExamAttemptService
 
     public function update(array $data, ExamAttempt $examAttempt, User $actor)
     {
+        $data = LocalDateTime::normalizeFields($data, ['start_time', 'submission_time']);
         $examAttemptId = (int) $examAttempt->id;
         $actorId = (int) $actor->id;
 
@@ -51,6 +54,7 @@ class ExamAttemptService
 
     public function updateById(array $data, int $examAttemptId, User $actor)
     {
+        $data = LocalDateTime::normalizeFields($data, ['start_time', 'submission_time']);
         $actorId = (int) $actor->id;
 
         return DB::transaction(function () use ($data, $examAttemptId, $actorId): bool {

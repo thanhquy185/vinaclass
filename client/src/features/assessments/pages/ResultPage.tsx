@@ -10,6 +10,7 @@ import ClassScoreResults from "@/features/assessments/components/result-table/Cl
 import ExamResultHeader from "@/features/assessments/components/result-table/ExamResultHeader";
 import ExamResultModal from "@/features/assessments/components/exam/ExamResultModal";
 import { useResultPageController } from "@/features/assessments/hooks/useResultPageController";
+import { useExamSessionStore } from "@/features/assessments/stores/useExamSessionStore";
 
 const ExamStatistics = lazy(
   () => import("@/features/assessments/components/ExamStatistics"),
@@ -17,6 +18,9 @@ const ExamStatistics = lazy(
 
 export default function ResultPage() {
   const { t } = useTranslation();
+  const resultStudentId = useExamSessionStore(
+    (state) => state.examResult?.examAttempt.studentId
+  );
   const {
     exam,
     courseGroup,
@@ -160,7 +164,13 @@ export default function ResultPage() {
         )}
       </section>
 
-      {isResultModalOpen && <ExamResultModal onClose={closeResultModal} />}
+      {isResultModalOpen && (
+        <ExamResultModal
+          onClose={closeResultModal}
+          exam={exam}
+          studentName={studentRows.find((row) => row.id === resultStudentId)?.fullName}
+        />
+      )}
     </MainContentLayout>
   );
 }

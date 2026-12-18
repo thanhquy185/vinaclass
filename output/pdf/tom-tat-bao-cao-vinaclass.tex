@@ -1,0 +1,172 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Arial}
+\usepackage{polyglossia}
+\setdefaultlanguage{vietnamese}
+\usepackage[margin=18mm,top=17mm,bottom=18mm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{array,tabularx,booktabs,enumitem,fancyhdr,hyperref}
+\definecolor{red}{HTML}{B91C1C}
+\definecolor{ink}{HTML}{162033}
+\definecolor{line}{HTML}{CBD5E1}
+\definecolor{shade}{HTML}{F1F5F9}
+\hypersetup{colorlinks=true,urlcolor=red}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.24}
+\setlist[itemize]{leftmargin=1.45em,topsep=2pt,itemsep=3pt,parsep=0pt}
+\pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\color{ink}\small\thepage}\renewcommand{\headrulewidth}{0pt}
+\newcommand{\sect}[2]{\vspace{9pt}\noindent\textcolor{red}{\rule{3pt}{16pt}}\hspace{6pt}{\large\bfseries\color{ink}#1. #2}\par\vspace{2pt}}
+\newcommand{\note}[1]{{\small\color{ink}#1}\par}
+\newcommand{\tblhead}{\rowcolor{shade}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\begin{document}
+\color{ink}
+{\fontsize{17}{21}\selectfont\bfseries\color{red}TÓM TẮT ĐỒ ÁN: XÂY DỰNG VINACLASS\\HỆ THỐNG QUẢN LÝ LỚP HỌC VÀ THI TRẮC NGHIỆM TRỰC TUYẾN}\par
+\vspace{8pt}
+\par
+\begin{tabularx}{\linewidth}{|p{34mm}|Y|}\hline
+\tblhead\textbf{Môn học} & Quản lý dự án phần mềm, Khoa Công nghệ thông tin - Trường Đại học Sài Gòn\\\hline
+\textbf{Nhóm} & Nhóm 18: Trần Thanh Quy, Nguyễn Ngọc Thiên Ân, Danh Thị Ngọc Châu, Lê Hữu Huy, Khưu Minh Đức\\\hline
+\textbf{Giảng viên} & Nguyễn Minh Cảnh\\\hline
+\textbf{Đề tài} & Ứng dụng web quản lý lớp học phần và thi trắc nghiệm trực tuyến\\\hline
+\textbf{Thời gian} & Giới hạn 8 tuần / 56 ngày; lịch Gantt dự kiến 12/09/2026--07/11/2026 (57 ngày)\\\hline
+\textbf{Ngân sách} & Dự toán 91,43 triệu đồng, gồm 11,93 triệu đồng dự phòng rủi ro\\\hline
+\end{tabularx}
+
+\note{Tài liệu này tóm tắt báo cáo LaTeX của VinaClass. Các con số là số liệu kế hoạch hoặc ảnh chụp tiến độ tại mốc ghi rõ bên dưới; chúng không tự chứng minh việc nghiệm thu.}
+
+\vspace{9pt}\noindent\textcolor{red}{\rule{3pt}{16pt}}\hspace{6pt}{\large\bfseries Các con số chính}\par\vspace{2pt}
+\par
+\begin{tabularx}{\linewidth}{|p{37mm}|Y|p{40mm}|}\hline
+\tblhead\textbf{Nội dung} & \textbf{Con số} & \textbf{Vị trí báo cáo}\\\hline
+Người dùng & 3 vai trò: quản trị viên, giảng viên, sinh viên & Chương 2; Chương 4, Quản lý phạm vi\\\hline
+Nhân sự & 5 thành viên, kiêm nhiệm vai trò chuyên môn & Chương 1; Chương 4, Nguồn lực\\\hline
+Kế hoạch & 5 Sprint / 5 giai đoạn; 38 hoạt động OPPM trong bản cập nhật 08/12 & Chương 4, Tiến độ\\\hline
+Lịch dự kiến & 57 ngày lịch, 109 ngày cộng thời lượng từng việc & Chương 4, Gantt\\\hline
+Kiểm thử & 85 ca dự kiến cho 8 phân hệ; chưa có số ca đạt & Chương 4, Tiêu chí chấp nhận\\\hline
+Chi phí & Cơ sở 79,50 + dự phòng 11,93 = 91,43 triệu đồng & Chương 4, Quản lý chi phí\\\hline
+Rủi ro & 14 mục trong sổ đăng ký & Chương 4, Quản lý rủi ro\\\hline
+\end{tabularx}
+
+\sect{1}{Tổng quan dự án}
+Việc quản lý lớp, học liệu, đề thi và kết quả trên nhiều công cụ khiến thông tin phân tán và tăng công sức tổng hợp. VinaClass tập trung các luồng đó trong một ứng dụng web. Quản trị viên quản lý tài khoản, quyền và danh mục đào tạo; giảng viên quản lý lớp, học liệu, câu hỏi, đề thi và sổ điểm; sinh viên tham gia lớp, làm bài và xem kết quả. Kiến trúc gồm React/TypeScript, Laravel/PHP và MySQL.
+
+\newpage
+\sect{2}{Phạm vi và chức năng}
+\par
+\begin{tabularx}{\linewidth}{|p{35mm}|Y|}\hline
+\tblhead\textbf{Vai trò} & \textbf{Chức năng chính}\\\hline
+Quản trị viên & Xác thực và phân quyền; quản lý người dùng, môn/chương học, phân công giảng viên, lớp, thông báo và báo cáo thống kê.\\\hline
+Giảng viên & Quản lý lớp và danh sách học viên; đăng học liệu; tạo ngân hàng câu hỏi, cấu hình/giao đề; theo dõi bài làm, kết quả và sổ điểm.\\\hline
+Sinh viên & Tham gia lớp bằng mã mời; xem thông báo, học liệu; làm bài trực tuyến, nộp bài và tra cứu kết quả.\\\hline
+\end{tabularx}
+\begin{itemize}
+\item \textbf{Giới hạn phiên bản:} ứng dụng di động riêng, tích hợp sâu với hệ thống đào tạo bên ngoài và giám sát thi bằng thiết bị chuyên dụng nằm ngoài phạm vi.
+\item \textbf{Điều kiện kỹ thuật:} OTP email và Google OAuth phụ thuộc dịch vụ/cấu hình bên ngoài; ghi nhận đổi tab không thay thế giám sát thi chuyên dụng.
+\item \textbf{Mục tiêu tải:} 100 thí sinh đồng thời là giả định thiết kế, chỉ được xác nhận sau kiểm thử tải. Sổ rủi ro còn ghi ngưỡng 200, vì vậy tài liệu cần thống nhất một ngưỡng nghiệm thu.
+\end{itemize}
+
+\sect{3}{Phân rã sản phẩm và công việc}
+\textbf{PBS} chia đầu ra thành 5 nhóm: hồ sơ khởi tạo, hồ sơ yêu cầu, thiết kế và phần mềm, hồ sơ kiểm thử, bản triển khai và bàn giao. \textbf{TBS/WBS} chia công việc theo 5 giai đoạn; các gói việc liên kết với OPPM, PERT và Gantt bằng mã công việc.
+\par
+\begin{tabularx}{\linewidth}{|p{37mm}|p{34mm}|Y|}\hline
+\tblhead\textbf{Giai đoạn} & \textbf{Lịch dự kiến} & \textbf{Đầu ra trọng tâm}\\\hline
+1. Xác định dự án & 12/09--14/09 & Khảo sát, phạm vi, dự toán và nguồn lực ban đầu.\\\hline
+2. Phân tích yêu cầu & 15/09--22/09 & Nhu cầu ba vai trò, SRS tám phân hệ, Use Case/Sequence.\\\hline
+3. Thiết kế và phát triển & 23/09--13/10 & Kiến trúc, ERD, giao diện, API, CSDL và tích hợp.\\\hline
+4. Kiểm thử hệ thống & 14/10--26/10 & Kế hoạch kiểm thử, 85 test case, kiểm thử liên thông, bảo mật và hồi quy.\\\hline
+5. Triển khai và bàn giao & 27/10--07/11 & Bản demo, migration/seed, Smoke Test, hướng dẫn và hồ sơ bàn giao.\\\hline
+\end{tabularx}
+\note{Các đầu ra của Sprint là kế hoạch và tiêu chí rà soát, không mặc nhiên là kết quả đã hoàn thành.}
+
+\newpage
+\sect{4}{Quản lý thời gian}
+\begin{itemize}
+\item \textbf{PERT:} mỗi hoạt động có ước lượng lạc quan (O), khả dĩ nhất (M) và bi quan (P); thời gian kỳ vọng $TE=(O+4M+P)/6$.
+\item \textbf{Gantt:} lịch từ 12/09 đến 07/11/2026, tính cả hai đầu là 57 ngày. Tổng 109 ngày là cộng thời lượng từng việc; các việc diễn ra song song nên không phải thời gian lịch.
+\item \textbf{Ràng buộc:} kế hoạch 57 ngày vượt giới hạn 56 ngày một ngày (1,79\%). Báo cáo chưa ghi ngày bắt đầu/kết thúc thực tế cho từng giai đoạn, nên chưa tính được chênh lệch tiến độ thực tế.
+\item \textbf{Kiểm soát:} đối chiếu mã OPPM/WBS với PERT, Gantt và bằng chứng; cập nhật mốc, người phụ trách và phạm vi khi thay đổi.
+\end{itemize}
+
+\sect{5}{Quản lý chi phí}
+\textbf{Dự toán theo hạng mục} (triệu đồng):
+\par
+\begin{tabularx}{\linewidth}{|Y|r|}\hline
+\tblhead\textbf{Hạng mục} & \textbf{Chi phí}\\\hline
+Lương nhân sự & 64,00\\\hline
+Thiết bị phần cứng & 7,20\\\hline
+Phần mềm và công cụ & 0,60\\\hline
+Hạ tầng và dịch vụ & 3,70\\\hline
+Vận hành và chi phí khác & 4,00\\\hline
+\textbf{Ngân sách cơ sở} & \textbf{79,50}\\\hline
+Dự phòng rủi ro (15\% cơ sở, làm tròn) & 11,93\\\hline
+\textbf{Tổng dự toán} & \textbf{91,43}\\\hline
+\end{tabularx}
+\note{Tổng dự toán thấp hơn trần 100 triệu đồng 8,57 triệu đồng. Đây là chênh lệch theo kế hoạch, chưa phải khoản tiết kiệm: workbook chưa ghi nhận chi phí thực tế. Các đơn giá và ngày công trong dự toán là giả định lập kế hoạch.}
+
+\textbf{Ngày công và lương dự kiến:} tổng 81 ngày công, 64,00 triệu đồng. Giai đoạn thiết kế và phát triển chiếm 43,35 triệu đồng, là phần lương lớn nhất. Trước khi phê duyệt chi thực tế, nhóm cần đối chiếu thỏa thuận nhân sự, số lượng mua và báo giá dịch vụ.
+
+\newpage
+\sect{6}{Quản lý nhân sự}
+Nhóm có 5 sinh viên; các chức danh quản lý, phân tích, thiết kế, phát triển, kiểm thử và bảo mật được kiêm nhiệm. Mỗi gói việc cần một đầu mối, đầu ra, thời hạn và tiêu chí hoàn thành; công việc trọng yếu có người rà soát/hỗ trợ để giảm phụ thuộc cá nhân.
+\par
+\begin{tabularx}{\linewidth}{|p{42mm}|Y|r|}\hline
+\tblhead\textbf{Thành viên} & \textbf{Vai trò dự kiến trong dự toán} & \textbf{Ngày công}\\\hline
+Trần Thanh Quy & Điều phối, dẫn dắt kỹ thuật, Frontend/UI & 29\\\hline
+Nguyễn Ngọc Thiên Ân & Backend, kiểm thử API & 13\\\hline
+Danh Thị Ngọc Châu & Phân tích nghiệp vụ, Backend, QA & 18\\\hline
+Lê Hữu Huy & QA/Tester, bảo mật & 10\\\hline
+Khưu Minh Đức & Frontend, Backend & 11\\\hline
+\textbf{Tổng} & & \textbf{81}\\\hline
+\end{tabularx}
+\note{Đánh giá cuối Sprint theo bốn tiêu chí: tiến độ và báo rủi ro 30\%, chất lượng 30\%, hợp tác 20\%, học hỏi/cải tiến 20\%. Điểm dùng để phản hồi và điều chỉnh công việc.}
+
+\sect{7}{Quản lý rủi ro}
+Sổ đăng ký có 14 rủi ro, đánh giá định tính theo xác suất và tác động. Dưới đây là các mục cần kiểm soát sát nhất trước khi trình diễn/nghiệm thu.
+\par
+\begin{tabularx}{\linewidth}{|p{10mm}|Y|p{15mm}|Y|}\hline
+\tblhead\textbf{Mã} & \textbf{Rủi ro} & \textbf{Mức} & \textbf{Biện pháp chính}\\\hline
+R02 & Lượt nộp đồng thời gây lỗi & Rất cao & Thử tải, đo truy vấn và ghi bài; tối ưu rồi thử lại cùng mức tải.\\\hline
+R03 & Mất đáp án khi mạng gián đoạn/lưu ngầm lỗi & Cao & Thử mất mạng, tải lại, hết giờ; xác nhận trạng thái lưu và hồi quy.\\\hline
+R05 & API cho truy cập sai vai trò/lớp & Cao & Đối chiếu ma trận quyền và chạy ca kiểm thử từ chối truy cập.\\\hline
+R06 & Migration/seed làm sai lệch dữ liệu & Cao & Sao lưu, diễn tập trên staging và đối soát bản ghi.\\\hline
+R11 & Thiếu kiểm thử tích hợp/hồi quy & Cao & Liên kết yêu cầu với test case, xử lý lỗi nghiêm trọng trước demo.\\\hline
+\end{tabularx}
+\note{R09 ghi nhận sự chưa thống nhất giữa ngưỡng tải 100 và 200 thí sinh. Nhóm cần chốt một ngưỡng trong SRS và kế hoạch kiểm thử trước khi xác nhận chỉ tiêu.}
+
+\newpage
+\sect{8}{Triển khai, theo dõi và bàn giao}
+Kiến trúc triển khai gồm React SPA, Laravel REST API và MySQL. Luồng thi đi từ giao đề, tạo lượt thi, lưu câu trả lời, chấm điểm đến hiển thị kết quả. Hồ sơ bàn giao được mô tả gồm mã nguồn, migration, tài liệu nghiệp vụ/Use Case, HLD/ERD, hướng dẫn sử dụng và hồ sơ quản lý dự án.
+
+\textbf{Hai mốc tiến độ trong báo cáo:}
+\par
+\begin{tabularx}{\linewidth}{|p{30mm}|p{28mm}|Y|}\hline
+\tblhead\textbf{Mốc} & \textbf{Phạm vi} & \textbf{Trạng thái ghi nhận}\\\hline
+02/12/2026 & 41 hoạt động theo dõi & 12 hoàn thành; 20 đúng tiến độ; 7 đang thực hiện; 2 cần xác nhận.\\\hline
+08/12/2026 & 38 hoạt động OPPM & 13 hoàn thành; 18 đúng tiến độ; 3 đang thực hiện; 2 cần xác nhận; 2 chưa có trạng thái.\\\hline
+\end{tabularx}
+\note{Hai tập số liệu có phạm vi khác nhau. Tám dòng đối chiếu chức năng theo vai trò được ghi riêng. ``Đúng tiến độ'' không có nghĩa đã hoàn thành hay nghiệm thu.}
+
+\textbf{Điều kiện đánh giá sản phẩm:}
+\begin{itemize}
+\item Trình diễn các luồng chính theo ba vai trò; dữ liệu được lưu và truy vấn đúng quyền.
+\item Ghi kết quả chạy của 85 ca kiểm thử dự kiến, trạng thái lỗi và kết quả hồi quy; xử lý lỗi Blocker/Critical trước triển khai hoặc ghi rõ ngoại lệ.
+\item Xác nhận mục tiêu tải bằng kết quả thử nghiệm theo một ngưỡng thống nhất; kiểm tra sao lưu, migration và Smoke Test; hoàn thiện hồ sơ bàn giao.
+\end{itemize}
+
+\sect{9}{Bài học và đề xuất}
+\begin{itemize}
+\item Gắn mỗi gói OPPM với đầu ra, người rà soát, tiêu chí hoàn thành và nơi lưu bằng chứng.
+\item Cập nhật ERD, API và tài liệu cùng lúc với thay đổi mã nguồn; dùng mã WBS để đối chiếu tiến độ giữa workbook và Git.
+\item Lập ca kiểm thử song song với yêu cầu; ghi Pass/Fail/Blocked và nhật ký lỗi thay vì chỉ lưu danh sách dự kiến.
+\item Ước lượng lại thời lượng sau mỗi giai đoạn, dành thời gian cho tích hợp và sửa lỗi; ghi nhận thay đổi phạm vi trước khi phân công lại.
+\end{itemize}
+
+\sect{10}{Kết luận}
+VinaClass đã hình thành nền tảng ứng dụng web và hồ sơ quản lý cho ba vai trò người dùng. Kế hoạch hiện có gồm PBS/TBS/WBS, OPPM, PERT, Gantt, dự toán và sổ rủi ro. Việc kết luận hoàn thành cần dựa trên bản chạy, kết quả kiểm thử, chi phí thực tế và biên bản nghiệm thu. Các việc cần chốt trước khi nộp là lịch 57 ngày so với trần 56 ngày, ngưỡng tải, trạng thái hoạt động và bằng chứng của từng đầu ra.
+
+\vfill
+{\small\color{ink}\textbf{Nguồn:} Báo cáo LaTeX \emph{Quản lý dự án phần mềm - VinaClass}, các chương 1, 2, 4, 5, 6 và phụ lục WBS. Cấu trúc trình bày tham khảo tài liệu tóm tắt đồ án do người dùng cung cấp.}
+\end{document}

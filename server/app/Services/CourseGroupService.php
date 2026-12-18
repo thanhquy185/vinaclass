@@ -192,4 +192,12 @@ class CourseGroupService
             ->get()
             ->keyBy('id');
     }
+
+    private function lockActor(int $actorId): User
+    {
+        return User::query()
+            ->with('role')
+            ->lockForUpdate()
+            ->findOrFail($actorId);
+    }
 }

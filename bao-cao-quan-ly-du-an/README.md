@@ -2,7 +2,7 @@
 
 Biên dịch main.tex bằng XeLaTeX. Bố cục và trang bìa dựa trên bộ LaTeX báo cáo VinaSocial; nội dung quản lý dự án tham khảo báo cáo Goku do người dùng cung cấp và tài liệu VinaClass trong repository.
 
-Đây là sườn để duyệt. Tên, cấp và thứ tự mục lục bám theo BaoCaoMauQLDA.pdf: Lời cảm ơn; sáu chương Giới thiệu chung, Tổng quan dự án, Tài liệu khởi tạo dự án, Kế hoạch quản lý dự án, Triển khai và kết quả, Đánh giá tổng kết; Phụ lục A về WBS; Tài liệu tham khảo. Các vị trí [Cần điền] là dữ liệu chưa được xác nhận: lớp học phần, phạm vi chốt, vai trò nhóm, định nghĩa/mẫu OOPM của học phần, lịch PERT/Gantt, đơn giá, ngân sách, điểm rủi ro và kết quả nghiệm thu. Không dùng số liệu, vai trò hay kết luận của báo cáo mẫu cho VinaClass.
+Đây là sườn để duyệt. Báo cáo hiện gồm năm chương: Giới thiệu chung, Tổng quan dự án, Kế hoạch quản lý dự án, Triển khai và kết quả, Đánh giá tổng kết; Phụ lục A về WBS; Tài liệu tham khảo. Các vị trí [Cần điền] là dữ liệu chưa được xác nhận: lớp học phần, phạm vi chốt, vai trò nhóm, định nghĩa/mẫu OOPM của học phần, lịch PERT/Gantt, đơn giá, ngân sách, điểm rủi ro và kết quả nghiệm thu. Không dùng số liệu, vai trò hay kết luận của báo cáo mẫu cho VinaClass.
 
 Thứ tự bổ sung đề xuất: chốt phạm vi, rà PBS/TBS và lập từ điển WBS, phân công, ước lượng PERT/Gantt, chi phí, rủi ro, theo dõi và nghiệm thu. Hai sơ đồ PBS/TBS được sao chép từ outputs/; trước khi nộp cần đối chiếu chúng với phạm vi cuối cùng.
 

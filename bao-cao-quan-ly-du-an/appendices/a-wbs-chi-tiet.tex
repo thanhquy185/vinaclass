@@ -2,7 +2,7 @@
 \label{app:wbs}
 Phụ lục trình bày PBS và TBS dưới dạng cây phân cấp. PBS liệt kê các sản phẩm bàn giao; TBS liệt kê các gói công việc cần thực hiện \cite{pbsupdated,tbsupdated}.
 
-\subsection{Cây phân cấp sản phẩm (PBS)}
+\subsection{Cây phân cấp sản phẩm}
 \label{app:pbs-tree}
 \begingroup
 \normalsize
@@ -12,7 +12,7 @@ Phụ lục trình bày PBS và TBS dưới dạng cây phân cấp. PBS liệt 
 \begin{longtable}{@{}p{\textwidth}@{}}
 \endfirsthead
 \endhead
-\textbf{Hệ thống quản lý thi trắc nghiệm VinaClass (PBS)} \\
+\textbf{Hệ thống quản lý thi trắc nghiệm VinaClass} \\
 \hangindent=4.5em\hangafter=1\texttt{|--}\hspace*{0.5em}\textbf{1. Hồ sơ khởi tạo dự án} \\
 \hangindent=7.8em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{1.1}\enspace Báo cáo khảo sát hiện trạng \\
 \hangindent=7.8em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{1.2}\enspace Tài liệu phạm vi và ràng buộc \\
@@ -34,18 +34,14 @@ Phụ lục trình bày PBS và TBS dưới dạng cây phân cấp. PBS liệt 
 \hangindent=7.8em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.4}\enspace Báo cáo kiểm thử bảo mật \\
 \hangindent=7.8em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{4.5}\enspace Sổ lỗi và báo cáo hồi quy \\
 \hangindent=4.5em\hangafter=1\texttt{`--}\hspace*{0.5em}\textbf{5. Bản triển khai và bàn giao} \\
-\hangindent=7.8em\hangafter=1\hspace*{2.1em}\texttt{|--}\hspace*{0.5em}\textbf{5.1}\enspace Môi trường triển khai \\
-\hangindent=7.8em\hangafter=1\hspace*{2.1em}\texttt{|--}\hspace*{0.5em}\textbf{5.2}\enspace CSDL triển khai và dữ liệu mẫu \\
-\hangindent=7.8em\hangafter=1\hspace*{2.1em}\texttt{|--}\hspace*{0.5em}\textbf{5.3}\enspace Bộ hướng dẫn sử dụng \\
-\hangindent=7.8em\hangafter=1\hspace*{2.1em}\texttt{|--}\hspace*{0.5em}\textbf{5.4}\enspace Hệ thống log và giám sát \\
-\hangindent=7.8em\hangafter=1\hspace*{2.1em}\texttt{|--}\hspace*{0.5em}\textbf{5.5}\enspace Bộ bản vá và nhật ký bảo trì \\
-\hangindent=7.8em\hangafter=1\hspace*{2.1em}\texttt{|--}\hspace*{0.5em}\textbf{5.6}\enspace Bộ sao lưu và khôi phục \\
-\hangindent=7.8em\hangafter=1\hspace*{2.1em}\texttt{|--}\hspace*{0.5em}\textbf{5.7}\enspace Báo cáo kiểm thử tải \\
-\hangindent=7.8em\hangafter=1\hspace*{2.1em}\texttt{`--}\hspace*{0.5em}\textbf{5.8}\enspace Bộ hồ sơ nghiệm thu \\
+\hangindent=7.8em\hangafter=1\hspace*{2.1em}\texttt{|--}\hspace*{0.5em}\textbf{5.1}\enspace Môi trường chạy thử và bản demo (React, Laravel, MySQL) \\
+\hangindent=7.8em\hangafter=1\hspace*{2.1em}\texttt{|--}\hspace*{0.5em}\textbf{5.2}\enspace CSDL đã migration, dữ liệu seed và kết quả Smoke Test \\
+\hangindent=7.8em\hangafter=1\hspace*{2.1em}\texttt{|--}\hspace*{0.5em}\textbf{5.3}\enspace Bộ hướng dẫn sử dụng theo 3 vai trò (SV, GV, QTV) \\
+\hangindent=7.8em\hangafter=1\hspace*{2.1em}\texttt{`--}\hspace*{0.5em}\textbf{5.4}\enspace Hồ sơ nghiệm thu kỹ thuật và bàn giao sản phẩm dự án môn học \\
 \end{longtable}
 \endgroup
 
-\subsection{Cây phân cấp công việc kỹ thuật (TBS)}
+\subsection{Cây phân cấp công việc kỹ thuật}
 \label{app:tbs-tree}
 \begingroup
 \normalsize
@@ -55,7 +51,7 @@ Phụ lục trình bày PBS và TBS dưới dạng cây phân cấp. PBS liệt 
 \begin{longtable}{@{}p{\textwidth}@{}}
 \endfirsthead
 \endhead
-\textbf{Kế hoạch thực hiện dự án VinaClass (TBS)} \\
+\textbf{Kế hoạch thực hiện dự án VinaClass} \\
 \hangindent=4.5em\hangafter=1\texttt{|--}\hspace*{0.5em}\textbf{1. Xác định dự án} \\
 \hangindent=7.8em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{1.1}\enspace Khảo sát hiện trạng \& thực trạng bài toán khảo thí trực tuyến \\
 \hangindent=7.8em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{1.2}\enspace Xác định phạm vi nghiệp vụ và ràng buộc kỹ thuật hệ thống \\
@@ -63,7 +59,7 @@ Phụ lục trình bày PBS và TBS dưới dạng cây phân cấp. PBS liệt 
 \hangindent=4.5em\hangafter=1\texttt{|--}\hspace*{0.5em}\textbf{2. Phân tích yêu cầu} \\
 \hangindent=7.8em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.1}\enspace Thu thập nhu cầu người dùng theo 3 vai trò (Sinh viên, Giảng viên, Quản trị viên) \\
 \hangindent=7.8em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.2}\enspace Phân tích yêu cầu phi chức năng và lập sổ đăng ký rủi ro ban đầu \\
-\hangindent=7.8em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.3}\enspace Phân tích đặc tả yêu cầu chức năng (SRS) theo 8 phân hệ cốt lõi \\
+\hangindent=7.8em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{2.3}\enspace Phân tích và đặc tả yêu cầu chức năng theo 8 phân hệ cốt lõi \\
 \hangindent=7.8em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{2.4}\enspace Xây dựng đặc tả Use Case và mô hình hóa luồng nghiệp vụ (Sequence Diagram) \\
 \hangindent=4.5em\hangafter=1\texttt{|--}\hspace*{0.5em}\textbf{3. Thiết kế và phát triển} \\
 \hangindent=7.8em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.1 Thiết kế kiến trúc hệ thống và CSDL} \\
@@ -71,20 +67,21 @@ Phụ lục trình bày PBS và TBS dưới dạng cây phân cấp. PBS liệt 
 \hangindent=11.1em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{3.1.2}\enspace CSDL MySQL: ERD, từ điển dữ liệu, khóa/index, migration/seed \\
 \hangindent=7.8em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.2 Thiết kế giao diện} \\
 \hangindent=11.1em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.2.1}\enspace Thiết kế giao diện Đăng ký / Đăng nhập OTP / Quên mật khẩu \& Hồ sơ cá nhân \\
-\hangindent=11.1em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.2.2}\enspace Thiết kế giao diện Quản trị viên (Người dùng, Ma trận quyền RBAC v2, Danh mục, Phân công) \\
+\hangindent=11.1em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.2.2}\enspace Thiết kế giao diện Quản trị viên (Người dùng, Nhóm quyền, Danh mục, Phân công) \\
 \hangindent=11.1em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.2.3}\enspace Thiết kế giao diện Giảng viên (Lớp học phần, Ngân hàng câu hỏi, Soạn và cấu hình đề thi) \\
-\hangindent=11.1em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{3.2.4}\enspace Thiết kế giao diện Sinh viên \& Phòng thi trực tuyến (Đếm ngược, Lưu ngầm, Cảnh báo tab, Bảng điểm) \\
+\hangindent=11.1em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.2.4}\enspace Thiết kế giao diện Sinh viên (Lớp học, danh sách đề thi, kết quả/bảng điểm) \\
+\hangindent=11.1em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.2.5}\enspace Thiết kế giao diện Phòng thi trực tuyến (Đếm ngược, Lưu ngầm, Cảnh báo tab) \\
 \hangindent=7.8em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.3 Lập trình Frontend} \\
 \hangindent=11.1em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.3.1}\enspace Frontend dùng chung — Đăng ký/Đăng nhập, OTP email, Quên mật khẩu, Google OAuth \& Hồ sơ \\
-\hangindent=11.1em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.3.2}\enspace Frontend Quản trị — Báo cáo \& Thống kê: Kết quả học tập; Hoạt động đề thi; Lớp học \& sĩ số; Ngân hàng câu hỏi \\
-\hangindent=11.1em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.3.3}\enspace Frontend Quản trị — Đào tạo: Lớp học; Môn học; Phân công giảng viên \\
-\hangindent=11.1em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.3.4}\enspace Frontend Quản trị — Học liệu \& Kiểm tra: Câu hỏi; Độ khó; Đề thi \\
-\hangindent=11.1em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.3.5}\enspace Frontend Quản trị — Tài khoản \& Quyền: Người dùng; Nhóm quyền; Ma trận quyền \\
-\hangindent=11.1em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.3.6}\enspace Frontend Quản trị — Giao tiếp: Thông báo \\
+\hangindent=11.1em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.3.2}\enspace Frontend Quản trị — Tài khoản \& Quyền: Người dùng; Nhóm quyền \\
+\hangindent=11.1em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.3.3}\enspace Frontend Quản trị — Học liệu \& Kiểm tra: Câu hỏi; Độ khó; Đề thi \\
+\hangindent=11.1em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.3.4}\enspace Frontend Quản trị — Đào tạo: Lớp học; Môn học; Phân công giảng viên \\
+\hangindent=11.1em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.3.5}\enspace Frontend Quản trị — Giao tiếp: Thông báo \\
+\hangindent=11.1em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{3.3.6}\enspace Frontend Quản trị — Báo cáo \& Thống kê: Kết quả học tập; Hoạt động đề thi; Lớp học \& sĩ số; Ngân hàng câu hỏi \\
 \hangindent=11.1em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{3.3.7}\enspace Frontend Giáo viên \& Sinh viên — lớp học, học liệu, câu hỏi, đề thi, làm bài \& kết quả \\
 \hangindent=7.8em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{3.4 Lập trình Backend} \\
 \hangindent=11.1em\hangafter=1\texttt{|}\hspace*{1.5em}\hspace*{2.1em}\texttt{|--}\hspace*{0.5em}\textbf{3.4.1}\enspace Backend API — Xác thực, OTP email, Google OAuth, hồ sơ \& quản lý phiên \\
-\hangindent=11.1em\hangafter=1\texttt{|}\hspace*{1.5em}\hspace*{2.1em}\texttt{|--}\hspace*{0.5em}\textbf{3.4.2}\enspace Backend API — Người dùng, nhóm quyền, ma trận RBAC v2 \& quyền ngoại lệ \\
+\hangindent=11.1em\hangafter=1\texttt{|}\hspace*{1.5em}\hspace*{2.1em}\texttt{|--}\hspace*{0.5em}\textbf{3.4.2}\enspace Backend API — Người dùng, nhóm quyền, phân quyền theo vai trò \& quyền ngoại lệ \\
 \hangindent=11.1em\hangafter=1\texttt{|}\hspace*{1.5em}\hspace*{2.1em}\texttt{|--}\hspace*{0.5em}\textbf{3.4.3}\enspace Backend API — Đào tạo: môn học, chương \& phân công giảng dạy \\
 \hangindent=11.1em\hangafter=1\texttt{|}\hspace*{1.5em}\hspace*{2.1em}\texttt{|--}\hspace*{0.5em}\textbf{3.4.4}\enspace Backend API — Lớp học: tham gia lớp, roster, học liệu \& thông báo \\
 \hangindent=11.1em\hangafter=1\texttt{|}\hspace*{1.5em}\hspace*{2.1em}\texttt{|--}\hspace*{0.5em}\textbf{3.4.5}\enspace Backend API — Ngân hàng câu hỏi, phương án đáp án \& độ khó \\
@@ -94,18 +91,14 @@ Phụ lục trình bày PBS và TBS dưới dạng cây phân cấp. PBS liệt 
 \hangindent=4.5em\hangafter=1\texttt{|--}\hspace*{0.5em}\textbf{4. Kiểm thử hệ thống} \\
 \hangindent=7.8em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.1}\enspace Lập kế hoạch kiểm thử (Test Plan) theo 3 vai trò và 8 phân hệ \\
 \hangindent=7.8em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.2}\enspace Xây dựng Test Case chi tiết (Auth OTP, RBAC v2, Soạn đề ma trận, Làm bài trực tuyến) \\
-\hangindent=7.8em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.3}\enspace Kiểm thử chức năng tích hợp hệ thống End-to-End (E2E Integration Test) \\
+\hangindent=7.8em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.3}\enspace Kiểm thử tích hợp hệ thống E2E \\
 \hangindent=7.8em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{|--}\hspace*{0.5em}\textbf{4.4}\enspace Kiểm thử an toàn bảo mật, chống gian lận chuyển tab và chống brute-force OTP \\
 \hangindent=7.8em\hangafter=1\texttt{|}\hspace*{1.5em}\texttt{`--}\hspace*{0.5em}\textbf{4.5}\enspace Ghi nhận, phân loại và xử lý lỗi kiểm thử (Bug Tracking \& Regression Test) \\
-\hangindent=4.5em\hangafter=1\texttt{`--}\hspace*{0.5em}\textbf{5. Triển khai và bảo trì} \\
-\hangindent=7.8em\hangafter=1\hspace*{2.1em}\texttt{|--}\hspace*{0.5em}\textbf{5.1}\enspace Chuẩn bị môi trường máy chủ và hạ tầng triển khai (Linux, Nginx, PHP 8.2, MySQL 8.0) \\
+\hangindent=4.5em\hangafter=1\texttt{`--}\hspace*{0.5em}\textbf{5. Triển khai và bàn giao} \\
+\hangindent=7.8em\hangafter=1\hspace*{2.1em}\texttt{|--}\hspace*{0.5em}\textbf{5.1}\enspace Chuẩn bị môi trường chạy thử và triển khai bản demo (React, Laravel, MySQL) \\
 \hangindent=7.8em\hangafter=1\hspace*{2.1em}\texttt{|--}\hspace*{0.5em}\textbf{5.2}\enspace Thực hiện CSDL Migration, Seed dữ liệu mẫu ban đầu và chạy Smoke Test \\
 \hangindent=7.8em\hangafter=1\hspace*{2.1em}\texttt{|--}\hspace*{0.5em}\textbf{5.3}\enspace Bàn giao và biên soạn bộ tài liệu Hướng dẫn sử dụng theo 3 vai trò (SV, GV, QTV) \\
-\hangindent=7.8em\hangafter=1\hspace*{2.1em}\texttt{|--}\hspace*{0.5em}\textbf{5.4}\enspace Thiết lập nhật ký giám sát hệ thống và cảnh báo sự cố vận hành (Logging \& Monitoring) \\
-\hangindent=7.8em\hangafter=1\hspace*{2.1em}\texttt{|--}\hspace*{0.5em}\textbf{5.5}\enspace Khắc phục sự cố sau triển khai, bảo trì định kỳ và phát hành bản vá lỗi (Patch Release) \\
-\hangindent=7.8em\hangafter=1\hspace*{2.1em}\texttt{|--}\hspace*{0.5em}\textbf{5.6}\enspace Xây dựng quy trình sao lưu và khôi phục CSDL định kỳ (Backup \& Disaster Recovery) \\
-\hangindent=7.8em\hangafter=1\hspace*{2.1em}\texttt{|--}\hspace*{0.5em}\textbf{5.7}\enspace Đánh giá hiệu năng, kiểm thử tải (Load Testing) và tối ưu hóa hệ thống \\
-\hangindent=7.8em\hangafter=1\hspace*{2.1em}\texttt{`--}\hspace*{0.5em}\textbf{5.8}\enspace Hoàn tất hồ sơ nghiệm thu kỹ thuật và thủ tục pháp lý đề tài tốt nghiệp \\
+\hangindent=7.8em\hangafter=1\hspace*{2.1em}\texttt{`--}\hspace*{0.5em}\textbf{5.4}\enspace Hoàn tất hồ sơ nghiệm thu kỹ thuật và bàn giao sản phẩm dự án môn học \\
 \end{longtable}
 \endgroup
 

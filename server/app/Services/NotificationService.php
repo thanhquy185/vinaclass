@@ -8,6 +8,7 @@ use App\Models\CourseGroupNotification;
 use App\Models\Notification;
 use App\Models\User;
 use App\Policies\NotificationPolicy;
+use App\Support\LocalDateTime;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 
@@ -20,6 +21,7 @@ class NotificationService
 
     public function add(array $data, User $actor)
     {
+        $data = LocalDateTime::normalizeFields($data, ['sent_at']);
         $actorId = (int) $actor->id;
 
         return DB::transaction(function () use ($data, $actorId) {
@@ -57,6 +59,7 @@ class NotificationService
 
     public function update(array $data, Notification $notification, User $actor)
     {
+        $data = LocalDateTime::normalizeFields($data, ['sent_at']);
         $notificationId = (int) $notification->id;
         $actorId = (int) $actor->id;
 

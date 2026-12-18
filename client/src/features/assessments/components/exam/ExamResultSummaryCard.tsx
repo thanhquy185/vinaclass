@@ -23,7 +23,7 @@ interface ExamResultSummaryCardProps {
   showScore: boolean;
   showPercentage: boolean;
   canPrint: boolean;
-  violationLimit: number;
+  violationLimit?: number;
 }
 
 export default function ExamResultSummaryCard({
@@ -83,7 +83,8 @@ export default function ExamResultSummaryCard({
             <span
               className={`rounded px-2 py-0.5 ${stats.violationCount > 0 ? "bg-error-background text-alert-error-content" : "bg-action-hover text-text-disabled"}`}
             >
-              {stats.violationCount} / {violationLimit}
+              {stats.violationCount}
+              {violationLimit != null && ` / ${violationLimit}`}
             </span>
           </div>
         </div>

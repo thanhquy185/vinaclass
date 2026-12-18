@@ -96,6 +96,11 @@ export const useExamAttemptMutations = () => {
       eventType: ExamViolationEventType;
     }) =>
       examAttemptService.recordTabSwitch(examAttemptId, { eventId, eventType }),
+    invalidateKeys: (response) =>
+      response.data.autoSubmitted
+        ? [assessmentQueryKeys.attempts.all, assessmentQueryKeys.exams.all]
+        : [],
+    waitForInvalidation: true,
   });
 
   const reviewExamMutation = useEntityMutation({

@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1320" viewBox="0 0 1800 1320" role="img" aria-labelledby="title desc">
+  <title id="title">VinaClass — Sơ đồ kiến trúc tổng thể</title>
+  <desc id="desc">Sơ đồ HLD VinaClass thể hiện kiến trúc client, API, dữ liệu, xử lý nền cùng bốn nhóm nghiệp vụ chính gồm định danh, lớp học, ngân hàng câu hỏi và thi trực tuyến.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; }
+      .bg { fill: #f7f9fc; }
+      .h1 { font-size: 34px; font-weight: 700; fill: #14243b; }
+      .sub { font-size: 16px; font-weight: 400; fill: #65758b; }
+      .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 1px; }
+      .ptitle { font-size: 21px; font-weight: 700; fill: #1e3048; }
+      .psub { font-size: 14px; font-weight: 400; fill: #62748a; }
+      .ntitle { font-size: 18px; font-weight: 700; fill: #1d3048; }
+      .body { font-size: 15px; font-weight: 400; fill: #43566e; }
+      .small { font-size: 13px; font-weight: 400; fill: #64768c; }
+      .module-title { font-size: 18px; font-weight: 700; fill: #1d3048; }
+      .module-body { font-size: 15px; font-weight: 400; fill: #43566e; }
+      .edge { fill: none; stroke: #516883; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+      .edge-blue { fill: none; stroke: #3478c6; stroke-width: 2.7; stroke-linecap: round; stroke-linejoin: round; }
+      .edge-purple { fill: none; stroke: #7657c9; stroke-width: 2.5; stroke-dasharray: 8 7; stroke-linecap: round; stroke-linejoin: round; }
+      .edge-amber { fill: none; stroke: #bf8124; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+      .label { font-size: 12px; font-weight: 700; fill: #516883; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1800" height="1320"/>
+  <rect x="58" y="35" width="5" height="67" rx="2.5" fill="#3478c6"/>
+  <text class="h1" x="82" y="66">VinaClass</text>
+  <text class="sub" x="83" y="94">Kiến trúc tổng thể · HLD</text>
+  <text class="small" x="1742" y="63" text-anchor="end">CLIENT → API → DATA</text>
+  <text class="small" x="1742" y="86" text-anchor="end">Cập nhật 08/12/2026</text>
+
+  <!-- Architecture zones -->
+  <rect x="48" y="145" width="402" height="650" rx="20" fill="#edf5ff" stroke="#d7e7fa" stroke-width="1.5"/>
+  <rect x="478" y="145" width="824" height="650" rx="20" fill="#eff8f3" stroke="#d8ebdf" stroke-width="1.5"/>
+  <rect x="1330" y="145" width="422" height="650" rx="20" fill="#fff8ea" stroke="#f1e3c7" stroke-width="1.5"/>
+
+  <!-- Zone headings -->
+  <text class="eyebrow" x="78" y="183" fill="#3478c6">01 · PRESENTATION</text>
+  <text class="ptitle" x="78" y="214">Client tier</text>
+  <text class="psub" x="78" y="239">Vercel · React 19 · TypeScript</text>
+
+  <text class="eyebrow" x="510" y="183" fill="#23875d">02 · APPLICATION</text>
+  <text class="ptitle" x="510" y="214">Laravel API · PHP</text>
+  <text class="psub" x="510" y="239">REST/JSON · validation · domain services</text>
+
+  <text class="eyebrow" x="1360" y="183" fill="#b8791d">03 · PERSISTENCE &amp; INTEGRATIONS</text>
+  <text class="ptitle" x="1360" y="214">Data tier</text>
+  <text class="psub" x="1360" y="239">Dịch vụ ngoài và lưu trữ</text>
+
+  <!-- Client components -->
+  <rect x="80" y="275" width="338" height="62" rx="11" fill="#ffffff" stroke="#c9ddf5" stroke-width="1.5"/>
+  <rect x="80" y="275" width="7" height="62" rx="3.5" fill="#7657c9"/>
+  <text class="ntitle" x="104" y="301">Người dùng</text>
+  <text class="body" x="104" y="325">Quản trị viên · Giảng viên · Sinh viên</text>
+
+  <rect x="80" y="370" width="338" height="132" rx="11" fill="#ffffff" stroke="#c9ddf5" stroke-width="1.5"/>
+  <rect x="80" y="370" width="7" height="132" rx="3.5" fill="#3478c6"/>
+  <text class="ntitle" x="104" y="401">React SPA</text>
+  <text class="body" x="104" y="431">Auth/RBAC · danh mục · lớp học</text>
+  <text class="body" x="104" y="456">Ngân hàng câu hỏi · khảo thí</text>
+  <text class="body" x="104" y="481">Dashboard · báo cáo</text>
+
+  <rect x="80" y="535" width="338" height="154" rx="11" fill="#ffffff" stroke="#c9ddf5" stroke-width="1.5"/>
+  <rect x="80" y="535" width="7" height="154" rx="3.5" fill="#3478c6"/>
+  <text class="ntitle" x="104" y="566">State &amp; API client</text>
+  <text class="body" x="104" y="596">TanStack Query · Zustand · Axios</text>
+  <text class="body" x="104" y="622">HTTPS · REST/JSON</text>
+  <text class="body" x="104" y="648">JWT Bearer · refresh cookie</text>
+  <text class="small" x="104" y="674">Vercel static bundle · SPA rewrite</text>
+
+  <!-- API pipeline -->
+  <rect x="510" y="340" width="132" height="172" rx="11" fill="#ffffff" stroke="#cfe5d7" stroke-width="1.5"/>
+  <rect x="510" y="340" width="7" height="172" rx="3.5" fill="#23875d"/>
+  <text class="ntitle" x="531" y="374">API</text>
+  <text class="body" x="531" y="406">REST routes</text>
+  <text class="small" x="531" y="431">/api/*</text>
+  <text class="small" x="531" y="470">JSON request</text>
+  <text class="small" x="531" y="492">JSON response</text>
+
+  <rect x="657" y="340" width="158" height="172" rx="11" fill="#ffffff" stroke="#cfe5d7" stroke-width="1.5"/>
+  <rect x="657" y="340" width="7" height="172" rx="3.5" fill="#23875d"/>
+  <text class="ntitle" x="678" y="374">Security</text>
+  <text class="body" x="678" y="406">JWT · session</text>
+  <text class="body" x="678" y="432">Active account</text>
+  <text class="body" x="678" y="458">RBAC v2</text>
+  <text class="small" x="678" y="487">Role + user overrides</text>
+
+  <rect x="830" y="340" width="155" height="172" rx="11" fill="#ffffff" stroke="#cfe5d7" stroke-width="1.5"/>
+  <rect x="830" y="340" width="7" height="172" rx="3.5" fill="#23875d"/>
+  <text class="ntitle" x="851" y="374">Controllers</text>
+  <text class="body" x="851" y="406">Form Request</text>
+  <text class="body" x="851" y="432">validation</text>
+  <text class="small" x="851" y="470">API response</text>
+  <text class="small" x="851" y="492">mapping</text>
+
+  <rect x="1000" y="340" width="260" height="172" rx="11" fill="#ffffff" stroke="#cfe5d7" stroke-width="1.5"/>
+  <rect x="1000" y="340" width="7" height="172" rx="3.5" fill="#23875d"/>
+  <text class="ntitle" x="1023" y="374">Domain services</text>
+  <text class="body" x="1023" y="406">Identity · RBAC · classroom</text>
+  <text class="body" x="1023" y="432">Question bank · exam engine</text>
+  <text class="body" x="1023" y="458">Auto-grade · notifications</text>
+  <text class="small" x="1023" y="487">Eloquent · transactions</text>
+
+  <!-- Async processing -->
+  <rect x="510" y="574" width="750" height="146" rx="11" fill="#ffffff" stroke="#d8dfea" stroke-width="1.5"/>
+  <rect x="510" y="574" width="7" height="146" rx="3.5" fill="#7657c9"/>
+  <text class="ntitle" x="534" y="607">Background processing</text>
+  <text class="body" x="534" y="640">Queue worker · SubmitTestJob · tự nộp bài khi hết hạn</text>
+  <text class="body" x="534" y="671">Laravel Scheduler · dọn OTP và auth_sessions cũ hằng ngày</text>
+  <text class="small" x="534" y="699">Worker chạy riêng · queue lưu trong MySQL</text>
+
+  <!-- Persistence and integrations -->
+  <rect x="1360" y="325" width="362" height="220" rx="11" fill="#ffffff" stroke="#e9d9b7" stroke-width="1.5"/>
+  <rect x="1360" y="325" width="7" height="220" rx="3.5" fill="#bf8124"/>
+  <text class="ntitle" x="1385" y="359">MySQL</text>
+  <text class="body" x="1385" y="390">Users · RBAC · course groups</text>
+  <text class="body" x="1385" y="416">Questions · exams · attempts</text>
+  <text class="body" x="1385" y="442">OTP · auth_sessions</text>
+  <line x1="1385" y1="459" x2="1695" y2="459" stroke="#e6ebf1" stroke-width="1.5"/>
+  <text class="small" x="1385" y="484">Database queue: jobs · failed_jobs</text>
+  <text class="small" x="1385" y="510">Quan hệ · giao dịch nghiệp vụ</text>
+
+  <rect x="1360" y="570" width="362" height="112" rx="11" fill="#ffffff" stroke="#e9d9b7" stroke-width="1.5"/>
+  <rect x="1360" y="570" width="7" height="112" rx="3.5" fill="#7657c9"/>
+  <text class="ntitle" x="1385" y="603">Tích hợp ngoài</text>
+  <text class="body" x="1385" y="632">Google OAuth 2.0 · SMTP / OTP</text>
+  <text class="small" x="1385" y="659">Đăng nhập · email xác thực</text>
+
+  <rect x="1360" y="707" width="362" height="64" rx="11" fill="#ffffff" stroke="#e9d9b7" stroke-width="1.5"/>
+  <rect x="1360" y="707" width="7" height="64" rx="3.5" fill="#bf8124"/>
+  <text class="ntitle" x="1385" y="735">Local file storage</text>
+  <text class="small" x="1385" y="758">Ảnh câu hỏi · avatar · học liệu lớp</text>
+
+  <!-- Core business capabilities -->
+  <text class="eyebrow" x="52" y="842" fill="#3478c6">04 · CORE BUSINESS CAPABILITIES</text>
+  <text class="ptitle" x="52" y="873">Các phân hệ nghiệp vụ chính của VinaClass</text>
+
+  <rect x="50" y="900" width="410" height="286" rx="13" fill="#ffffff" stroke="#d7e7fa" stroke-width="1.5"/>
+  <rect x="50" y="900" width="410" height="7" rx="3.5" fill="#7657c9"/>
+  <text class="eyebrow" x="76" y="938" fill="#7657c9">01 · IDENTITY</text>
+  <text class="module-title" x="76" y="968">Định danh &amp; phân quyền</text>
+  <text class="module-body" x="76" y="1005">• Email/password · Google OAuth</text>
+  <text class="module-body" x="76" y="1037">• Đăng ký và xác thực email OTP</text>
+  <text class="module-body" x="76" y="1069">• JWT · quản lý phiên đăng nhập</text>
+  <text class="module-body" x="76" y="1101">• RBAC v2 · quyền ghi đè cá nhân</text>
+
+  <rect x="480" y="900" width="410" height="286" rx="13" fill="#ffffff" stroke="#d7e7fa" stroke-width="1.5"/>
+  <rect x="480" y="900" width="410" height="7" rx="3.5" fill="#3478c6"/>
+  <text class="eyebrow" x="506" y="938" fill="#3478c6">02 · CLASSROOM</text>
+  <text class="module-title" x="506" y="968">Lớp học &amp; học liệu</text>
+  <text class="module-body" x="506" y="1005">• Lớp học phần · phân công môn/GV</text>
+  <text class="module-body" x="506" y="1037">• Mã mời · roster · import/export Excel</text>
+  <text class="module-body" x="506" y="1069">• Bảng tin · thông báo lớp học</text>
+  <text class="module-body" x="506" y="1101">• Tải lên tài liệu theo chương</text>
+
+  <rect x="910" y="900" width="410" height="286" rx="13" fill="#ffffff" stroke="#d8ebdf" stroke-width="1.5"/>
+  <rect x="910" y="900" width="410" height="7" rx="3.5" fill="#23875d"/>
+  <text class="eyebrow" x="936" y="938" fill="#23875d">03 · QUESTION BANK &amp; EXAMS</text>
+  <text class="module-title" x="936" y="968">Ngân hàng câu hỏi &amp; ra đề</text>
+  <text class="module-body" x="936" y="1005">• Câu hỏi KaTeX · hình minh họa</text>
+  <text class="module-body" x="936" y="1037">• Kho riêng/chung · sao chép câu hỏi</text>
+  <text class="module-body" x="936" y="1069">• Sinh đề theo ma trận chương × độ khó</text>
+  <text class="module-body" x="936" y="1101">• Giao đề · xáo trộn câu và đáp án</text>
+
+  <rect x="1340" y="900" width="410" height="286" rx="13" fill="#ffffff" stroke="#f1e3c7" stroke-width="1.5"/>
+  <rect x="1340" y="900" width="410" height="7" rx="3.5" fill="#bf8124"/>
+  <text class="eyebrow" x="1366" y="938" fill="#bf8124">04 · ONLINE ASSESSMENT</text>
+  <text class="module-title" x="1366" y="968">Thi trực tuyến &amp; kết quả</text>
+  <text class="module-body" x="1366" y="1005">• Deadline máy chủ · đồng hồ thi</text>
+  <text class="module-body" x="1366" y="1037">• Tự lưu · log đổi tab · chống gian lận</text>
+  <text class="module-body" x="1366" y="1069">• Tự nộp bài · chấm điểm tự động</text>
+  <text class="module-body" x="1366" y="1101">• Xem kết quả · thống kê · Excel gradebook</text>
+
+  <!-- Main architecture flows -->
+  <path class="edge" d="M249 337 V357"/>
+  <path d="M241 355 L249 369 L257 355 Z" fill="#516883"/>
+  <path class="edge" d="M249 502 V522"/>
+  <path d="M241 520 L249 534 L257 520 Z" fill="#516883"/>
+
+  <path class="edge-blue" d="M418 612 H460 V426 H502"/>
+  <path d="M500 418 L514 426 L500 434 Z" fill="#3478c6"/>
+  <rect x="422" y="625" width="79" height="36" rx="8" fill="#f7f9fc"/>
+  <text class="label" x="461" y="640" text-anchor="middle">HTTPS</text>
+  <text class="label" x="461" y="655" text-anchor="middle">REST/JSON</text>
+
+  <path class="edge" d="M642 426 H649"/>
+  <path d="M647 418 L661 426 L647 434 Z" fill="#516883"/>
+  <path class="edge" d="M815 426 H822"/>
+  <path d="M820 418 L834 426 L820 434 Z" fill="#516883"/>
+  <path class="edge" d="M985 426 H992"/>
+  <path d="M990 418 L1004 426 L990 434 Z" fill="#516883"/>
+
+  <path class="edge" d="M1260 426 H1352"/>
+  <path d="M1350 418 L1364 426 L1350 434 Z" fill="#516883"/>
+  <path class="edge" d="M1260 650 H1306 V535 H1352"/>
+  <path d="M1350 527 L1364 535 L1350 543 Z" fill="#516883"/>
+  <path class="edge-purple" d="M1260 490 H1275 V626 H1352"/>
+  <path d="M1350 618 L1364 626 L1350 634 Z" fill="#7657c9"/>
+  <path class="edge-amber" d="M1260 520 H1294 V739 H1352"/>
+  <path d="M1350 731 L1364 739 L1350 747 Z" fill="#bf8124"/>
+
+  <!-- Deployment/configuration footer -->
+  <rect x="48" y="1220" width="1704" height="66" rx="11" fill="#e9eef5"/>
+  <text class="small" x="70" y="1247">Triển khai theo cấu hình repo: Vercel SPA · Laravel/Nixpacks · worker và scheduler chạy riêng.</text>
+  <text class="small" x="70" y="1271">Mặc định: queue=database · cache/session=file · upload=local. Redis có cấu hình tùy chọn nhưng chưa bật mặc định.</text>
+</svg>

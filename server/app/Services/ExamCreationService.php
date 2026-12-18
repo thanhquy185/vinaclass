@@ -7,6 +7,7 @@ use App\Models\Exam;
 use App\Models\Subject;
 use App\Models\User;
 use App\Policies\ExamPolicy;
+use App\Support\LocalDateTime;
 use Illuminate\Support\Facades\DB;
 
 class ExamCreationService
@@ -23,6 +24,7 @@ class ExamCreationService
 
     public function add(array $data, User $creator)
     {
+        $data = LocalDateTime::normalizeFields($data, ['start_time', 'end_time']);
         $creatorId = (int) $creator->id;
 
         return DB::transaction(function () use ($data, $creatorId) {
@@ -101,6 +103,7 @@ class ExamCreationService
 
     public function generateByFilter(array $data, User $creator)
     {
+        $data = LocalDateTime::normalizeFields($data, ['start_time', 'end_time']);
         $creatorId = (int) $creator->id;
 
         return DB::transaction(function () use ($data, $creatorId) {

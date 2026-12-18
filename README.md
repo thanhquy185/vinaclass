@@ -116,47 +116,18 @@ Mỗi vai trò đều có giao diện chuyên biệt, luồng nghiệp vụ khé
 
 ## 1. Kiến trúc tổng thể (System Architecture)
 
-Hệ thống tuân thủ mô hình **Clean Service-Oriented Architecture** phân tách độc lập giữa Client và Server:
+Hệ thống tách React SPA khỏi Laravel REST API; backend dùng middleware xác thực và phân quyền, domain services, MySQL, database queue và local filesystem theo cấu hình hiện tại.
 
-```
-+-----------------------------------------------------------------------------------+
-|                            CLIENT TIER (React 18/19 SPA)                          |
-|  React 19 / TypeScript | Tailwind CSS | Ant Design 6 | Zustand Store | TanStack Query |
-+-----------------------------------------------------------------------------------+
-                                         |
-                                         | HTTP / HTTPS (RESTful JSON APIs)
-                                         v
-+-----------------------------------------------------------------------------------+
-|                        API ROUTING & SECURITY MIDDLEWARE TIER                     |
-|      auth:api (JWT) | auth.session | account.active | permission:{func}:{act}     |
-+-----------------------------------------------------------------------------------+
-                                         |
-                                         v
-+-----------------------------------------------------------------------------------+
-|                          CONTROLLER & REQUEST VALIDATION TIER                     |
-|        28 Controllers | Form Request Validation Classes | ApiResponseTrait        |
-+-----------------------------------------------------------------------------------+
-                                         |
-                                         v
-+-----------------------------------------------------------------------------------+
-|                              DOMAIN SERVICE LAYER TIER                            |
-|       ExamAttemptStartService (lockForUpdate) | ExamGradingService                |
-|       ExamCreationService (Matrix Shuffling)  | AuthOtpService (SHA-256)          |
-+-----------------------------------------------------------------------------------+
-                                         |
-                                         v
-+-----------------------------------------------------------------------------------+
-|                       DATA ACCESS & DATABASE STORAGE TIER                         |
-|   MySQL 8.0 (18 Tables - InnoDB ACID) | Redis Cache (Session & Rate Limiting)     |
-+-----------------------------------------------------------------------------------+
-```
+![Sơ đồ HLD VinaClass](outputs/HLD_Diagram_VinaClass.png)
+
+[Mở mô tả Mermaid và ghi chú cấu hình](docs/HLD_VinaClass.md) · [Mở ảnh sơ đồ vector](outputs/HLD_Diagram_VinaClass.svg)
 
 ## 2. Sơ đồ Phân rã Sản phẩm (PBS) & Phân rã Công việc (TBS)
 
 | Sơ đồ Cấu trúc Sản phẩm (PBS) | Sơ đồ Cấu trúc Công việc (TBS) |
 | :---: | :---: |
 | ![PBS Diagram](outputs/PBS_Diagram_VinaClass.png) | ![TBS Diagram](outputs/TBS_Diagram_VinaClass.png) |
-| *Hình ảnh: Sơ đồ cây phân rã 11 phân hệ sản phẩm kỹ thuật* | *Hình ảnh: Sơ đồ cây phân rã 40 gói công việc kỹ thuật 5 giai đoạn* |
+| *Hình ảnh: PBS với 5 nhóm đầu ra; nhóm 5 gồm 4 sản phẩm bàn giao* | *Hình ảnh: Sơ đồ cây phân rã 40 gói công việc kỹ thuật 5 giai đoạn* |
 | [Mở file PBS Draw.io](outputs/PBS_Diagram_VinaClass.drawio) | [Mở file TBS Draw.io](outputs/TBS_Diagram_VinaClass.drawio) |
 
 ## 3. Hệ thống Hồ sơ Tài liệu Phân tích Kỹ thuật Đi kèm

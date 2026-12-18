@@ -60,7 +60,6 @@ export function useCourseGroupMaterialsController({
           t(editingMaterial ? "message.error.update" : "message.error.create"),
         "error"
       );
-      throw error;
     }
   };
 

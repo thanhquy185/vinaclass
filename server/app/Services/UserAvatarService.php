@@ -43,7 +43,7 @@ class UserAvatarService
                 ->post($endpoint, [
                     'folder' => 'vinaclass/user-avatars',
                     'public_id' => (string) Str::uuid(),
-                    'overwrite' => false,
+                    'overwrite' => 'false',
                 ]);
         } catch (Throwable) {
             throw new RuntimeException('Unable to upload the avatar to Cloudinary.');

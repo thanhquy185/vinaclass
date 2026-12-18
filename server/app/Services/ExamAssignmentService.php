@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Exceptions\BusinessException;
 use App\Models\ExamAssignment;
 use App\Models\ExamAttempt;
+use App\Support\LocalDateTime;
 
 class ExamAssignmentService
 {
@@ -20,12 +21,14 @@ class ExamAssignmentService
 
     public function add(array $data): ExamAssignment
     {
+        $data = LocalDateTime::normalizeFields($data, ['start_time', 'end_time']);
         $this->assertNoAttempts((int) $data['exam_id']);
         return ExamAssignment::create($data);
     }
 
     public function update(array $data, ExamAssignment $examAssignment): ExamAssignment
     {
+        $data = LocalDateTime::normalizeFields($data, ['start_time', 'end_time']);
         $candidate = clone $examAssignment;
         $candidate->fill($data);
         if ($candidate->isDirty()) {
@@ -34,8 +37,15 @@ class ExamAssignmentService
                 (int) $candidate->exam_id,
             ]);
         }
-        $examAssignment->update($data);
-        return $examAssignment;
+        ExamAssignment::query()
+            ->where('exam_id', $examAssignment->exam_id)
+            ->where('course_group_id', $examAssignment->course_group_id)
+            ->update($data);
+
+        return ExamAssignment::query()
+            ->where('exam_id', $candidate->exam_id)
+            ->where('course_group_id', $candidate->course_group_id)
+            ->firstOrFail();
     }
 
     public function delete(ExamAssignment $examAssignment): bool

@@ -23,6 +23,32 @@ Tại ngày 02/12/2026, 41 hoạt động OPPM trong BáoCaoTienDo gồm 12 ho�
 
 Khi rà soát tiến độ, nhóm đối chiếu nội dung BáoCaoTienDo với đầu ra OPPM và bằng chứng mã nguồn. Thay đổi có ảnh hưởng đến phạm vi, phân công hoặc thời hạn phải được cập nhật vào các trang tính liên quan. Nhờ vậy, trạng thái tự báo cáo được phân biệt với kết quả có thể kiểm tra.
 
+\subsection{Đánh giá hiệu suất tiến độ và chi phí}
+Bảng dưới đây đối chiếu giới hạn dự án với thời lượng và chi phí đang dùng trong đánh giá:
+\begin{table}[htbp]
+\centering\ReportTableSetup
+\begin{tabularx}{\textwidth}{|L{2.2cm}|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Chỉ tiêu} & \textbf{Giới hạn} & \textbf{Giá trị đánh giá} & \textbf{Độ sai lệch}\\
+\hline
+Thời gian & 56 ngày / 8 tuần & 57 ngày (TE) & +1 ngày\\
+\hline
+Chi phí & 100 triệu VNĐ & 91,43 triệu VNĐ & -8,57 triệu VNĐ\\
+\hline
+\end{tabularx}
+\caption{Đối chiếu giới hạn thời gian và chi phí}
+\label{tab:danh-gia-hieu-suat}
+\end{table}
+
+\smallskip
+\begin{minipage}{\textwidth}
+\noindent\textbf{Nhận xét:}
+\begin{itemize}[leftmargin=1.5em,itemsep=0.2em,topsep=0.2em]
+  \item \textbf{Thời gian:} thời lượng theo TE là 57 ngày, vượt giới hạn 56 ngày một ngày (1,79\%); tiến độ chưa đáp ứng giới hạn đặt ra.
+  \item \textbf{Chi phí:} dự toán 91,43 triệu VNĐ bằng 91,43\% trần 100 triệu, thấp hơn giới hạn 8,57 triệu VNĐ. Workbook chưa ghi nhận khoản chi thực tế, nên đây là mức chênh theo dự toán, chưa thể xem là khoản tiết kiệm thực tế \cite{workbook18}.
+\end{itemize}
+\end{minipage}
+
 \section{Kết quả sản phẩm dự án}
 \subsection{Giao diện người dùng}
 \subsubsection{Giao diện đăng ký và đăng nhập}
@@ -208,7 +234,14 @@ Khi rà soát tiến độ, nhóm đối chiếu nội dung BáoCaoTienDo với 
 \end{figure}
 
 \subsection{Cơ sở dữ liệu}
-Cơ sở dữ liệu MySQL của VinaClass được mô tả từ các migration trong thư mục \texttt{server/database/migrations}. Mã nguồn khai báo 36 bảng, gồm dữ liệu tài khoản và phân quyền, đào tạo, khảo thí và các bảng hỗ trợ hệ thống. Bảng~\ref{tab:mo-ta-csdl} ghi mục đích chính của từng bảng; các khóa ngoại trong migration liên kết dữ liệu giữa những nhóm này.
+Cơ sở dữ liệu MySQL của VinaClass được mô tả từ các migration trong thư mục \texttt{server/database/migrations}. Mã nguồn khai báo 36 bảng, gồm dữ liệu tài khoản và phân quyền, đào tạo, khảo thí và các bảng hỗ trợ hệ thống. Hình~\ref{fig:er-co-so-du-lieu} thể hiện sơ đồ các bảng và quan hệ; Bảng~\ref{tab:mo-ta-csdl} ngay sau đó ghi mục đích chính của từng bảng.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.40\textheight,keepaspectratio]{figures/er-co-so-du-lieu.png}
+\caption{Sơ đồ cơ sở dữ liệu MySQL VinaClass}
+\label{fig:er-co-so-du-lieu}
+\end{figure}
 
 \begin{ReportLongTable}{Danh mục và chức năng các bảng trong cơ sở dữ liệu VinaClass}{tab:mo-ta-csdl}{|L{5.0cm}|L{11.46cm}|}
 \hline
@@ -264,10 +297,17 @@ Cơ sở dữ liệu MySQL của VinaClass được mô tả từ các migration
 
 Luồng dữ liệu khảo thí có thể đọc từ các quan hệ chính: \texttt{users} tạo \texttt{questions} và \texttt{exams}; \texttt{exam\_questions} gắn câu hỏi vào đề; \texttt{exam\_assignments} giao đề cho lớp; \texttt{exam\_attempts} và \texttt{exam\_attempt\_answers} lưu lượt thi và câu trả lời. Ảnh chụp sơ đồ quan hệ cùng dữ liệu mẫu của một lượt thi giúp đối chiếu mô tả trên với CSDL đang chạy. Dữ liệu minh họa là dữ liệu giả lập, không hiển thị mật khẩu hoặc token.
 
-\subsection{Tài liệu yêu cầu phần mềm (SRS)}
+\subsection{Tài liệu yêu cầu phần mềm}
 Yêu cầu được hình thành từ tài liệu phân tích nghiệp vụ, cây chức năng và các luồng Use Case. Nội dung bao quát xác thực, quản trị, lớp học, câu hỏi, đề thi, thi trực tuyến và kết quả theo vai trò. Các yêu cầu phi chức năng được đối chiếu khi nghiệm thu gồm phân quyền, an toàn dữ liệu, thời gian làm bài và lưu bài khi kết nối gián đoạn. Cây chức năng chi tiết đặt ở Phụ lục~\ref{app:danh-sach-chuc-nang}; kết quả kiểm thử được dùng để đánh giá mức đáp ứng từng yêu cầu \cite{nghiepvu,usecase,workbook18}.
 
-\subsection{Thiết kế mức cao (HLD)}
+\subsection{Thiết kế mức cao}
 Kiến trúc gồm giao diện React SPA, dịch vụ Laravel REST API và CSDL MySQL. Giao diện xử lý tương tác theo quyền; API kiểm tra xác thực, quyền truy cập và nghiệp vụ; CSDL lưu tài khoản, lớp học, câu hỏi, đề thi và lượt làm bài. Luồng thi đi từ màn hình làm bài qua API lượt thi tới các bảng lưu câu trả lời và kết quả, sau đó trả dữ liệu cho màn hình kết quả. Cấu trúc này có thể đối chiếu với các thư mục \texttt{client/src}, \texttt{server/routes/api} và \texttt{server/database/migrations} \cite{readme}.
 
-Sơ đồ kiến trúc và ERD là căn cứ để đối chiếu thiết kế với các tuyến API, migration và giao diện đã trình bày. Từ điển dữ liệu làm rõ ý nghĩa của các bảng, khóa và trường được sử dụng trong những luồng nghiệp vụ chính.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/hld-vinaclass.png}
+\caption{Kiến trúc tổng thể mức cao (HLD) của VinaClass}
+\label{fig:hld-vinaclass}
+\end{figure}
+
+Hình~\ref{fig:hld-vinaclass} tóm tắt các tầng client, API và dữ liệu cùng các phân hệ nghiệp vụ chính. Kết hợp với sơ đồ cơ sở dữ liệu ở Hình~\ref{fig:er-co-so-du-lieu}, các sơ đồ này giúp đối chiếu thiết kế với tuyến API, migration và giao diện; từ điển dữ liệu giải thích các bảng, khóa và trường trong những luồng nghiệp vụ chính.

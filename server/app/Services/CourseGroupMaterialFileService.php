@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\CourseGroupMaterial;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use GuzzleHttp\Client;
@@ -42,15 +43,23 @@ class CourseGroupMaterialFileService
                 ->post($this->cloudinaryEndpoint($credentials, 'raw/upload'), [
                     'public_id' => $publicId,
                     'type' => 'private',
-                    'overwrite' => false,
+                    'overwrite' => 'false',
                 ]);
         } catch (Throwable $exception) {
+            Log::error('Course material upload request to Cloudinary failed.', [
+                'exception' => $exception,
+            ]);
             throw new RuntimeException($failureMessage);
         } finally {
             fclose($stream);
         }
 
         if (!$response->successful() || !is_string($response->json('public_id'))) {
+            Log::error('Cloudinary rejected a course material upload.', [
+                'status' => $response->status(),
+                'cloudinary_error' => $response->json('error.message'),
+                'has_public_id' => is_string($response->json('public_id')),
+            ]);
             throw new RuntimeException($failureMessage);
         }
 

@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\CourseGroup;
 use App\Models\AnswerOption;
 use App\Models\Exam;
+use App\Models\ExamAssignment;
 use App\Models\ExamAttempt;
 use App\Models\ExamAttemptAnswer;
 use App\Models\ExamConfiguration;
@@ -22,6 +23,7 @@ use App\Services\ExamAttemptQueryService;
 use App\Services\ExamAttemptReviewService;
 use App\Services\ExamUpdateService;
 use App\Services\ExamCreationService;
+use App\Services\ExamAssignmentService;
 use App\Services\ExamAttemptRetakeGrantService;
 use App\Services\ExamAttemptService;
 use App\Services\ExamAttemptStartService;
@@ -414,6 +416,34 @@ class ExamAttemptRetakeFlowTest extends TestCase
         $this->assertNull($result['questions']->first()->selected_answer);
     }
 
+    public function test_student_review_includes_the_stored_violation_count(): void
+    {
+        [, $student, , $exam] = $this->createFixture();
+        ExamConfiguration::query()->create([
+            'exam_id' => $exam->id,
+            'show_score' => true,
+            'show_detail_results' => true,
+        ]);
+        $attempt = ExamAttempt::query()->create([
+            'student_id' => $student->id,
+            'exam_id' => $exam->id,
+            'start_time' => now()->subMinutes(10),
+            'submission_time' => now(),
+            'status' => 'SUBMITTED',
+            'total_score' => 0,
+            'correct_answer_count' => 0,
+        ]);
+        ExamAttemptLog::query()->create([
+            'exam_attempt_id' => $attempt->id,
+            'tab_switch_count' => 1,
+        ]);
+
+        $this->withToken($this->issueAccessToken($student))
+            ->getJson("/api/exam-attempts/review-result/{$attempt->id}")
+            ->assertOk()
+            ->assertJsonPath('data.examAttempt.examAttemptLog.tabSwitchCount', 1);
+    }
+
     public function test_updating_legacy_exam_with_attempt_keeps_archived_question_link(): void
     {
         [, $student, , $exam, $question] = $this->createFixture();
@@ -491,6 +521,109 @@ class ExamAttemptRetakeFlowTest extends TestCase
         $this->assertSame('SUBMITTED', $result['examAttempt']->status);
         $this->assertSame(10, (int) $result['examAttempt']->total_score);
         $this->assertSame($answer->id, $result['questions']->first()->selected_answer);
+    }
+
+    public function test_creating_and_editing_exam_keeps_vietnam_local_schedule(): void
+    {
+        [, , $courseGroup, $existingExam, $question] = $this->createFixture();
+        $adminRole = Role::query()->firstOrCreate(
+            ['code' => 'ADMIN'],
+            ['role_name' => 'admin']
+        );
+        $admin = User::query()->create([
+            'username' => 'schedule-admin',
+            'email' => 'schedule-admin@example.edu',
+            'password' => 'AdminPass123',
+            'role_id' => $adminRole->id,
+        ]);
+
+        $exam = app(ExamCreationService::class)->add([
+            'subject_id' => $existingExam->subject_id,
+            'exam_name' => 'Schedule exam',
+            'start_time' => '2026-03-01T01:00:00.000Z',
+            'end_time' => '2026-03-01T02:00:00.000Z',
+            'duration_minutes' => 30,
+            'course_group_ids' => [$courseGroup->id],
+            'questions' => [['id' => $question->id, 'order' => 1, 'score' => 10]],
+            'configuration' => ['show_score' => true, 'show_detail_results' => true],
+        ], $admin);
+
+        $this->assertDatabaseHas('exams', [
+            'id' => $exam->id,
+            'start_time' => '2026-03-01 08:00:00',
+            'end_time' => '2026-03-01 09:00:00',
+        ]);
+        $this->assertDatabaseHas('exam_assignments', [
+            'exam_id' => $exam->id,
+            'course_group_id' => $courseGroup->id,
+            'start_time' => '2026-03-01 08:00:00',
+            'end_time' => '2026-03-01 09:00:00',
+        ]);
+
+        app(ExamAssignmentService::class)->update([
+            'start_time' => '2026-03-01T01:15:00Z',
+            'end_time' => '2026-03-01T01:45:00Z',
+        ], ExamAssignment::query()->where('exam_id', $exam->id)->firstOrFail());
+        $this->assertDatabaseHas('exam_assignments', [
+            'exam_id' => $exam->id,
+            'course_group_id' => $courseGroup->id,
+            'start_time' => '2026-03-01 08:15:00',
+            'end_time' => '2026-03-01 08:45:00',
+        ]);
+
+        app(ExamUpdateService::class)->update([
+            'start_time' => '2026-03-02T03:00:00.000Z',
+            'end_time' => '2026-03-02T04:00:00.000Z',
+        ], $exam, $admin);
+
+        $this->assertDatabaseHas('exams', [
+            'id' => $exam->id,
+            'start_time' => '2026-03-02 10:00:00',
+            'end_time' => '2026-03-02 11:00:00',
+        ]);
+        $this->assertDatabaseHas('exam_assignments', [
+            'exam_id' => $exam->id,
+            'course_group_id' => $courseGroup->id,
+            'start_time' => '2026-03-02 10:00:00',
+            'end_time' => '2026-03-02 11:00:00',
+        ]);
+    }
+
+    public function test_legacy_attempt_times_from_utc_are_saved_as_vietnam_local_time(): void
+    {
+        [, $student, , $exam] = $this->createFixture();
+        $adminRole = Role::query()->firstOrCreate(
+            ['code' => 'ADMIN'],
+            ['role_name' => 'admin']
+        );
+        $admin = User::query()->create([
+            'username' => 'attempt-time-admin',
+            'email' => 'attempt-time-admin@example.edu',
+            'password' => 'AdminPass123',
+            'role_id' => $adminRole->id,
+        ]);
+
+        $service = app(ExamAttemptService::class);
+        $attempt = $service->add([
+            'student_id' => $student->id,
+            'exam_id' => $exam->id,
+            'start_time' => '2026-03-01T01:00:00Z',
+            'submission_time' => '2026-03-01T01:30:00Z',
+            'status' => 'SUBMITTED',
+        ], $admin);
+        $this->assertDatabaseHas('exam_attempts', [
+            'id' => $attempt->id,
+            'start_time' => '2026-03-01 08:00:00',
+            'submission_time' => '2026-03-01 08:30:00',
+        ]);
+
+        $service->update([
+            'submission_time' => '2026-03-01T02:00:00Z',
+        ], $attempt, $admin);
+        $this->assertDatabaseHas('exam_attempts', [
+            'id' => $attempt->id,
+            'submission_time' => '2026-03-01 09:00:00',
+        ]);
     }
 
     public function test_teacher_group_results_include_ordered_focus_transitions_and_duration(): void

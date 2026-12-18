@@ -88,7 +88,7 @@ export default function CourseGroupMaterialList({
                   </div>
                 </div>
                 <div className="flex shrink-0 flex-wrap gap-2 sm:justify-end">
-                  <Button onClick={() => onDownload(material)}>
+                  <Button type="primary" onClick={() => onDownload(material)}>
                     {t("courseMaterials.download")}
                   </Button>
                   {canUpdate && (

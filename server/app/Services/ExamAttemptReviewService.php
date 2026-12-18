@@ -91,7 +91,7 @@ class ExamAttemptReviewService
 
     private function buildReviewResult(ExamAttempt $examAttempt, User $viewer): array
     {
-        $examAttempt->load('examAttemptLogs');
+        $examAttempt->load('examAttemptLog');
 
         $exam = $examAttempt->exam;
         $exam->loadCount(['questions as total_questions']);
@@ -163,7 +163,7 @@ class ExamAttemptReviewService
         }
 
         $this->assertCanReview($examAttempt, $viewer);
-        $examAttempt->load('examAttemptLogs');
+        $examAttempt->load('examAttemptLog');
 
         $exam = $examAttempt->exam;
         $exam->loadCount(['questions as total_questions']);

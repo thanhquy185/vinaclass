@@ -66,6 +66,8 @@ export const useExamAttemptQueries = (
       ),
     enabled: canFetchExamResults,
     select: selectApiData,
+    refetchOnMount: "always",
+    refetchOnWindowFocus: "always",
   });
 
   return {

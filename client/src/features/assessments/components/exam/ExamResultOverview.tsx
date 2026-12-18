@@ -6,6 +6,7 @@ import { useExamSessionStore } from "@/features/assessments/stores/useExamSessio
 import { useNavigate } from "react-router-dom";
 import { useAuthStore } from "@/shared/stores/useAuthStore";
 import { getAuthenticatedRoleKind } from "@/shared/utils/role";
+import type { Exam } from "@/shared/types";
 import { useTranslation } from "react-i18next";
 import ExamResultSummaryCard, {
   type ExamResultSummaryStats,
@@ -14,10 +15,14 @@ import ExamResultQuestionReview from "@/features/assessments/components/exam/Exa
 
 interface ExamResultOverviewProps {
   onCancel?: () => void;
+  exam?: Exam;
+  studentName?: string;
 }
 
 export default function ExamResultOverview({
   onCancel,
+  exam,
+  studentName,
 }: ExamResultOverviewProps) {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
@@ -26,7 +31,7 @@ export default function ExamResultOverview({
   const { testData } = useExamDraftStore();
   const locale = i18n.language.startsWith("vi") ? "vi-VN" : "en-US";
   const isPreview = mode === "PREVIEW";
-  const configuration = testData?.examConfiguration;
+  const configuration = exam ? exam.examConfiguration : testData?.examConfiguration;
   const [showDetail, setShowDetail] = useState(false);
 
   const stats = useMemo<ExamResultSummaryStats | null>(() => {
@@ -75,19 +80,21 @@ export default function ExamResultOverview({
   return (
     <div className="w-[668px] max-w-[668px] space-y-6">
       <ExamResultSummaryCard
-        examName={testData?.examName}
-        studentName={user?.profile.fullName}
+        examName={exam ? exam.examName : testData?.examName}
+        studentName={studentName ?? (exam ? undefined : user?.profile.fullName)}
         stats={stats}
         showScore={Boolean(configuration?.showScore || isPreview)}
         showPercentage={Boolean(configuration?.showScore)}
         canPrint={configuration?.allowPrint !== false || isPreview}
-        violationLimit={configuration?.tabSwitchLimit ?? 3}
+        violationLimit={
+          configuration?.isLimitSwitchTab ? configuration.tabSwitchLimit : undefined
+        }
       />
 
       <ExamResultQuestionReview
         isVisible={showDetail}
         resultQuestions={examResult.questions}
-        examQuestions={testData?.questions}
+        examQuestions={exam ? exam.questions : testData?.questions}
         answers={answers}
       />
 

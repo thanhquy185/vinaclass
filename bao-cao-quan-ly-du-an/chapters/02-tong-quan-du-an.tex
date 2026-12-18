@@ -73,8 +73,17 @@ Hoàn thiện và trình diễn một hệ thống web có các luồng nghiệp
 \end{itemize}
 
 \subsection{Phạm vi dự án}
+\subsubsection{Ràng buộc dự án}
+Dự án được thực hiện trong các giới hạn sau:
+\begin{itemize}
+  \item \textbf{Thời gian:} không quá 56 ngày, tương đương 8 tuần.
+  \item \textbf{Chi phí:} tổng chi phí dự án không vượt quá 100 triệu VNĐ.
+  \item \textbf{Nhân lực:} nhóm gồm năm sinh viên; các vai trò chuyên môn được kiêm nhiệm, không có nhân sự bổ sung bên ngoài \cite{workbook18}.
+  \item \textbf{Quy mô:} MVP hướng đến một cơ sở giáo dục, với giả định tối đa 100 thí sinh làm bài đồng thời. Đây là mục tiêu thiết kế, chưa phải năng lực đã được kiểm chứng \cite{workbook18}.
+\end{itemize}
+
 \subsubsection{Phạm vi sản phẩm}
-Phạm vi sản phẩm của phiên bản được trình bày trong báo cáo gồm:
+Phần này xác định các chức năng và đầu ra thuộc phiên bản được trình bày trong báo cáo:
 \begin{itemize}
   \item \textbf{Xác thực và tài khoản:} đăng ký, đăng nhập OTP, quên mật khẩu, Google OAuth, hồ sơ cá nhân và quản lý phiên.
   \item \textbf{Quản trị hệ thống:} quản lý người dùng, nhóm quyền, ma trận RBAC, quyền ngoại lệ, danh mục đào tạo, phân công giảng viên, thông báo, báo cáo và thống kê.
@@ -82,18 +91,17 @@ Phạm vi sản phẩm của phiên bản được trình bày trong báo cáo g
   \item \textbf{Ngân hàng câu hỏi và đề thi:} quản lý câu hỏi, phương án đáp án, độ khó; soạn đề, cấu hình điều kiện thi và tạo đề theo ma trận.
   \item \textbf{Thi trực tuyến và kết quả:} quản lý lượt thi, thời gian làm bài, lưu bài, ghi nhận sự kiện đổi tab, chấm điểm, tra cứu kết quả, sổ điểm và thống kê.
 \end{itemize}
-Các nội dung như ứng dụng di động riêng, tích hợp sâu với hệ thống quản lý đào tạo của trường và giám sát thi bằng thiết bị chuyên dụng chưa thuộc phạm vi phiên bản này; chỉ được đưa vào khi có yêu cầu và kế hoạch riêng.
+Ứng dụng di động riêng, tích hợp sâu với hệ thống quản lý đào tạo của trường và giám sát thi bằng thiết bị chuyên dụng nằm ngoài phạm vi phiên bản này; việc bổ sung cần có yêu cầu và kế hoạch riêng.
 
 \subsubsection{Phạm vi công nghệ}
-Mã nguồn hiện có sử dụng React và TypeScript cho ứng dụng giao diện web, Laravel và PHP cho API phía máy chủ, cùng MySQL làm cơ sở dữ liệu. Giao diện được phát triển bằng Vite; hệ thống trao đổi dữ liệu qua các API web. Phiên bản báo cáo không giả định một nhà cung cấp cloud cụ thể; cấu hình triển khai cần được chốt theo môi trường mà nhóm lựa chọn \cite{readme}.
+Phần này chỉ nêu nền tảng và cách các thành phần kỹ thuật kết nối: ứng dụng web dùng React và TypeScript, giao diện được phát triển bằng Vite, API phía máy chủ dùng Laravel và PHP, cơ sở dữ liệu dùng MySQL; các thành phần trao đổi qua API web. Nhà cung cấp cloud chưa được xác định trong phiên bản báo cáo, nên cấu hình triển khai sẽ được chốt theo môi trường nhóm lựa chọn \cite{readme}.
 
-\subsubsection{Giới hạn}
+\subsubsection{Giả định và giới hạn kỹ thuật}
+Các mục dưới đây là điều kiện phụ thuộc hoặc giới hạn cần lưu ý khi nghiệm thu, không phải danh sách chức năng:
 \begin{itemize}
-  \item Hệ thống tập trung vào quản lý lớp học và khảo thí, không thay thế toàn bộ hệ thống quản lý đào tạo hoặc hệ thống học trực tuyến quy mô trường.
-  \item Chức năng phát hiện đổi tab ghi nhận một số sự kiện trên trình duyệt; chức năng này không thể xác minh mọi hành vi gian lận ngoài thiết bị hoặc thay thế quy trình giám sát thi chuyên dụng.
-  \item OTP email và Google OAuth phụ thuộc cấu hình cũng như khả năng hoạt động của dịch vụ bên ngoài.
-  \item Báo cáo hiệu năng, tải đồng thời và khả năng vận hành quy mô lớn chỉ được xác nhận khi có kế hoạch kiểm thử tải và môi trường triển khai phù hợp.
-  \item Bản web hiện tại chưa bao gồm ứng dụng di động riêng và các tích hợp ngoài phạm vi đã nêu.
+  \item Mục tiêu 100 thí sinh đồng thời chỉ được xác nhận sau khi có môi trường và kết quả kiểm thử tải phù hợp.
+  \item Ghi nhận đổi tab chỉ phản ánh một số sự kiện trên trình duyệt, không xác minh mọi hành vi bên ngoài thiết bị và không thay thế giám sát thi chuyên dụng.
+  \item OTP email và Google OAuth phụ thuộc cấu hình, thông tin xác thực và khả năng hoạt động của dịch vụ bên ngoài.
 \end{itemize}
 
 \subsection{Kết quả dự kiến}
