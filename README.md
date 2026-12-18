@@ -344,6 +344,9 @@ npm run dev
 
 ---
 
+# Cách chạy bằng docker (FE + BE)
+docker compose --env-file server/.env up -d
+
 # Tài khoản trải nghiệm mặc định
 
 Sau khi chạy lệnh `php artisan db:seed`, bạn có thể đăng nhập bằng các tài khoản sau:

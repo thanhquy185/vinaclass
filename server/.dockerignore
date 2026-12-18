@@ -1,0 +1,12 @@
+.git
+.DS_Store
+.env*
+node_modules/
+vendor/
+tests/
+bootstrap/cache/*
+!bootstrap/cache/.gitignore
+storage/
+public/hot
+public/storage
+.phpunit.result.cache

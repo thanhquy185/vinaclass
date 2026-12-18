@@ -1,0 +1,1292 @@
+{
+  "info": {
+    "name": "VinaClass – Kiểm thử rủi ro (QA sẵn)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Collection đã có biến QA. Chạy theo thứ tự với No environment. R02 và R06 dùng qa.py. R03-02 kiểm lỗi ghi API, còn kiểm tra mất mạng thực hiện trong trình duyệt."
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const host = pm.collectionVariables.get(\"apiUrl\") || \"\";",
+          "if (!/^http:\\/\\/127\\.0\\.0\\.1:[0-9]+\\/api$/.test(host)) {",
+          "    throw new Error(\"Chạy python3 qa.py start và import collection được tạo.\");",
+          "}",
+          "pm.variables.set(\"apiUrl\", host);"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "00 Đăng nhập",
+      "item": [
+        {
+          "name": "Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    const json = pm.response.json();",
+                  "    pm.test(\"Cờ success đúng\", () => pm.expect(json.success).to.eql(true));",
+                  "    const data = json.data;",
+                  "    pm.test(\"Đúng vai trò và có token\", () => {",
+                  "        pm.expect(data.me.roleCode).to.eql(\"ADMIN\");",
+                  "        pm.expect(data.accessToken).to.be.a(\"string\").and.not.empty;",
+                  "    });",
+                  "    pm.collectionVariables.set(\"adminToken\", data.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apiUrl}}/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"login\":\"{{adminLogin}}\",\"password\":\"{{demoPassword}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Giảng viên A",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    const json = pm.response.json();",
+                  "    pm.test(\"Cờ success đúng\", () => pm.expect(json.success).to.eql(true));",
+                  "    const data = json.data;",
+                  "    pm.test(\"Đúng vai trò và có token\", () => {",
+                  "        pm.expect(data.me.roleCode).to.eql(\"TEACHER\");",
+                  "        pm.expect(data.accessToken).to.be.a(\"string\").and.not.empty;",
+                  "    });",
+                  "    pm.collectionVariables.set(\"teacherAToken\", data.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apiUrl}}/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"login\":\"{{teacherALogin}}\",\"password\":\"{{demoPassword}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Giảng viên B",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    const json = pm.response.json();",
+                  "    pm.test(\"Cờ success đúng\", () => pm.expect(json.success).to.eql(true));",
+                  "    const data = json.data;",
+                  "    pm.test(\"Đúng vai trò và có token\", () => {",
+                  "        pm.expect(data.me.roleCode).to.eql(\"TEACHER\");",
+                  "        pm.expect(data.accessToken).to.be.a(\"string\").and.not.empty;",
+                  "    });",
+                  "    pm.collectionVariables.set(\"teacherBToken\", data.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apiUrl}}/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"login\":\"{{teacherBLogin}}\",\"password\":\"{{demoPassword}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Sinh viên A",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    const json = pm.response.json();",
+                  "    pm.test(\"Cờ success đúng\", () => pm.expect(json.success).to.eql(true));",
+                  "    const data = json.data;",
+                  "    pm.test(\"Đúng vai trò và có token\", () => {",
+                  "        pm.expect(data.me.roleCode).to.eql(\"STUDENT\");",
+                  "        pm.expect(data.accessToken).to.be.a(\"string\").and.not.empty;",
+                  "    });",
+                  "    pm.collectionVariables.set(\"studentToken\", data.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apiUrl}}/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"login\":\"{{studentLogin}}\",\"password\":\"{{demoPassword}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "R05 Phân quyền roster",
+      "item": [
+        {
+          "name": "R05-01 A xem danh sách lớp A",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    const json = pm.response.json();",
+                  "    pm.test(\"Cờ success đúng\", () => pm.expect(json.success).to.eql(true));",
+                  "    const data = json.data;",
+                  "    pm.test(\"Có sinh viên mẫu của lớp A\", () => pm.expect(data.students.some(s => s.id === Number(pm.collectionVariables.get(\"studentId\")))).to.be.true);",
+                  "    pm.collectionVariables.set(\"rosterBefore\", JSON.stringify(data.students.map(s => s.id).sort()));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{teacherAToken}}"
+              }
+            ],
+            "url": "{{apiUrl}}/course-groups/{{groupAId}}/students"
+          },
+          "response": []
+        },
+        {
+          "name": "R05-02 B xem danh sách lớp của mình",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    const json = pm.response.json();",
+                  "    pm.test(\"Cờ success đúng\", () => pm.expect(json.success).to.eql(true));",
+                  "    const data = json.data;",
+                  "",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{teacherBToken}}"
+              }
+            ],
+            "url": "{{apiUrl}}/course-groups/{{groupBId}}/students"
+          },
+          "response": []
+        },
+        {
+          "name": "R05-02 B bị từ chối khi xem lớp A",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
+                  "if (pm.response.code === 403) {",
+                  "    const json = pm.response.json();",
+                  "    pm.test(\"Cờ success đúng\", () => pm.expect(json.success).to.eql(false));",
+                  "    const data = json.data;",
+                  "    pm.test(\"Không trả roster\", () => pm.expect(data).to.be.oneOf([null, undefined]));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{teacherBToken}}"
+              }
+            ],
+            "url": "{{apiUrl}}/course-groups/{{groupAId}}/students"
+          },
+          "response": []
+        },
+        {
+          "name": "R05-03 B bị từ chối thêm sinh viên vào lớp A",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
+                  "if (pm.response.code === 403) {",
+                  "    const json = pm.response.json();",
+                  "    pm.test(\"Cờ success đúng\", () => pm.expect(json.success).to.eql(false));",
+                  "    const data = json.data;",
+                  "",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{teacherBToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apiUrl}}/course-groups/{{groupAId}}/students",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\":\"{{otherStudentLogin}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "R05-03 A kiểm lại roster sau yêu cầu bị từ chối",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    const json = pm.response.json();",
+                  "    pm.test(\"Cờ success đúng\", () => pm.expect(json.success).to.eql(true));",
+                  "    const data = json.data;",
+                  "    pm.test(\"Danh sách thành viên giữ nguyên\", () => pm.expect(JSON.stringify(data.students.map(s => s.id).sort())).to.eql(pm.collectionVariables.get(\"rosterBefore\")));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{teacherAToken}}"
+              }
+            ],
+            "url": "{{apiUrl}}/course-groups/{{groupAId}}/students"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "R11 Tạo lớp và giao đề qua API",
+      "item": [
+        {
+          "name": "R11-01 Admin tạo lớp thử",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"runId\", String(Date.now()));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "    const json = pm.response.json();",
+                  "    pm.test(\"Cờ success đúng\", () => pm.expect(json.success).to.eql(true));",
+                  "    const data = json.data;",
+                  "    pm.expect(data.id).to.be.a(\"number\");",
+                  "    pm.collectionVariables.set(\"newGroupId\", data.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apiUrl}}/course-groups",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"subject_id\":{{subjectId}},\"teacher_id\":{{teacherAId}},\"group_name\":\"QA-{{runId}}\",\"semester\":1,\"academic_year\":2026}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "R11-01 Admin ghi danh SV A",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "    const json = pm.response.json();",
+                  "    pm.test(\"Cờ success đúng\", () => pm.expect(json.success).to.eql(true));",
+                  "    const data = json.data;",
+                  "",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apiUrl}}/course-groups/{{newGroupId}}/students",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\":\"{{studentLogin}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "R11-01 GV A giao đề cho lớp vừa tạo",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"examStart\", new Date(Date.now()-5*60000).toISOString());",
+                  "pm.collectionVariables.set(\"examEnd\", new Date(Date.now()+45*60000).toISOString());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "    const json = pm.response.json();",
+                  "    pm.test(\"Cờ success đúng\", () => pm.expect(json.success).to.eql(true));",
+                  "    const data = json.data;",
+                  "    pm.expect(data.id).to.be.a(\"number\");",
+                  "    pm.collectionVariables.set(\"newExamId\", data.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{teacherAToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apiUrl}}/exams",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"subject_id\":{{subjectId}},\"exam_name\":\"QA exam {{runId}}\",\"start_time\":\"{{examStart}}\",\"end_time\":\"{{examEnd}}\",\"duration_minutes\":20,\"course_group_ids\":[{{newGroupId}}],\"questions\":[{\"id\":{{questionId}},\"order\":1,\"score\":10}],\"configuration\":{\"is_enable_resume\":true,\"show_score\":true,\"show_detail_results\":true}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "R11-01 SV bắt đầu lượt thi",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    const json = pm.response.json();",
+                  "    pm.test(\"Cờ success đúng\", () => pm.expect(json.success).to.eql(true));",
+                  "    const data = json.data;",
+                  "    pm.test(\"Tạo lượt đang làm\", () => pm.expect(data.status).to.eql(\"IN_PROGRESS\"));",
+                  "    pm.collectionVariables.set(\"attemptId\", data.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apiUrl}}/exam-attempts/start-test",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"exam_id\":{{newExamId}}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "R03 Lưu và tiếp tục bài thi",
+      "item": [
+        {
+          "name": "R03-01 SV lưu đáp án đã chọn",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    const json = pm.response.json();",
+                  "    pm.test(\"Cờ success đúng\", () => pm.expect(json.success).to.eql(true));",
+                  "    const data = json.data;",
+                  "",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apiUrl}}/exam-attempts/update-student-test/{{attemptId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"answers\":[{\"question_id\":{{questionId}},\"answer_id\":{{correctId}}}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "R03-01 Mở lại lượt và kiểm đáp án cũ",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    const json = pm.response.json();",
+                  "    pm.test(\"Cờ success đúng\", () => pm.expect(json.success).to.eql(true));",
+                  "    const data = json.data;",
+                  "    pm.test(\"Cùng lượt thi và đáp án đã lưu\", () => {",
+                  "        pm.expect(data.id).to.eql(Number(pm.collectionVariables.get(\"attemptId\")));",
+                  "        const answer = data.examAttemptAnswers.find(row => row.questionId === Number(pm.collectionVariables.get(\"questionId\")));",
+                  "        pm.expect(answer.answerOptionId).to.eql(Number(pm.collectionVariables.get(\"correctId\")));",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apiUrl}}/exam-attempts/start-test",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"exam_id\":{{newExamId}}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "R03-02 Ghi lỗi bị từ chối, giữ dữ liệu cũ",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
+                  "if (pm.response.code === 422) {",
+                  "    const json = pm.response.json();",
+                  "    pm.test(\"Cờ success đúng\", () => pm.expect(json.success).to.eql(false));",
+                  "    const data = json.data;",
+                  "",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apiUrl}}/exam-attempts/update-student-test/{{attemptId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"answers\":[{\"question_id\":{{questionId}},\"answer_id\":-1}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "R03-02 Ghi lỗi không mất đáp án đã lưu",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    const json = pm.response.json();",
+                  "    pm.test(\"Cờ success đúng\", () => pm.expect(json.success).to.eql(true));",
+                  "    const data = json.data;",
+                  "    pm.test(\"Cùng lượt thi và đáp án đã lưu\", () => {",
+                  "        pm.expect(data.id).to.eql(Number(pm.collectionVariables.get(\"attemptId\")));",
+                  "        const answer = data.examAttemptAnswers.find(row => row.questionId === Number(pm.collectionVariables.get(\"questionId\")));",
+                  "        pm.expect(answer.answerOptionId).to.eql(Number(pm.collectionVariables.get(\"correctId\")));",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apiUrl}}/exam-attempts/start-test",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"exam_id\":{{newExamId}}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "R03-02 Gửi lại đáp án hợp lệ",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    const json = pm.response.json();",
+                  "    pm.test(\"Cờ success đúng\", () => pm.expect(json.success).to.eql(true));",
+                  "    const data = json.data;",
+                  "",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apiUrl}}/exam-attempts/update-student-test/{{attemptId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"answers\":[{\"question_id\":{{questionId}},\"answer_id\":{{wrongId}}}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "R03-02 Mở lại nhận đáp án mới",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    const json = pm.response.json();",
+                  "    pm.test(\"Cờ success đúng\", () => pm.expect(json.success).to.eql(true));",
+                  "    const data = json.data;",
+                  "    pm.test(\"Cùng lượt thi và đáp án đã lưu\", () => {",
+                  "        pm.expect(data.id).to.eql(Number(pm.collectionVariables.get(\"attemptId\")));",
+                  "        const answer = data.examAttemptAnswers.find(row => row.questionId === Number(pm.collectionVariables.get(\"questionId\")));",
+                  "        pm.expect(answer.answerOptionId).to.eql(Number(pm.collectionVariables.get(\"wrongId\")));",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apiUrl}}/exam-attempts/start-test",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"exam_id\":{{newExamId}}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "R03-03 Lượt quá hạn từ chối lưu đáp án mới",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));",
+                  "if (pm.response.code === 409) {",
+                  "    const json = pm.response.json();",
+                  "    pm.test(\"Cờ success đúng\", () => pm.expect(json.success).to.eql(false));",
+                  "    const data = json.data;",
+                  "",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apiUrl}}/exam-attempts/update-student-test/{{expiredAttemptId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"answers\":[{\"question_id\":{{questionId}},\"answer_id\":{{wrongId}}}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "R03-03 Mở lại lượt quá hạn và chốt bài",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));",
+                  "if (pm.response.code === 409) {",
+                  "    const json = pm.response.json();",
+                  "    pm.test(\"Cờ success đúng\", () => pm.expect(json.success).to.eql(false));",
+                  "    const data = json.data;",
+                  "",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apiUrl}}/exam-attempts/start-test",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"exam_id\":{{expiredExamId}}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "R03-03 Kiểm kết quả dựa trên đáp án đã lưu",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    const json = pm.response.json();",
+                  "    pm.test(\"Cờ success đúng\", () => pm.expect(json.success).to.eql(true));",
+                  "    const data = json.data;",
+                  "    pm.test(\"Lượt đã nộp và được 10 điểm\", () => {",
+                  "        pm.expect(data.examAttempt.status).to.eql(\"SUBMITTED\");",
+                  "        pm.expect(Number(data.examAttempt.totalScore)).to.eql(10);",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ],
+            "url": "{{apiUrl}}/exam-attempts/review-result/{{expiredAttemptId}}"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "R11 Nộp và đối chiếu kết quả",
+      "item": [
+        {
+          "name": "R11-01 SV nộp bài",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    const json = pm.response.json();",
+                  "    pm.test(\"Cờ success đúng\", () => pm.expect(json.success).to.eql(true));",
+                  "    const data = json.data;",
+                  "    pm.test(\"Lượt đã nộp và được 10 điểm\", () => {",
+                  "        pm.expect(data.examAttempt.status).to.eql(\"SUBMITTED\");",
+                  "        pm.expect(Number(data.examAttempt.totalScore)).to.eql(10);",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apiUrl}}/exam-attempts/submit-test/{{attemptId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"answers\":[{\"question_id\":{{questionId}},\"answer_id\":{{correctId}}}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "R11-01 SV xem lại bài đã nộp",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    const json = pm.response.json();",
+                  "    pm.test(\"Cờ success đúng\", () => pm.expect(json.success).to.eql(true));",
+                  "    const data = json.data;",
+                  "    pm.test(\"Lượt đã nộp và được 10 điểm\", () => {",
+                  "        pm.expect(data.examAttempt.status).to.eql(\"SUBMITTED\");",
+                  "        pm.expect(Number(data.examAttempt.totalScore)).to.eql(10);",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ],
+            "url": "{{apiUrl}}/exam-attempts/review-result/{{attemptId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "R11-01 GV A xem điểm của lớp vừa tạo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    const json = pm.response.json();",
+                  "    pm.test(\"Cờ success đúng\", () => pm.expect(json.success).to.eql(true));",
+                  "    const data = json.data;",
+                  "    pm.test(\"Điểm ở sổ lớp trùng với điểm của SV\", () => {",
+                  "        const row = data.examAttempts.find(x => x.examAttempt.id === Number(pm.collectionVariables.get(\"attemptId\")));",
+                  "        pm.expect(row.examAttempt.studentId).to.eql(Number(pm.collectionVariables.get(\"studentId\")));",
+                  "        pm.expect(Number(row.examAttempt.totalScore)).to.eql(10);",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{teacherAToken}}"
+              }
+            ],
+            "url": "{{apiUrl}}/exam-attempts/get-by-course-group-exam/{{newGroupId}}/{{newExamId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "R11-02 Hồi quy: bài đã nộp không bị ghi đè",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));",
+                  "if (pm.response.code === 409) {",
+                  "    const json = pm.response.json();",
+                  "    pm.test(\"Cờ success đúng\", () => pm.expect(json.success).to.eql(false));",
+                  "    const data = json.data;",
+                  "",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apiUrl}}/exam-attempts/update-student-test/{{attemptId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"answers\":[{\"question_id\":{{questionId}},\"answer_id\":{{wrongId}}}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "R11-02 Hồi quy: điểm vẫn giữ nguyên",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    const json = pm.response.json();",
+                  "    pm.test(\"Cờ success đúng\", () => pm.expect(json.success).to.eql(true));",
+                  "    const data = json.data;",
+                  "    pm.test(\"Lượt đã nộp và được 10 điểm\", () => {",
+                  "        pm.expect(data.examAttempt.status).to.eql(\"SUBMITTED\");",
+                  "        pm.expect(Number(data.examAttempt.totalScore)).to.eql(10);",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ],
+            "url": "{{apiUrl}}/exam-attempts/review-result/{{attemptId}}"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
